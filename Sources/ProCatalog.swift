@@ -2,7 +2,7 @@ import SwiftUI
 
 enum ProCatalog {
     static let app = "AybRead"
-    static let id = "com.keremsekerci.preview.aybread.pro"
+    static let id = "com.keremsekerci.aybread.pro"
     static let symbol = "text.book.closed.fill"
     static let title = "Reading workshop"
     static let lead = "Find the missing word in a short Armenian text."
