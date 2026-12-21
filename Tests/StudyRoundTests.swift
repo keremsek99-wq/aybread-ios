@@ -247,5 +247,121 @@ final class StudyRoundTests: XCTestCase {
         XCTAssertEqual(loaded.language, .russian)
         XCTAssertEqual(loaded.today(date), 0)
         XCTAssertEqual(loaded.nextDay?.id, 3)
+        XCTAssertNil(loaded.pausedDay)
+    }
+
+    func testPauseBeforeNextRestoresMissesAndUsesTheCurrentLanguage() throws {
+        let storageName = "aybread.tests.\(UUID().uuidString)"
+        let storage = try XCTUnwrap(UserDefaults(suiteName: storageName))
+        defer { storage.removePersistentDomain(forName: storageName) }
+        let first = Journal(storage: storage)
+        let day = ReaderBook.days[0]
+        var round = StudyRound(StudyRoute(day: day))
+        round.start(language: .english)
+        for i in day.letters.indices {
+            let key = try XCTUnwrap(round.prompt?.key)
+            round.submit(i == 0 ? (key + 1) % 3 : key, book: &first.book, now: date)
+            if i + 1 != day.letters.count { round.advance(language: .english) }
+        }
+        let restored = Journal(storage: storage)
+        restored.book.language = .turkish
+        guard case .resume(let lesson, let bookmark) = restored.book.nextStep(at: date) else {
+            return XCTFail("An unfinished lesson takes precedence over its missed letter")
+        }
+        XCTAssertEqual(lesson.id, day.id)
+        XCTAssertEqual(bookmark.remaining, 2)
+        let resumed = StudyRound(StudyRoute(day: lesson), continuing: restored.book)
+        XCTAssertTrue(resumed.started)
+        XCTAssertEqual(resumed.currentNumber, 4)
+        XCTAssertEqual(resumed.errors.first?.card, day.cards.first)
+        XCTAssertEqual(resumed.rightOnFirstPass, 2)
+        let prompt = try XCTUnwrap(resumed.prompt)
+        let key = try XCTUnwrap(prompt.key)
+        XCTAssertEqual(prompt.choices[key], "Çıkış")
+        XCTAssertEqual(restored.book.traces, first.book.traces)
+        XCTAssertEqual(restored.book.today(date), 3)
+    }
+
+    func testSceneRetrySurvivesClosingWithoutReplayingCards() throws {
+        let day = ReaderBook.days[0]
+        var book = ReadingProgress()
+        var round = StudyRound(StudyRoute(day: day))
+        round.start(language: .english)
+        for _ in day.cards {
+            let key = try XCTUnwrap(round.prompt?.key)
+            round.submit(key, book: &book, now: date)
+            round.advance(language: .english)
+        }
+        let key = try XCTUnwrap(round.prompt?.key)
+        round.submit((key + 1) % 3, book: &book, now: date)
+        let traces = book.traces
+        book = try JSONDecoder().decode(ReadingProgress.self, from: JSONEncoder().encode(book))
+        var resumed = StudyRound(StudyRoute(day: day), continuing: book)
+        XCTAssertEqual(resumed.pass, 2)
+        XCTAssertEqual(resumed.tasks.count, 1)
+        XCTAssertNil(resumed.prompt?.task.card)
+        XCTAssertEqual(resumed.rightOnFirstPass, day.cards.count)
+        let answer = try XCTUnwrap(resumed.prompt?.key)
+        resumed.submit(answer, book: &book, now: date)
+        XCTAssertTrue(book.completed.contains(day.id))
+        XCTAssertEqual(book.traces, traces)
+        XCTAssertNil(book.pausedDay)
+        XCTAssertFalse(StudyRound(StudyRoute(day: day), continuing: book).started)
+    }
+
+    func testPauseHalfwayThroughRetryPreservesFirstScoreAndPassedScene() throws {
+        let day = ReaderBook.days[1]
+        var book = ReadingProgress()
+        var round = StudyRound(StudyRoute(day: day))
+        round.start(language: .english)
+        for i in 0..<round.originalCount {
+            let key = try XCTUnwrap(round.prompt?.key)
+            round.submit(i < 2 ? (key + 1) % 3 : key, book: &book, now: date)
+            round.advance(language: .english)
+        }
+        round.retry(language: .english)
+        let firstKey = try XCTUnwrap(round.prompt?.key)
+        round.submit(firstKey, book: &book, now: date)
+        var resumed = StudyRound(StudyRoute(day: day), continuing: book)
+        XCTAssertTrue(resumed.scenePassed)
+        XCTAssertEqual(resumed.pass, 2)
+        XCTAssertTrue(resumed.last)
+        XCTAssertEqual(resumed.prompt?.task.card, day.cards[1])
+        let lastKey = try XCTUnwrap(resumed.prompt?.key)
+        resumed.submit(lastKey, book: &book, now: date)
+        XCTAssertEqual(resumed.rightOnFirstPass, round.originalCount - 2)
+        XCTAssertTrue(book.completed.contains(day.id))
+        XCTAssertNil(book.pausedDay)
+    }
+
+    func testDifferentDaysKeepTheirPlacesAndPracticeDoesNotReplaceThem() throws {
+        var book = ReadingProgress()
+        for day in ReaderBook.days.prefix(2) {
+            var round = StudyRound(StudyRoute(day: day))
+            round.start(language: .english)
+            let key = try XCTUnwrap(round.prompt?.key)
+            round.submit(key, book: &book, now: date)
+        }
+        let day = ReaderBook.days[0]
+        var practice = StudyRound(StudyRoute(title: "Reading mix", cards: day.cards), continuing: book)
+        practice.start(language: .english)
+        let key = try XCTUnwrap(practice.prompt?.key)
+        practice.submit((key + 1) % 3, book: &book, now: date)
+        XCTAssertEqual(book.pausedDay?.id, 2)
+        XCTAssertEqual(book.bookmark(for: day)?.next, 1)
+        var lesson = StudyRound(StudyRoute(day: day), continuing: book)
+        for _ in 1..<lesson.originalCount {
+            let answer = try XCTUnwrap(lesson.prompt?.key)
+            lesson.submit(answer, book: &book, now: date)
+            lesson.advance(language: .english)
+        }
+        XCTAssertTrue(book.completed.isEmpty)
+        XCTAssertEqual(lesson.errors.first?.card, day.cards.first)
+        XCTAssertEqual(book.pausedDay?.id, 1)
+        lesson.retry(language: .english)
+        let retry = try XCTUnwrap(lesson.prompt?.key)
+        lesson.submit(retry, book: &book, now: date)
+        XCTAssertEqual(book.pausedDay?.id, 2)
+        XCTAssertTrue(book.completed.contains(day.id))
     }
 }

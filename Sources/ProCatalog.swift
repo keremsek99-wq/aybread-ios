@@ -8,6 +8,7 @@ enum ProCatalog {
     static let headline = "Read beyond the word."
     static let lead = "Fill a gap in an Armenian sign, menu or short conversation."
     static let points = ["Practice up to five passages at a time.","Get a hint in your chosen language.","Revisit missed texts and save useful words."]
+    static let nextStep = "Open Practice, then choose Reading workshop."
     static let free = "All 30 lessons, the dictionary, spelling, sound guides and regular review."
     static let data = "Progress and saved words stay on the device. Optional voice practice uses the microphone only after you ask to record. The app clears your take when you leave practice."
     static let spanishPoints = ["Work through up to five passages at a time.", "Get a meaning hint in your chosen language.", "Return to missed texts and save useful words."]

@@ -8,6 +8,39 @@ enum StudyTask {
         if case .card(let card) = self { return card }
         return nil
     }
+
+    var lessonKey: String {
+        switch self {
+        case .card(let card): return card.id
+        case .scene(let scene): return "scene." + scene.text + "|" + scene.question
+        }
+    }
+}
+
+/// Store the next unanswered check, never a shuffled answer index.
+/// A revised lesson with a different card or scene starts fresh.
+struct LessonBookmark: Codable, Equatable {
+    let dayID: Int
+    let lessonKeys: [String]
+    let passKeys: [String]
+    let next: Int
+    let missedKeys: [String]
+    let pass: Int
+    let firstScore: Int
+    let scenePassed: Bool
+
+    var remaining: Int { passKeys.count - next }
+
+    func matches(_ day: ReadingDay) -> Bool {
+        let keys = StudyRound(StudyRoute(day: day)).tasks.map(\.lessonKey)
+        let selected = Set(passKeys)
+        let mistakes = Set(missedKeys)
+        guard day.id == dayID, keys == lessonKeys, passKeys.indices.contains(next),
+              selected.count == passKeys.count, selected.isSubset(of: keys),
+              mistakes.count == missedKeys.count, mistakes.isSubset(of: passKeys.prefix(next)),
+              pass > 0, pass < Int.max, (0...keys.count).contains(firstScore) else { return false }
+        return pass > 1 || (passKeys == keys && firstScore == next - mistakes.count)
+    }
 }
 
 struct StudyPrompt {
@@ -72,6 +105,31 @@ struct StudyRound {
         tasks = list
     }
 
+    init(_ route: StudyRoute, continuing book: ReadingProgress) {
+        self.init(route)
+        guard let day = route.lesson, let mark = book.bookmark(for: day) else { return }
+        let lookup = Dictionary(uniqueKeysWithValues: tasks.map { ($0.lessonKey, $0) })
+        tasks = mark.passKeys.compactMap { lookup[$0] }
+        errors = mark.missedKeys.compactMap { lookup[$0] }
+        cursor = mark.next
+        pass = mark.pass
+        rightOnFirstPass = mark.firstScore
+        scenePassed = mark.scenePassed
+        start(language: book.language)
+    }
+
+    private func savePosition(in book: inout ReadingProgress) {
+        guard let day = route.lesson, !book.completed.contains(day.id) else { return }
+        let failed = errors.map(\.lessonKey)
+        let mark = LessonBookmark(
+            dayID: day.id, lessonKeys: StudyRound(route).tasks.map(\.lessonKey),
+            passKeys: last ? failed : tasks.map(\.lessonKey), next: last ? 0 : answered,
+            missedKeys: last ? [] : failed, pass: last ? pass + 1 : pass,
+            firstScore: rightOnFirstPass, scenePassed: scenePassed
+        )
+        book.save(mark)
+    }
+
     var originalCount: Int { route.cards.count + (route.lesson?.scene == nil ? 0 : 1) }
     var done: Bool { started && cursor >= tasks.count }
     var currentNumber: Int { cursor + 1 }
@@ -133,8 +191,15 @@ struct StudyRound {
                 book.submit(card, correct: success, now: now)
             }
         }
-        if last && errors.isEmpty, let lesson = route.lesson {
-            book.complete(lesson, sceneCorrect: scenePassed)
+        if let lesson = route.lesson {
+            if last && errors.isEmpty {
+                // A separate drill may have flagged an earlier card while this lesson was paused.
+                if !book.completed.contains(lesson.id) {
+                    errors = lesson.cards.filter { book.traces[$0.id]?.needsHelp != false }.map(StudyTask.card)
+                }
+                if errors.isEmpty { book.complete(lesson, sceneCorrect: scenePassed) }
+            }
+            savePosition(in: &book)
         }
     }
 

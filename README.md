@@ -2,7 +2,7 @@
 
 [![iOS tests](https://github.com/keremsek99-wq/aybread-ios/actions/workflows/ios-check.yml/badge.svg)](https://github.com/keremsek99-wq/aybread-ios/actions/workflows/ios-check.yml)
 
-SwiftUI · iPhone · iOS 17+ · 0.5.0 (5)
+SwiftUI · iPhone · iOS 17+ · 0.6.0 (6)
 
 AybRead teaches Armenian reading through 30 short lessons and 103 words and expressions. The [course](Sources/course.json) starts with an exit sign and progresses to short everyday texts.
 
@@ -12,7 +12,13 @@ AybRead teaches Armenian reading through 30 short lessons and 103 words and expr
 2. Choose your **Word meanings** language and **Pronunciation guide**, then tap **Learn the three letters**.
 3. Tap **Start · 5 checks**. Match the three lowercase letters, identify the word and answer the direction question. Tap **See results** and retry any misses to complete the lesson.
 
-On return, **Journey** puts missed and due cards first, then suggests the next lesson. All lessons, the dictionary, bookmarks, pronunciation practice and spaced review are free.
+## Pick up an unfinished lesson
+
+Answer two checks in an unfinished lesson and tap the pause icon. **Journey** shows your place, including the number left. Open **Refresh my memory** to reread the note or tap **Resume day** to go directly to the next check. Every answer saves your place on this device, even if you close the app before tapping **Next**.
+
+Each unfinished lesson keeps its own place. Journey shows the most recent one first and marks the others with a bookmark on the path. Finish a round with mistakes and leave. **Retry missed checks** returns only the unresolved checks, including the final sign, and preserves your first score. Completed lessons replay from the beginning.
+
+With no paused lessons, **Journey** suggests missed or due cards first, then the next lesson. All lessons, the dictionary, bookmarks, pronunciation practice and spaced review are free.
 
 The interface is in English. Meanings are available in English, French, Russian and Turkish. The Eastern and Western sound guides approximate pronunciation using the same modern spelling. Playback depends on installed Armenian voices. Optional voice recordings are temporary.
 
@@ -22,11 +28,14 @@ Open **Practice → Reading workshop**. Choose **ՓԱԿ** or **ԲԱՑ** to compl
 
 A one-time Pro purchase unlocks rounds of up to five passages, meaning hints and separate retries for missed texts. Workshop practice leaves lesson progress unchanged.
 
+A pending approval stays visible when you close and reopen the offer during the session. If a request was declined, the recheck only looks for existing access. It does not initiate another purchase.
+
 ## Run locally
 
 1. Open [AybRead.xcodeproj](AybRead.xcodeproj) in Xcode on macOS. Select the **AybRead** scheme and an iPhone simulator running iOS 17 or later.
 2. Press **⌘R** to run or **⌘U** to run the [XCTest suite](Tests).
 3. To simulate the one-time purchase, open **Edit Scheme → Run → Options → StoreKit Configuration** and select [Pro.storekit](Pro.storekit). Use **Restore purchases** to check access after relaunch.
+4. In the simulator, add `--preview-return` to the Debug scheme’s launch arguments to preview a paused Day 2. This example runs in memory. Remove the argument to return to your saved course.
 
 Open the downloaded [Turkish browser demo](preview/AybRead.html) with JavaScript enabled. It stores data separately from the iOS app.
 
@@ -34,13 +43,13 @@ Open the downloaded [Turkish browser demo](preview/AybRead.html) with JavaScript
 
 A completed first pass through a lesson or practice set counts once, regardless of score. Retries within that attempt add nothing. The app checks eligibility after you leave practice.
 
-The [review logic](Sources/ProAccess.swift) requires four completions at least 30 seconds apart and 24 hours since the first. It waits for a quiet moment with no keyboard, modal or purchase in progress. Requests are limited to one per version, at least 120 days apart, and three per rolling year. StoreKit decides whether to show a prompt. TestFlight suppresses it.
+The [review logic](Sources/ProAccess.swift) requires four completions at least 30 seconds apart and 24 hours since the first. It pauses for 15 minutes in the current session after viewing an offer or interacting with checkout and waits for a quiet moment with no keyboard, modal or purchase in progress. Requests are limited to one per version, at least 120 days apart, and three per rolling year. StoreKit decides whether to show a prompt. TestFlight suppresses it.
 
 ## Checks
 
 Run `python3 tools/check.py` to validate the project and StoreKit settings. Test the browser demo with `node --test tools/*.test.cjs` on Node.js 22+.
 
-On pushes and pull requests to `main`, the [iOS workflow](.github/workflows/ios-check.yml) runs both checks, verifies an unsigned iPhone Release archive and runs XCTest on a simulator. The `AybRead-launch` artifact keeps two screenshots for 14 days. `AybRead.png` shows first launch and `AybRead-pro.png` shows the Pro example. To open that screen directly, pass `--preview-pro` to a Debug build in Simulator.
+On pushes and pull requests to `main`, the [iOS workflow](.github/workflows/ios-check.yml) runs both checks, verifies an unsigned iPhone Release archive and runs XCTest on a simulator. The `AybRead-launch` artifact keeps three screenshots for 14 days. `AybRead.png` shows first launch, `AybRead-return.png` shows a return visit and `AybRead-pro.png` shows the Pro example. To open that screen directly, pass `--preview-pro` to a Debug build in Simulator.
 
 ## Release checks and internal testing
 

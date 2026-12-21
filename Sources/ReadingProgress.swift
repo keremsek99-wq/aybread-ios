@@ -43,6 +43,7 @@ struct ReadingProgress: Codable, Equatable {
     private var lastPractised: [String: Date]?
     private var practiceErrors: [String: ExtraSkill]?
     private var savedIDs: [String]?
+    private var pausedLessons: [LessonBookmark]?
     // A workshop answer never awards a lesson or reschedules an existing flashcard.
     private var passageLog: WorkshopLog?
     var workshop: WorkshopLog { passageLog ?? WorkshopLog() }
@@ -73,6 +74,28 @@ struct ReadingProgress: Codable, Equatable {
     }
 
     var nextDay: ReadingDay? { ReaderBook.days.first { !completed.contains($0.id) } }
+
+    func bookmark(for day: ReadingDay) -> LessonBookmark? {
+        guard !completed.contains(day.id),
+              let mark = pausedLessons?.first(where: { $0.dayID == day.id }),
+              mark.matches(day) else { return nil }
+        return mark
+    }
+
+    mutating func save(_ mark: LessonBookmark) {
+        var marks = pausedLessons ?? []
+        marks.removeAll { $0.dayID == mark.dayID }
+        marks.insert(mark, at: 0)
+        pausedLessons = marks
+    }
+
+    var pausedDay: ReadingDay? {
+        for mark in pausedLessons ?? [] {
+            if let day = ReaderBook.days.first(where: { $0.id == mark.dayID }),
+               bookmark(for: day) != nil { return day }
+        }
+        return nil
+    }
     var missed: [ReadingCard] { ReaderBook.all.filter { traces[$0.id]?.needsHelp == true } }
     var formsRead: Int { ReaderBook.alphabet.filter { traces[$0.id] != nil }.count }
 
@@ -129,6 +152,8 @@ struct ReadingProgress: Codable, Equatable {
         guard day.scene == nil || sceneCorrect,
               !day.cards.isEmpty, day.cards.allSatisfy({ traces[$0.id]?.needsHelp == false }) else { return }
         completed.insert(day.id)
+        pausedLessons?.removeAll { $0.dayID == day.id }
+        if pausedLessons?.isEmpty == true { pausedLessons = nil }
     }
 }
 
@@ -215,6 +240,7 @@ struct FirstSign {
 }
 
 enum JourneyStep {
+    case resume(ReadingDay, LessonBookmark)
     case review([ReadingCard])
     case lesson(ReadingDay)
     case mix
@@ -222,6 +248,7 @@ enum JourneyStep {
 
 extension ReadingProgress {
     func nextStep(at date: Date) -> JourneyStep {
+        if let day = pausedDay, let mark = bookmark(for: day) { return .resume(day, mark) }
         let queue = missed + due(at: date)
         if !queue.isEmpty { return .review(Array(queue.prefix(12))) }
         if let day = nextDay { return .lesson(day) }
@@ -241,7 +268,7 @@ struct ReadingAttempt {
 }
 
 final class Journal: ObservableObject {
-    private let storage: UserDefaults
+    private let storage: UserDefaults?
     private static let key = "aybread.progress.1"
     private static let firstSignKey = "aybread.firstSign.closed"
     private var pendingCompletions: [Date] = []
@@ -250,7 +277,7 @@ final class Journal: ObservableObject {
     @Published var session: StudyRoute?
     @Published var book: ReadingProgress {
         didSet {
-            if let data = try? JSONEncoder().encode(book) {
+            if let storage, let data = try? JSONEncoder().encode(book) {
                 storage.set(data, forKey: Self.key)
             }
         }
@@ -268,6 +295,34 @@ final class Journal: ObservableObject {
         }
     }
 
+    static func appSession() -> Journal {
+        #if DEBUG && targetEnvironment(simulator)
+        if ProcessInfo.processInfo.arguments.contains("--preview-return") {
+            return Journal(previewAt: Date())
+        }
+        #endif
+        return Journal()
+    }
+
+    #if DEBUG && targetEnvironment(simulator)
+    private init(previewAt now: Date) {
+        storage = nil
+        needsFirstSign = false
+        var preview = ReadingProgress()
+        for day in ReaderBook.days.prefix(2) {
+            var round = StudyRound(StudyRoute(day: day))
+            round.start(language: .english)
+            let checks = day.id == 1 ? round.originalCount : 4
+            for _ in 0..<checks {
+                guard let key = round.prompt?.key else { break }
+                round.submit(key, book: &preview, now: now)
+                round.advance(language: .english)
+            }
+        }
+        book = preview
+    }
+    #endif
+
     // A lesson can lead straight to another lesson or a nested workshop.
     // Keep each completion time but wait until the outer presentation closes.
     @MainActor func completedAttempt() {
@@ -283,7 +338,7 @@ final class Journal: ObservableObject {
 
     func leaveFirstSign(startLesson: Bool) {
         guard needsFirstSign else { return }
-        storage.set(true, forKey: Self.firstSignKey)
+        storage?.set(true, forKey: Self.firstSignKey)
         needsFirstSign = false
         if startLesson, let day = book.nextDay { session = StudyRoute(day: day) }
     }

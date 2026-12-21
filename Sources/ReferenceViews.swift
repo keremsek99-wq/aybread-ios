@@ -260,7 +260,8 @@ struct ReviewQueue: View {
                 Text("Your first lesson adds cards to this page. You can practise any time.")
             }
             if let day = journal.book.nextDay {
-                Button("Start day \(day.id)") { journal.session = StudyRoute(day: day) }
+                let resume = journal.book.bookmark(for: day) != nil
+                Button(resume ? "Resume day \(day.id)" : "Start day \(day.id)") { journal.session = StudyRoute(day: day) }
                     .buttonStyle(PageButton())
             }
         }

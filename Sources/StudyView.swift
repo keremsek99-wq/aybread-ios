@@ -8,10 +8,14 @@ struct StudyView: View {
     @State private var attempt = ReadingAttempt()
     @State private var exitPrompt = false
 
-    init(route: StudyRoute) {
-        _round = State(initialValue: StudyRound(route))
+    init(route: StudyRoute, book: ReadingProgress) {
+        _round = State(initialValue: StudyRound(route, continuing: book))
     }
 
+    private var canPause: Bool {
+        guard let lesson = round.route.lesson else { return false }
+        return journal.book.bookmark(for: lesson) != nil
+    }
     private var language: GlossLanguage { journal.book.language }
     private var accent: ReadingAccent {
         if case .sounds(let locked) = round.route.mode { return locked }
@@ -61,21 +65,21 @@ struct StudyView: View {
             Button("Leave session") { dismiss() }
             Button("Continue", role: .cancel) {}
         } message: {
-            Text("Your card progress is saved. Opening this lesson again starts a fresh attempt.")
+            Text("Your card progress is saved. Leaving ends this practice round.")
         }
     }
 
     @ViewBuilder private var toolbar: some View {
         HStack(spacing: 12) {
             Button {
-                if !round.done && (round.answered > 0 || round.pass > 1) &&
+                if !canPause && !round.done && (round.answered > 0 || round.pass > 1) &&
                     !(round.last && round.correct != nil && round.errors.isEmpty) {
                     exitPrompt = true
                 } else { dismiss() }
             } label: {
-                Image(systemName: "xmark").font(.headline)
+                Image(systemName: canPause ? "pause.fill" : "xmark").font(.headline)
                     .frame(width: 44, height: 44).background(Dye.cream, in: Circle())
-            }.accessibilityLabel("Close lesson")
+            }.accessibilityLabel(canPause ? "Pause lesson and save your place" : "Close lesson")
             VStack(alignment: .leading, spacing: 2) {
                 Text(round.route.title).font(.headline)
                 if round.pass > 1 { Text("Retry \(round.pass - 1)").font(.caption).foregroundStyle(Dye.berry) }
@@ -105,8 +109,9 @@ struct StudyView: View {
                 Button("Finish for now") { dismiss() }.frame(minHeight: 44)
             } else if let day = round.route.lesson, journal.book.completed.contains(day.id),
                       let next = journal.book.nextDay {
-                Button("Start day \(next.id)") {
-                    round = StudyRound(StudyRoute(day: next))
+                let resume = journal.book.bookmark(for: next) != nil
+                Button(resume ? "Resume day \(next.id)" : "Start day \(next.id)") {
+                    round = StudyRound(StudyRoute(day: next), continuing: journal.book)
                     attempt = ReadingAttempt()
                 }.buttonStyle(PageButton())
                 Button("Done") { dismiss() }.frame(minWidth: 64, minHeight: 44)
@@ -116,7 +121,7 @@ struct StudyView: View {
         } else if round.correct != nil {
             Button(round.last ? "See results" : "Next") {
                 round.advance(language: language)
-                if attempt.claim(finished: round.done, count: round.originalCount) {
+                if attempt.claim(finished: round.done && round.pass == 1, count: round.originalCount) {
                     journal.completedAttempt()
                 }
             }.buttonStyle(PageButton())
@@ -276,7 +281,8 @@ struct StudyView: View {
             Kicker(remaining == 0 ? "Practice complete" : "One more pass")
             heading("\(round.rightOnFirstPass) / \(round.originalCount) on the first try")
             if remaining > 0 {
-                Text("Try only the checks you missed. The other answers are saved for this session.")
+                Text(canPause ? "Your place is saved. Retry now or resume from Journey." :
+                        "Try only the checks you missed. The other answers are saved for this session.")
                 ForEach(round.errors.indices, id: \.self) { index in
                     switch round.errors[index] {
                     case .card(let card): ReadingLine(card: card)

@@ -96,7 +96,7 @@ struct PatternSeal: View {
 @main
 @MainActor
 struct AybReadApp: App {
-    @StateObject private var journal = Journal()
+    @StateObject private var journal = Journal.appSession()
     var body: some Scene {
         WindowGroup {
             ProHost {
@@ -147,7 +147,7 @@ struct ReaderTabs: View {
             moment = Date()
             journal.practiceDismissed()
         }) { route in
-            StudyView(route: route).environmentObject(journal)
+            StudyView(route: route, book: journal.book).environmentObject(journal)
         }
     }
 }
@@ -346,7 +346,7 @@ struct LearningPath: View {
     @State private var selectedPart: PathPart?
 
     private var activePart: PathPart {
-        selectedPart ?? PathPart.part(for: journal.book.nextDay?.id ?? ReaderBook.days.count)
+        selectedPart ?? PathPart.part(for: journal.book.pausedDay?.id ?? journal.book.nextDay?.id ?? ReaderBook.days.count)
     }
 
     var body: some View {
@@ -354,6 +354,7 @@ struct LearningPath: View {
             VStack(alignment: .leading, spacing: 18) {
                 ReaderHeader(title: "AybRead")
                 switch journal.book.nextStep(at: now) {
+                case .resume(let day, let mark): resumeLead(day, mark: mark)
                 case .review(let cards): reviewLead(cards)
                 case .lesson(let day): lead(day)
                 case .mix: finished
@@ -376,7 +377,51 @@ struct LearningPath: View {
         }
         .background(Dye.paper.ignoresSafeArea())
         .onChange(of: journal.book.nextDay?.id) { _, _ in selectedPart = nil }
+        .onChange(of: journal.book.pausedDay?.id) { _, _ in selectedPart = nil }
         .sheet(isPresented: $info) { ReadingNotes() }
+    }
+
+    private func resumeLead(_ day: ReadingDay, mark: LessonBookmark) -> some View {
+        let retry = mark.pass > 1
+        let left = mark.remaining == 1 ? "1 check left" : "\(mark.remaining) checks left"
+        return VStack(alignment: .leading, spacing: 15) {
+            Label(retry ? "Day \(day.id) · Retry \(mark.pass - 1)" : "Day \(day.id) · In progress",
+                  systemImage: "bookmark.fill")
+                .font(.subheadline.bold()).foregroundStyle(Dye.apricot)
+            Text(day.title).font(.system(.title, design: .serif).bold())
+                .accessibilityAddTraits(.isHeader)
+            Text(day.words.first?.face ?? "")
+                .font(.system(size: 41, weight: .medium)).lineLimit(1).minimumScaleFactor(0.45)
+                .frame(maxWidth: .infinity, minHeight: 76)
+                .background(Dye.leaf, in: RoundedRectangle(cornerRadius: 15))
+                .overlay(RoundedRectangle(cornerRadius: 10).stroke(.white.opacity(0.7)).padding(5))
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(spacing: 5) {
+                    ForEach(mark.passKeys.indices, id: \.self) { i in
+                        Capsule()
+                            .fill(i < mark.next ? Dye.apricot : Color.white.opacity(i == mark.next ? 1 : 0.25))
+                            .frame(height: i == mark.next ? 9 : 6)
+                    }
+                }.accessibilityHidden(true)
+                Text(retry ? "Missed checks only · \(left)" : "\(mark.next) of \(mark.passKeys.count) answered · \(left)")
+                    .font(.subheadline.weight(.medium)).monospacedDigit()
+            }
+            Button {
+                journal.session = StudyRoute(day: day)
+            } label: {
+                Label(retry ? "Retry missed checks" : "Resume day \(day.id)", systemImage: "play.fill")
+            }
+            .buttonStyle(PageButton(fill: Dye.apricot, text: Dye.ink))
+            .accessibilityIdentifier("journey.resume")
+            DisclosureGroup("Refresh my memory") {
+                Text(day.note).frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 6).lineSpacing(3)
+            }
+            .font(.subheadline).tint(Dye.apricot).frame(minHeight: 44)
+        }
+        .foregroundStyle(.white).padding(20)
+        .background(Dye.ink, in: RoundedRectangle(cornerRadius: 23))
+        .id(day.id)
     }
 
     private func reviewLead(_ cards: [ReadingCard]) -> some View {
@@ -520,6 +565,7 @@ struct LearningPath: View {
     private func dayRow(_ day: ReadingDay) -> some View {
         let done = journal.book.completed.contains(day.id)
         let here = journal.book.nextDay?.id == day.id
+        let paused = journal.book.bookmark(for: day) != nil
         let preview = day.forms.isEmpty
             ? day.words.prefix(2).map(\.face).joined(separator: "  ·  ")
             : day.forms.joined(separator: "  ")
@@ -527,13 +573,14 @@ struct LearningPath: View {
             journal.session = StudyRoute(day: day)
         } label: {
             HStack(spacing: 12) {
-                Image(systemName: done ? "checkmark" : day.symbol)
+                Image(systemName: done ? "checkmark" : (paused ? "bookmark.fill" : day.symbol))
                     .frame(width: 40, height: 40)
                     .foregroundStyle(done ? Dye.leaf : Dye.berry)
                     .background((done ? Dye.leaf : Dye.berry).opacity(0.09), in: Circle())
                 VStack(alignment: .leading, spacing: 4) {
                     Text("\(day.id). \(day.title)").font(.headline)
-                    Text(preview).font(.subheadline).lineLimit(2).foregroundStyle(Dye.ink.opacity(0.74))
+                    Text(paused ? "Resume · \(preview)" : preview)
+                        .font(.subheadline).lineLimit(2).foregroundStyle(paused ? Dye.berry : Dye.ink.opacity(0.74))
                 }
                 Spacer()
                 Image(systemName: here ? "play.fill" : "chevron.right")
@@ -543,6 +590,6 @@ struct LearningPath: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityHint(done ? "Replay completed lesson" : "Open lesson")
+        .accessibilityHint(done ? "Replay completed lesson" : (paused ? "Resume lesson" : "Open lesson"))
     }
 }
