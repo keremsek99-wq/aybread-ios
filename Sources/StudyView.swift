@@ -4,6 +4,7 @@ struct StudyView: View {
     @EnvironmentObject var journal: Journal
     @Environment(\.dismiss) private var dismiss
     @State private var round: StudyRound
+    @State private var attempt = ReadingAttempt()
     @State private var exitPrompt = false
 
     init(route: StudyRoute) {
@@ -99,13 +100,23 @@ struct StudyView: View {
                 Button("Retry missed · \(round.errors.count)") {
                     round.retry(language: language)
                 }.buttonStyle(PageButton())
-                Button("Finish for now") { dismiss() }.frame(minHeight: 40)
+                Button("Finish for now") { dismiss() }.frame(minHeight: 44)
+            } else if let day = round.route.lesson, journal.book.completed.contains(day.id),
+                      let next = journal.book.nextDay {
+                Button("Start day \(next.id)") {
+                    round = StudyRound(StudyRoute(day: next))
+                    attempt = ReadingAttempt()
+                }.buttonStyle(PageButton())
+                Button("Done") { dismiss() }.frame(minWidth: 64, minHeight: 44)
             } else {
                 Button("Done") { dismiss() }.buttonStyle(PageButton())
             }
         } else if round.correct != nil {
             Button(round.last ? "See results" : "Next") {
                 round.advance(language: language)
+                if attempt.claim(finished: round.done, count: round.originalCount) {
+                    ReviewMilestone.record()
+                }
             }.buttonStyle(PageButton())
         } else if round.route.mode == .build {
             Button("Check spelling") {
@@ -272,8 +283,40 @@ struct StudyView: View {
                 }
             } else if let lesson = round.route.lesson {
                 Text("Day \(lesson.id) complete. Review dates are on the Review tab.")
+                LessonWorkshopLink(sample: PassageChallenge(days: [lesson], log: journal.book.workshop))
             } else {
                 Text("Check the Review tab for cards due next.")
+            }
+        }
+    }
+}
+
+private struct LessonWorkshopLink: View {
+    let sample: PassageChallenge
+    @State private var presented = false
+
+    var body: some View {
+        if let gap = sample.current {
+            Button { presented = true } label: {
+                VStack(alignment: .leading, spacing: 9) {
+                    Kicker("Reading workshop · Pro", Dye.leaf)
+                    Text(gap.masked)
+                        .font(.title3.weight(.medium))
+                        .accessibilityLabel(gap.masked.replacingOccurrences(of: "▰▰▰", with: "blank"))
+                    HStack {
+                        Text("Find the missing word").font(.subheadline.bold())
+                        Spacer()
+                        Image(systemName: "chevron.right").imageScale(.small)
+                    }
+                }
+                .multilineTextAlignment(.leading)
+                .padding(16)
+                .background(Dye.cream, in: RoundedRectangle(cornerRadius: 18))
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .sheet(isPresented: $presented) {
+                ProGate { ReadingWorkshop(startingWith: sample) }
             }
         }
     }
@@ -290,20 +333,7 @@ struct ReadingLine: View {
                 Text(card.sound(journal.book.accent)).font(.headline).foregroundStyle(Dye.berry)
             } else {
                 Text(card.response(journal.book.language)).font(.callout.weight(.medium))
-                HStack(alignment: .top, spacing: 10) {
-                    ForEach(ReadingAccent.allCases) { accent in
-                        VStack(alignment: .leading, spacing: 5) {
-                            Text(accent.rawValue).font(.caption.bold())
-                            Text(card.sound(accent)).font(.subheadline.bold()).foregroundStyle(Dye.berry)
-                                .fixedSize(horizontal: false, vertical: true)
-                            VoiceButton(card: card, accent: accent)
-                        }
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(9)
-                        .background(accent == journal.book.accent ? Dye.apricot.opacity(0.23) : Dye.paper,
-                                    in: RoundedRectangle(cornerRadius: 12))
-                    }
-                }
+                SoundColumns(card: card)
             }
         }.frame(maxWidth: .infinity, alignment: .leading)
             .padding(14)

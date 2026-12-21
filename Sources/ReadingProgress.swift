@@ -186,10 +186,66 @@ struct StudyRoute: Identifiable {
     }
 }
 
+/// The first sign is a real word match, separate from completing the first lesson.
+struct FirstSign {
+    let exit: ReadingCard
+    let entrance: ReadingCard
+    private(set) var triedEntrance = false
+    private(set) var solved = false
+
+    static let example: FirstSign? = {
+        guard let exit = ReaderBook.words.first(where: { $0.face == "ԵԼՔ" }),
+              let entrance = ReaderBook.words.first(where: { $0.face == "ՄՈՒՏՔ" }) else { return nil }
+        return FirstSign(exit: exit, entrance: entrance)
+    }()
+
+    init(exit: ReadingCard, entrance: ReadingCard) {
+        self.exit = exit
+        self.entrance = entrance
+    }
+
+    /// Return the just-read card once. A hint or a double tap earns no extra review.
+    mutating func choose(_ card: ReadingCard) -> ReadingCard? {
+        guard !solved else { return nil }
+        if card.id == entrance.id { triedEntrance = true }
+        guard card.id == exit.id else { return nil }
+        solved = true
+        return exit
+    }
+}
+
+enum JourneyStep {
+    case review([ReadingCard])
+    case lesson(ReadingDay)
+    case mix
+}
+
+extension ReadingProgress {
+    func nextStep(at date: Date) -> JourneyStep {
+        let queue = missed + due(at: date)
+        if !queue.isEmpty { return .review(Array(queue.prefix(12))) }
+        if let day = nextDay { return .lesson(day) }
+        return .mix
+    }
+}
+
+/// A complete first pass counts once, regardless of answers or subsequent retries.
+struct ReadingAttempt {
+    private var recorded = false
+
+    mutating func claim(finished: Bool, count: Int) -> Bool {
+        guard finished, count > 0, !recorded else { return false }
+        recorded = true
+        return true
+    }
+}
+
 final class Journal: ObservableObject {
     private let storage: UserDefaults
     private static let key = "aybread.progress.1"
+    private static let firstSignKey = "aybread.firstSign.closed"
 
+    @Published private(set) var needsFirstSign: Bool
     @Published var session: StudyRoute?
     @Published var book: ReadingProgress {
         didSet {
@@ -201,11 +257,20 @@ final class Journal: ObservableObject {
 
     init(storage: UserDefaults = .standard) {
         self.storage = storage
+        // Even a journal with just a language choice belongs to a returning reader.
+        needsFirstSign = storage.object(forKey: Self.key) == nil && !storage.bool(forKey: Self.firstSignKey)
         if let saved = storage.data(forKey: Self.key),
            let restored = try? JSONDecoder().decode(ReadingProgress.self, from: saved) {
             book = restored
         } else {
             book = ReadingProgress()
         }
+    }
+
+    func leaveFirstSign(startLesson: Bool) {
+        guard needsFirstSign else { return }
+        storage.set(true, forKey: Self.firstSignKey)
+        needsFirstSign = false
+        if startLesson, let day = book.nextDay { session = StudyRoute(day: day) }
     }
 }

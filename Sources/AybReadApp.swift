@@ -37,13 +37,22 @@ struct Kicker: View {
 
 struct GuideSwitch: View {
     @EnvironmentObject var journal: Journal
+    @Environment(\.dynamicTypeSize) private var size
+
     var body: some View {
-        Picker("Reading sounds", selection: $journal.book.accent) {
+        let picker = Picker("Reading sounds", selection: $journal.book.accent) {
             ForEach(ReadingAccent.allCases) { guide in
                 Text(guide.rawValue).tag(guide)
             }
         }
-        .pickerStyle(.segmented)
+        Group {
+            if size.isAccessibilitySize {
+                picker.pickerStyle(.menu)
+            } else {
+                picker.pickerStyle(.segmented)
+            }
+        }
+        .frame(minHeight: 44)
         .accessibilityHint("Change how letters and words sound while keeping their spelling.")
     }
 }
@@ -113,16 +122,22 @@ struct ReaderTabs: View {
     @State private var moment = Date()
 
     var body: some View {
-        TabView {
-            LearningPath(now: moment)
-                .tabItem { Label("Journey", systemImage: "book") }
-            LetterIndex()
-                .tabItem { Label("Library", systemImage: "square.grid.2x2") }
-            ReadingPractice()
-                .tabItem { Label("Practice", systemImage: "text.bubble") }
-            ReviewQueue(now: moment)
-                .tabItem { Label("Review", systemImage: "arrow.triangle.2.circlepath") }
-                .badge(journal.book.missed.count + journal.book.due(at: moment).count)
+        Group {
+            if journal.needsFirstSign, let sign = FirstSign.example {
+                FirstSignView(sign: sign)
+            } else {
+                TabView {
+                    LearningPath(now: moment)
+                        .tabItem { Label("Journey", systemImage: "book") }
+                    LetterIndex()
+                        .tabItem { Label("Library", systemImage: "square.grid.2x2") }
+                    ReadingPractice()
+                        .tabItem { Label("Practice", systemImage: "text.bubble") }
+                    ReviewQueue(now: moment)
+                        .tabItem { Label("Review", systemImage: "arrow.triangle.2.circlepath") }
+                        .badge(journal.book.missed.count + journal.book.due(at: moment).count)
+                }
+            }
         }
         .onChange(of: phase) { _, newValue in
             if newValue == .active { moment = Date() }
@@ -131,6 +146,154 @@ struct ReaderTabs: View {
         .fullScreenCover(item: $journal.session, onDismiss: { moment = Date() }) { route in
             StudyView(route: route).environmentObject(journal)
         }
+    }
+}
+
+private struct FirstSignView: View {
+    private enum Focus: Hashable { case hint, meaning }
+    @EnvironmentObject private var journal: Journal
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AccessibilityFocusState private var readingFocus: Focus?
+    @State private var sign: FirstSign
+
+    init(sign: FirstSign) {
+        _sign = State(initialValue: sign)
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Text("AybRead").font(.system(.title2, design: .serif).bold())
+                Spacer()
+                Button(sign.solved ? "Explore" : "Skip") {
+                    journal.leaveFirstSign(startLesson: false)
+                }
+                .font(.subheadline.bold())
+                .frame(minWidth: 52, minHeight: 48)
+                .accessibilityLabel(sign.solved ? "Explore the course" : "Skip to the course")
+            }
+            ScrollViewReader { scroll in
+                ScrollView {
+                    VStack(alignment: .leading, spacing: 19) {
+                        Color.clear.frame(height: 1).id("first")
+                        if sign.solved { discovery } else { directions }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.bottom, 20)
+                }
+                .onChange(of: sign.triedEntrance) { _, tried in
+                    if tried {
+                        scroll.scrollTo("hint", anchor: .bottom)
+                        readingFocus = .hint
+                    }
+                }
+                .onChange(of: sign.solved) { _, solved in
+                    if solved {
+                        scroll.scrollTo("first", anchor: .top)
+                        readingFocus = .meaning
+                    }
+                }
+            }
+            if sign.solved {
+                Button("Learn the three letters") {
+                    journal.leaveFirstSign(startLesson: true)
+                }.buttonStyle(PageButton()).padding(.vertical, 10)
+            }
+        }
+        .padding(.horizontal, 20)
+        .frame(maxWidth: 560)
+        .frame(maxWidth: .infinity)
+        .foregroundStyle(Dye.ink)
+        .background(Dye.paper.ignoresSafeArea())
+    }
+
+    @ViewBuilder private var directions: some View {
+        Kicker("Your first sign")
+        Text("Which way is the exit?")
+            .font(.system(.largeTitle, design: .serif).bold())
+            .accessibilityAddTraits(.isHeader)
+        Text("Read from left to right. Look for a three-letter word that starts with Ե, pronounced “ye”.")
+            .fixedSize(horizontal: false, vertical: true)
+        VStack(spacing: 12) {
+            direction(sign.entrance, left: true)
+            direction(sign.exit, left: false)
+        }
+        if sign.triedEntrance {
+            Label("ՄՈՒՏՔ means entrance. Look for Ե at the start of the other sign.",
+                  systemImage: "lightbulb")
+                .font(.callout.weight(.medium))
+                .foregroundStyle(Dye.berry)
+                .accessibilityFocused($readingFocus, equals: .hint)
+                .id("hint")
+        } else {
+            Text("Tap a sign to check your reading.").font(.subheadline)
+        }
+    }
+
+    private func direction(_ card: ReadingCard, left: Bool) -> some View {
+        Button {
+            let read = withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.2)) {
+                sign.choose(card)
+            }
+            if let read { journal.book.submit(read, correct: true) }
+        } label: {
+            HStack(spacing: 14) {
+                if left { Image(systemName: "arrow.left") }
+                Text(card.face).font(.system(size: 35, weight: .semibold))
+                    .lineLimit(1).minimumScaleFactor(0.58)
+                    .frame(maxWidth: .infinity, alignment: left ? .trailing : .leading)
+                if !left { Image(systemName: "arrow.right") }
+            }
+            .font(.title.bold())
+            .padding(21)
+            .frame(minHeight: 94)
+            .foregroundStyle(.white)
+            .background(left && sign.triedEntrance ? Dye.ink : Dye.leaf, in: RoundedRectangle(cornerRadius: 16))
+            .overlay(RoundedRectangle(cornerRadius: 11).stroke(.white.opacity(0.75), lineWidth: 1.5).padding(6))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("\(left ? "Left" : "Right") sign, \(card.tiles.joined(separator: " "))")
+    }
+
+    @ViewBuilder private var discovery: some View {
+        Label("You found the exit", systemImage: "checkmark.circle.fill")
+            .font(.system(.title2, design: .serif).bold()).foregroundStyle(Dye.leaf)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityFocused($readingFocus, equals: .meaning)
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text(sign.exit.face).font(.system(size: 48, weight: .medium))
+                    .lineLimit(1).minimumScaleFactor(0.55)
+                Spacer()
+                Image(systemName: "arrow.right").font(.largeTitle.bold())
+            }
+            Text(sign.exit.sound(journal.book.accent)).font(.title3.bold()).foregroundStyle(Dye.apricot)
+            Text(sign.exit.response(journal.book.language)).font(.headline)
+        }
+        .padding(21).foregroundStyle(.white)
+        .background(Dye.ink, in: RoundedRectangle(cornerRadius: 22))
+        .accessibilityElement(children: .combine)
+        VStack(alignment: .leading, spacing: 10) {
+            ViewThatFits(in: .horizontal) {
+                HStack {
+                    Text("Word meanings").font(.headline).fixedSize()
+                    Spacer(minLength: 8)
+                    GlossMenu().fixedSize()
+                }
+                VStack(alignment: .leading) { Text("Word meanings").font(.headline); GlossMenu() }
+            }
+            Divider()
+            Text("Pronunciation guide").font(.headline)
+            GuideSwitch()
+            Text("Try both guides on the other sign.")
+                .font(.subheadline)
+            Text("\(sign.entrance.face) · \(sign.entrance.sound(journal.book.accent))")
+                .font(.title3.bold()).foregroundStyle(Dye.berry)
+            Text(sign.entrance.response(journal.book.language)).font(.subheadline)
+        }
+        .padding(16).background(Dye.cream, in: RoundedRectangle(cornerRadius: 18))
+        Text("You can change both choices later.").font(.footnote)
     }
 }
 
@@ -187,13 +350,16 @@ struct LearningPath: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 ReaderHeader(title: "AybRead")
-                GuideSwitch()
-                if let current = journal.book.nextDay {
-                    lead(current)
-                } else {
-                    finished
+                switch journal.book.nextStep(at: now) {
+                case .review(let cards): reviewLead(cards)
+                case .lesson(let day): lead(day)
+                case .mix: finished
                 }
                 dailyGoal
+                VStack(alignment: .leading, spacing: 7) {
+                    Text("Pronunciation guide").font(.subheadline.weight(.medium))
+                    GuideSwitch()
+                }
                 path
                 Button { info = true } label: {
                     Label("How the sound guides work", systemImage: "questionmark.circle")
@@ -208,6 +374,41 @@ struct LearningPath: View {
         .background(Dye.paper.ignoresSafeArea())
         .onChange(of: journal.book.nextDay?.id) { _, _ in selectedPart = nil }
         .sheet(isPresented: $info) { ReadingNotes() }
+    }
+
+    private func reviewLead(_ cards: [ReadingCard]) -> some View {
+        let missed = cards.filter { journal.book.traces[$0.id]?.needsHelp == true }.count
+        let preview = cards.prefix(3).map(\.face).joined(separator: "  ·  ")
+        return VStack(alignment: .leading, spacing: 14) {
+            Kicker("Today’s review", Dye.apricot)
+            Text(missed == 0 ? "Time to read these again" : "Revisit the tricky ones")
+                .font(.system(.title2, design: .serif).bold())
+            Text(preview).font(.system(size: 31, weight: .medium))
+                .lineLimit(2).minimumScaleFactor(0.65)
+                .accessibilityLabel("Review includes \(preview)")
+            if missed > 0 {
+                Text(missed == 1 ? "The card you missed comes first." : "The \(missed) cards you missed come first.")
+                    .font(.subheadline)
+            }
+            Button {
+                journal.session = StudyRoute(title: "Quick review", cards: cards)
+            } label: {
+                Label(cards.count == 1 ? "Review 1 card" : "Review \(cards.count) cards",
+                      systemImage: "arrow.triangle.2.circlepath")
+            }.buttonStyle(PageButton(fill: Dye.apricot, text: Dye.ink))
+            if let day = journal.book.nextDay {
+                Button {
+                    journal.session = StudyRoute(day: day)
+                } label: {
+                    Text("Or start day \(day.id) · \(day.title)")
+                        .font(.subheadline.weight(.medium)).multilineTextAlignment(.leading)
+                        .frame(minHeight: 44)
+                }.buttonStyle(.plain)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .foregroundStyle(.white)
+        .padding(20).background(Dye.ink, in: RoundedRectangle(cornerRadius: 23))
     }
 
     private var finished: some View {
@@ -225,40 +426,22 @@ struct LearningPath: View {
 
     private var dailyGoal: some View {
         let count = journal.book.today(now)
-        let missed = journal.book.missed
-        let due = journal.book.due(at: now)
-        let queue = missed + due
         return VStack(alignment: .leading, spacing: 11) {
             HStack {
                 Label(count < 10 ? "Today’s practice" : "Daily goal reached",
                       systemImage: count < 10 ? "circle.dotted" : "checkmark.circle.fill")
                     .font(.subheadline.bold())
                 Spacer()
-                Text("\(count) / 10").font(.subheadline.bold()).monospacedDigit()
+                Text(count <= 10 ? "\(count) / 10" : "\(count) cards")
+                    .font(.subheadline.bold()).monospacedDigit()
             }
             HStack(spacing: 4) {
                 ForEach(0..<10, id: \.self) { number in
                     Capsule().fill(number < count ? Dye.leaf : Dye.ink.opacity(0.1)).frame(height: 6)
                 }
             }.accessibilityHidden(true)
-            if queue.isEmpty {
-                Text("Each different card you try counts once a day.")
-                    .font(.footnote).foregroundStyle(Dye.ink.opacity(0.74))
-            } else {
-                Button {
-                    journal.session = StudyRoute(title: "Quick review", cards: queue)
-                } label: {
-                    HStack {
-                        Text("Review \(min(12, queue.count)) now").fontWeight(.semibold)
-                        Spacer()
-                        Image(systemName: "arrow.right")
-                    }
-                    .frame(minHeight: 44)
-                    .foregroundStyle(Dye.berry)
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-            }
+            Text("Each different card you try counts once a day.")
+                .font(.footnote).foregroundStyle(Dye.ink.opacity(0.74))
         }
         .foregroundStyle(Dye.leaf)
         .padding(16)
@@ -319,7 +502,7 @@ struct LearningPath: View {
                 journal.session = StudyRoute(day: day)
             } label: {
                 HStack {
-                    Text(day.id == 1 ? "Read your first sign" : "Start day \(day.id)")
+                    Text(day.id == 1 ? "Learn the three letters" : "Start day \(day.id)")
                     Spacer()
                     Image(systemName: "arrow.right")
                 }.padding(.horizontal, 6)

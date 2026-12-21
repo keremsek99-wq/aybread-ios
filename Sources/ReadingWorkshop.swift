@@ -5,7 +5,12 @@ struct ReadingWorkshop: View {
     @Environment(\.dismiss) private var dismiss
     @State private var scope = WorkshopScope.all
     @State private var round: PassageChallenge?
+    @State private var attempt = ReadingAttempt()
     private var log: WorkshopLog { journal.book.workshop }
+
+    init(startingWith sample: PassageChallenge? = nil) {
+        _round = State(initialValue: sample)
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -76,6 +81,7 @@ struct ReadingWorkshop: View {
             }
             if count > 0 {
                 Button(count == 1 ? "Read 1 text" : "Read \(count) texts") {
+                    attempt = ReadingAttempt()
                     round = PassageChallenge(days: days, log: log)
                 }.buttonStyle(PageButton())
                 Text("Missed texts come first. Workshop scores are separate from lesson progress.")
@@ -147,7 +153,12 @@ struct ReadingWorkshop: View {
                 }
             }
             .padding(16).background(Dye.cream, in: RoundedRectangle(cornerRadius: 18))
-            Button(last ? "See score" : "Next text") { round?.next() }.buttonStyle(PageButton())
+            Button(last ? "See score" : "Next text") {
+                round?.next()
+                if let game = round, attempt.claim(finished: game.finished, count: game.prompts.count) {
+                    ReviewMilestone.record()
+                }
+            }.buttonStyle(PageButton())
         }
     }
 

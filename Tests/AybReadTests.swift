@@ -9,6 +9,118 @@ final class AybReadTests: XCTestCase {
         return cal
     }
 
+    func testFirstSignGivesAHintThenCreditsJustOneWord() throws {
+        let suite = "test.aybread.\(UUID().uuidString)"
+        let storage = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { storage.removePersistentDomain(forName: suite) }
+        let journal = Journal(storage: storage)
+        XCTAssertTrue(journal.needsFirstSign)
+        var sign = try XCTUnwrap(FirstSign.example)
+        XCTAssertEqual(sign.exit.response(.english), "Exit")
+        XCTAssertEqual(sign.entrance.response(.english), "Entrance")
+        XCTAssertNotEqual(sign.entrance.eastern, sign.entrance.western)
+        XCTAssertNil(sign.choose(sign.entrance))
+        XCTAssertTrue(sign.triedEntrance)
+        XCTAssertFalse(sign.solved)
+        let read = try XCTUnwrap(sign.choose(sign.exit))
+        XCTAssertTrue(sign.solved)
+        XCTAssertNil(sign.choose(sign.exit))
+        journal.book.submit(read, correct: true, now: now, calendar: calendar)
+        journal.book.accent = .western
+        journal.book.language = .turkish
+        journal.leaveFirstSign(startLesson: true)
+        XCTAssertEqual(journal.session?.lesson?.id, 1)
+        XCTAssertEqual(journal.book.today(now, calendar: calendar), 1)
+        XCTAssertTrue(journal.book.completed.isEmpty)
+        XCTAssertTrue(journal.book.missed.isEmpty)
+        let restored = Journal(storage: storage)
+        XCTAssertFalse(restored.needsFirstSign)
+        XCTAssertEqual(restored.book, journal.book)
+        XCTAssertNil(restored.session)
+    }
+
+    func testSkipIsPersistentAndDoesNotStartOrScoreALesson() throws {
+        let suite = "test.aybread.\(UUID().uuidString)"
+        let storage = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { storage.removePersistentDomain(forName: suite) }
+        let journal = Journal(storage: storage)
+        journal.leaveFirstSign(startLesson: false)
+        journal.leaveFirstSign(startLesson: true)
+        XCTAssertFalse(journal.needsFirstSign)
+        XCTAssertNil(journal.session)
+        XCTAssertFalse(Journal(storage: storage).needsFirstSign)
+        XCTAssertNil(storage.object(forKey: "aybread.progress.1"))
+    }
+
+    func testExistingPreferencesBypassFirstSignEvenWithoutScores() throws {
+        let suite = "test.aybread.\(UUID().uuidString)"
+        let storage = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { storage.removePersistentDomain(forName: suite) }
+        var book = ReadingProgress()
+        book.accent = .western
+        book.language = .french
+        storage.set(try JSONEncoder().encode(book), forKey: "aybread.progress.1")
+        let journal = Journal(storage: storage)
+        XCTAssertFalse(journal.needsFirstSign)
+        XCTAssertEqual(journal.book, book)
+        XCTAssertNil(journal.session)
+    }
+
+    func testJourneyLeadsWithMissesThenDueCardsAndCapsReview() throws {
+        var book = ReadingProgress()
+        guard case .lesson(let first) = book.nextStep(at: now) else { return XCTFail("Expected lesson") }
+        XCTAssertEqual(first.id, 1)
+        let past = now.addingTimeInterval(-2 * 86400)
+        for card in ReaderBook.all.prefix(15) {
+            book.submit(card, correct: true, now: past, calendar: calendar)
+        }
+        let missed = try XCTUnwrap(ReaderBook.all.last)
+        book.submit(missed, correct: false, now: now, calendar: calendar)
+        guard case .review(let cards) = book.nextStep(at: now) else { return XCTFail("Expected review") }
+        XCTAssertEqual(cards, [missed] + Array(book.due(at: now).prefix(11)))
+        XCTAssertEqual(Set(cards).count, 12)
+        for card in book.missed + book.due(at: now) {
+            book.submit(card, correct: true, now: now, calendar: calendar)
+        }
+        guard case .lesson(let day) = book.nextStep(at: now) else { return XCTFail("Expected lesson") }
+        XCTAssertEqual(day.id, 1)
+    }
+
+    func testCompletedJourneyOffersMixUntilReviewIsDue() throws {
+        var book = ReadingProgress()
+        for day in ReaderBook.days {
+            for card in day.cards { book.submit(card, correct: true, now: now, calendar: calendar) }
+            book.complete(day, sceneCorrect: true)
+        }
+        guard case .mix = book.nextStep(at: now) else { return XCTFail("Expected reading mix") }
+        let due = try XCTUnwrap(book.nextReview(after: now))
+        guard case .review(let cards) = book.nextStep(at: due) else { return XCTFail("Expected review") }
+        XCTAssertEqual(cards.count, 12)
+    }
+
+    func testFinishedAttemptCountsOnceEvenWithAZeroScoreAndRetry() throws {
+        var attempt = ReadingAttempt()
+        var book = ReadingProgress()
+        let card = try XCTUnwrap(ReaderBook.words.first)
+        var round = StudyRound(StudyRoute(title: "Review", cards: [card]))
+        XCTAssertFalse(attempt.claim(finished: true, count: 0))
+        round.start(language: .english)
+        let key = try XCTUnwrap(round.prompt?.key)
+        round.submit((key + 1) % 3, book: &book, now: now)
+        XCTAssertFalse(attempt.claim(finished: round.done, count: round.originalCount))
+        round.advance(language: .english)
+        XCTAssertEqual(round.rightOnFirstPass, 0)
+        XCTAssertTrue(attempt.claim(finished: round.done, count: round.originalCount))
+        XCTAssertFalse(attempt.claim(finished: round.done, count: round.originalCount))
+        round.retry(language: .english)
+        let retryAnswer = try XCTUnwrap(round.prompt?.key)
+        round.submit(retryAnswer, book: &book, now: now)
+        round.advance(language: .english)
+        XCTAssertTrue(round.done)
+        XCTAssertTrue(round.errors.isEmpty)
+        XCTAssertFalse(attempt.claim(finished: round.done, count: round.originalCount))
+    }
+
     func testAllTraditionalLettersCoveredOnceWithTwoCombinations() {
         XCTAssertEqual(ReaderBook.days.map(\.id), Array(1...30))
         XCTAssertEqual(ReaderBook.words.count, 103)
