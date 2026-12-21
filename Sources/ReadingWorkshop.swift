@@ -43,6 +43,7 @@ struct ReadingWorkshop: View {
         .frame(maxWidth: .infinity)
         .foregroundStyle(Dye.ink)
         .background(Dye.paper.ignoresSafeArea())
+        .onAppear { ReviewMilestone.cancel.send(()) }
     }
 
     private var setup: some View {
@@ -156,7 +157,7 @@ struct ReadingWorkshop: View {
             Button(last ? "See score" : "Next text") {
                 round?.next()
                 if let game = round, attempt.claim(finished: game.finished, count: game.prompts.count) {
-                    ReviewMilestone.record()
+                    journal.completedAttempt()
                 }
             }.buttonStyle(PageButton())
         }

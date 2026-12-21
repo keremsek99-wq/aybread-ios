@@ -244,6 +244,7 @@ final class Journal: ObservableObject {
     private let storage: UserDefaults
     private static let key = "aybread.progress.1"
     private static let firstSignKey = "aybread.firstSign.closed"
+    private var pendingCompletions: [Date] = []
 
     @Published private(set) var needsFirstSign: Bool
     @Published var session: StudyRoute?
@@ -265,6 +266,19 @@ final class Journal: ObservableObject {
         } else {
             book = ReadingProgress()
         }
+    }
+
+    // A lesson can lead straight to another lesson or a nested workshop.
+    // Keep each completion time but wait until the outer presentation closes.
+    @MainActor func completedAttempt() {
+        pendingCompletions.append(.now)
+    }
+
+    @MainActor func practiceDismissed() {
+        guard !pendingCompletions.isEmpty else { return }
+        let completed = pendingCompletions
+        pendingCompletions.removeAll()
+        ReviewMilestone.record(completions: completed)
     }
 
     func leaveFirstSign(startLesson: Bool) {

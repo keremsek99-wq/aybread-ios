@@ -40,7 +40,7 @@ struct ReadingPractice: View {
         .frame(maxWidth: .infinity)
         .background(Dye.paper.ignoresSafeArea())
         .sheet(isPresented: $information) { ReadingNotes() }
-        .sheet(isPresented: $workshopPresented) {
+        .sheet(isPresented: $workshopPresented, onDismiss: { journal.practiceDismissed() }) {
             ProGate { ReadingWorkshop() }
         }
     }

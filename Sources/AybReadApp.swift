@@ -143,7 +143,10 @@ struct ReaderTabs: View {
             if newValue == .active { moment = Date() }
         }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in moment = Date() }
-        .fullScreenCover(item: $journal.session, onDismiss: { moment = Date() }) { route in
+        .fullScreenCover(item: $journal.session, onDismiss: {
+            moment = Date()
+            journal.practiceDismissed()
+        }) { route in
             StudyView(route: route).environmentObject(journal)
         }
     }

@@ -53,6 +53,7 @@ struct StudyView: View {
         .foregroundStyle(Dye.ink)
         .background(Dye.paper.ignoresSafeArea())
         .onAppear {
+            ReviewMilestone.cancel.send(())
             if round.route.lesson == nil { round.start(language: language) }
         }
         .confirmationDialog("Leave this practice?", isPresented: $exitPrompt, titleVisibility: .visible) {
@@ -115,7 +116,7 @@ struct StudyView: View {
             Button(round.last ? "See results" : "Next") {
                 round.advance(language: language)
                 if attempt.claim(finished: round.done, count: round.originalCount) {
-                    ReviewMilestone.record()
+                    journal.completedAttempt()
                 }
             }.buttonStyle(PageButton())
         } else if round.route.mode == .build {
