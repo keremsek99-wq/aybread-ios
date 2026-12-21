@@ -1,0 +1,2375 @@
+{
+  "alphabet": [
+    {
+      "face": "Ա",
+      "small": "ա",
+      "east": "a",
+      "west": "a"
+    },
+    {
+      "face": "Բ",
+      "small": "բ",
+      "east": "b",
+      "west": "p’"
+    },
+    {
+      "face": "Գ",
+      "small": "գ",
+      "east": "g",
+      "west": "k’"
+    },
+    {
+      "face": "Դ",
+      "small": "դ",
+      "east": "d",
+      "west": "t’"
+    },
+    {
+      "face": "Ե",
+      "small": "ե",
+      "east": "ye / e",
+      "west": "ye / e"
+    },
+    {
+      "face": "Զ",
+      "small": "զ",
+      "east": "z",
+      "west": "z"
+    },
+    {
+      "face": "Է",
+      "small": "է",
+      "east": "e",
+      "west": "e"
+    },
+    {
+      "face": "Ը",
+      "small": "ը",
+      "east": "ə",
+      "west": "ə"
+    },
+    {
+      "face": "Թ",
+      "small": "թ",
+      "east": "t’",
+      "west": "t’"
+    },
+    {
+      "face": "Ժ",
+      "small": "ժ",
+      "east": "zh",
+      "west": "zh"
+    },
+    {
+      "face": "Ի",
+      "small": "ի",
+      "east": "i",
+      "west": "i"
+    },
+    {
+      "face": "Լ",
+      "small": "լ",
+      "east": "l",
+      "west": "l"
+    },
+    {
+      "face": "Խ",
+      "small": "խ",
+      "east": "kh",
+      "west": "kh"
+    },
+    {
+      "face": "Ծ",
+      "small": "ծ",
+      "east": "ts",
+      "west": "dz"
+    },
+    {
+      "face": "Կ",
+      "small": "կ",
+      "east": "k",
+      "west": "g"
+    },
+    {
+      "face": "Հ",
+      "small": "հ",
+      "east": "h",
+      "west": "h"
+    },
+    {
+      "face": "Ձ",
+      "small": "ձ",
+      "east": "dz",
+      "west": "ts’"
+    },
+    {
+      "face": "Ղ",
+      "small": "ղ",
+      "east": "gh",
+      "west": "gh"
+    },
+    {
+      "face": "Ճ",
+      "small": "ճ",
+      "east": "ch",
+      "west": "j"
+    },
+    {
+      "face": "Մ",
+      "small": "մ",
+      "east": "m",
+      "west": "m"
+    },
+    {
+      "face": "Յ",
+      "small": "յ",
+      "east": "y",
+      "west": "y / h"
+    },
+    {
+      "face": "Ն",
+      "small": "ն",
+      "east": "n",
+      "west": "n"
+    },
+    {
+      "face": "Շ",
+      "small": "շ",
+      "east": "sh",
+      "west": "sh"
+    },
+    {
+      "face": "Ո",
+      "small": "ո",
+      "east": "vo / o",
+      "west": "vo / o"
+    },
+    {
+      "face": "Չ",
+      "small": "չ",
+      "east": "ch’",
+      "west": "ch’"
+    },
+    {
+      "face": "Պ",
+      "small": "պ",
+      "east": "p",
+      "west": "b"
+    },
+    {
+      "face": "Ջ",
+      "small": "ջ",
+      "east": "j",
+      "west": "ch’"
+    },
+    {
+      "face": "Ռ",
+      "small": "ռ",
+      "east": "rr",
+      "west": "rr"
+    },
+    {
+      "face": "Ս",
+      "small": "ս",
+      "east": "s",
+      "west": "s"
+    },
+    {
+      "face": "Վ",
+      "small": "վ",
+      "east": "v",
+      "west": "v"
+    },
+    {
+      "face": "Տ",
+      "small": "տ",
+      "east": "t",
+      "west": "d"
+    },
+    {
+      "face": "Ր",
+      "small": "ր",
+      "east": "r",
+      "west": "r"
+    },
+    {
+      "face": "Ց",
+      "small": "ց",
+      "east": "ts’",
+      "west": "ts’"
+    },
+    {
+      "face": "Ւ",
+      "small": "ւ",
+      "east": "v / u",
+      "west": "v / u"
+    },
+    {
+      "face": "Փ",
+      "small": "փ",
+      "east": "p’",
+      "west": "p’"
+    },
+    {
+      "face": "Ք",
+      "small": "ք",
+      "east": "k’",
+      "west": "k’"
+    },
+    {
+      "face": "Օ",
+      "small": "օ",
+      "east": "o",
+      "west": "o"
+    },
+    {
+      "face": "Ֆ",
+      "small": "ֆ",
+      "east": "f",
+      "west": "f"
+    },
+    {
+      "face": "ՈՒ",
+      "small": "ու",
+      "east": "u",
+      "west": "u"
+    },
+    {
+      "face": "ԵՎ",
+      "small": "և",
+      "east": "yev / ev",
+      "west": "yev / ev"
+    }
+  ],
+  "days": [
+    {
+      "id": 1,
+      "title": "Find the exit",
+      "symbol": "arrow.up.right.square",
+      "forms": [
+        "ե",
+        "լ",
+        "ք"
+      ],
+      "note": "Read from left to right. At the start of this sign, Ե sounds like ye. Find the matching small letters, then read the whole sign.",
+      "words": [
+        {
+          "face": "ԵԼՔ",
+          "east": "yelk’",
+          "west": "yelk’",
+          "en": "Exit",
+          "fr": "Sortie",
+          "ru": "Выход",
+          "tr": "Çıkış"
+        }
+      ],
+      "scene": {
+        "text": "ԵԼՔ  →",
+        "translation": "Exit on the right.",
+        "question": "What does this arrow point to?",
+        "options": [
+          "An entrance",
+          "An exit",
+          "A ticket desk"
+        ],
+        "answer": 1,
+        "why": "ԵԼՔ means exit. The arrow tells you which way to go.",
+        "sources": [
+          "https://www.haylingua.am/armenian-for-travelers/signs"
+        ]
+      },
+      "local": {
+        "title": "Çıkışı bul",
+        "note": "Soldan sağa oku. Ե bu tabelanın başında “ye” gibi okunur. Önce büyük ve küçük harfleri eşleştir.",
+        "translation": "Sağda çıkış.",
+        "question": "Ok neyi gösteriyor?",
+        "options": [
+          "Giriş",
+          "Çıkış",
+          "Bilet gişesi"
+        ],
+        "why": "ԵԼՔ çıkış demek. Ok çıkışın yönünü gösteriyor."
+      }
+    },
+    {
+      "id": 2,
+      "title": "The other door",
+      "symbol": "door.left.hand.open",
+      "forms": [
+        "մ",
+        "ո",
+        "ւ",
+        "տ",
+        "ու"
+      ],
+      "note": "Ո and Ւ combine to make ՈՒ. Here they sound like the vowel in food. Read the pair together.",
+      "words": [
+        {
+          "face": "ՄՈՒՏՔ",
+          "east": "mutk’",
+          "west": "mudk’",
+          "en": "Entrance",
+          "fr": "Entrée",
+          "ru": "Вход",
+          "tr": "Giriş"
+        }
+      ],
+      "scene": {
+        "text": "←  ՄՈՒՏՔ       ԵԼՔ  →",
+        "translation": "Entrance on the left, exit on the right.",
+        "question": "You are going in. Which way do you turn?",
+        "options": [
+          "Left",
+          "Right",
+          "Neither door"
+        ],
+        "answer": 0,
+        "why": "Look for ՄՈՒՏՔ. The two letters ՈՒ form one reading unit.",
+        "sources": [
+          "https://www.haylingua.am/armenian-for-travelers/signs"
+        ]
+      },
+      "local": {
+        "title": "Diğer kapı",
+        "note": "Ո ve Ւ yan yana geldiğinde ՈՒ olur. Bu örnekte ikisini birlikte “u” diye oku.",
+        "translation": "Solda giriş, sağda çıkış.",
+        "question": "İçeri girmek istiyorsun. Hangi tarafa dönersin?",
+        "options": [
+          "Sola",
+          "Sağa",
+          "İki kapıdan da giremem"
+        ],
+        "why": "ՄՈՒՏՔ giriş demek. Ortadaki ՈՒ tek ses verir."
+      }
+    },
+    {
+      "id": 3,
+      "title": "Open for business",
+      "symbol": "storefront",
+      "forms": [
+        "ա",
+        "բ",
+        "ց",
+        "է"
+      ],
+      "note": "A sign ending in Է can describe how things are. Watch what happens to Բ when you change the sound guide.",
+      "words": [
+        {
+          "face": "ԲԱՑ Է",
+          "east": "bats’ e",
+          "west": "p’ats’ e",
+          "en": "It’s open",
+          "fr": "C’est ouvert",
+          "ru": "Открыто",
+          "tr": "Açık"
+        }
+      ],
+      "scene": {
+        "text": "ՄՈՒՏՔ\nԲԱՑ Է",
+        "translation": "The entrance is open.",
+        "question": "Which statement matches the notice?",
+        "options": [
+          "The exit is closed.",
+          "The exit is open.",
+          "The entrance is open."
+        ],
+        "answer": 2,
+        "why": "ՄՈՒՏՔ names the entrance. ԲԱՑ Է says it is open.",
+        "sources": [
+          "https://www.haylingua.am/armenian-for-travelers/signs"
+        ]
+      },
+      "local": {
+        "title": "Dükkân açık mı?",
+        "note": "Bir tabelanın sonundaki Է durumu bildirir. Բ harfinin iki okunuşunu karşılaştır.",
+        "translation": "Giriş açık.",
+        "question": "Tabelaya göre hangisi doğru?",
+        "options": [
+          "Çıkış kapalı.",
+          "Çıkış açık.",
+          "Giriş açık."
+        ],
+        "why": "ՄՈՒՏՔ girişi, ԲԱՑ Է açık olduğunu söylüyor."
+      }
+    },
+    {
+      "id": 4,
+      "title": "Back tomorrow",
+      "symbol": "lock",
+      "forms": [
+        "կ",
+        "փ",
+        "ն"
+      ],
+      "note": "Spot the first letter of ՓԱԿ before looking at Է. The earlier sign for open ends exactly the same way.",
+      "words": [
+        {
+          "face": "ՓԱԿ Է",
+          "east": "p’ak e",
+          "west": "p’ag e",
+          "en": "It’s closed",
+          "fr": "C’est fermé",
+          "ru": "Закрыто",
+          "tr": "Kapalı"
+        },
+        {
+          "face": "տուն",
+          "east": "tun",
+          "west": "dun",
+          "en": "House",
+          "fr": "Maison",
+          "ru": "Дом",
+          "tr": "Ev"
+        },
+        {
+          "face": "անուն",
+          "east": "anun",
+          "west": "anun",
+          "en": "Name",
+          "fr": "Nom",
+          "ru": "Имя",
+          "tr": "İsim"
+        }
+      ],
+      "scene": {
+        "text": "ՄՈՒՏՔ  ·  ՓԱԿ Է\nԵԼՔ  ·  ԲԱՑ Է",
+        "translation": "Entrance closed. Exit open.",
+        "question": "Which door is closed?",
+        "options": [
+          "The entrance",
+          "The exit",
+          "Both doors"
+        ],
+        "answer": 0,
+        "why": "ՓԱԿ Է follows ՄՈՒՏՔ, while the second line says ԲԱՑ Է.",
+        "sources": [
+          "https://www.haylingua.am/armenian-for-travelers/signs"
+        ]
+      },
+      "local": {
+        "title": "Yarın tekrar gel",
+        "note": "Açık ve kapalı tabelaları aynı Է ile bitiyor. İlk kelimenin başındaki Փ harfini ara.",
+        "translation": "Giriş kapalı. Çıkış açık.",
+        "question": "Hangi kapı kapalı?",
+        "options": [
+          "Giriş",
+          "Çıkış",
+          "İkisi de"
+        ],
+        "why": "ՄՈՒՏՔ yanında ՓԱԿ Է yazıyor. Diğer satırdaki ԲԱՑ Է açık demek."
+      }
+    },
+    {
+      "id": 5,
+      "title": "Family photos",
+      "symbol": "photo.on.rectangle",
+      "forms": [
+        "հ",
+        "յ",
+        "ր",
+        "պ"
+      ],
+      "note": "In մայր and հայր the last three letters match. Only the first sound changes. Look for այ, close to the sound in eye.",
+      "words": [
+        {
+          "face": "մայր",
+          "east": "mayr",
+          "west": "mayr",
+          "en": "Mother",
+          "fr": "Mère",
+          "ru": "Мать",
+          "tr": "Anne"
+        },
+        {
+          "face": "հայր",
+          "east": "hayr",
+          "west": "hayr",
+          "en": "Father",
+          "fr": "Père",
+          "ru": "Отец",
+          "tr": "Baba"
+        },
+        {
+          "face": "պապ",
+          "east": "pap",
+          "west": "bab",
+          "en": "Grandfather",
+          "fr": "Grand-père",
+          "ru": "Дедушка",
+          "tr": "Büyükbaba"
+        },
+        {
+          "face": "տատ",
+          "east": "tat",
+          "west": "dad",
+          "en": "Grandmother",
+          "fr": "Grand-mère",
+          "ru": "Бабушка",
+          "tr": "Büyükanne"
+        }
+      ],
+      "scene": {
+        "text": "մայր  ·  հայր\nտատ  ·  պապ",
+        "translation": "Mother, father. Grandmother, grandfather.",
+        "question": "Who is on the second line of this photo caption?",
+        "options": [
+          "The parents",
+          "Two fathers",
+          "The grandparents"
+        ],
+        "answer": 2,
+        "why": "տատ and պապ are the two grandparents. The first line names the parents.",
+        "sources": [
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf",
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"
+        ]
+      },
+      "local": {
+        "title": "Aile albümü",
+        "note": "մայր ve հայր aynı üç harfle biter. Baştaki harf değişince anlam da değişir.",
+        "translation": "Anne, baba. Büyükanne, büyükbaba.",
+        "question": "Albümde ikinci satırda kimler var?",
+        "options": [
+          "Anne ve baba",
+          "İki baba",
+          "Büyükanne ve büyükbaba"
+        ],
+        "why": "տատ büyükanne, պապ büyükbaba demek."
+      }
+    },
+    {
+      "id": 6,
+      "title": "A note from home",
+      "symbol": "heart",
+      "forms": [
+        "ս",
+        "ի",
+        "վ"
+      ],
+      "note": "The first two words share a first letter. Read the middle vowel carefully. The ո in սով gives a plain o.",
+      "words": [
+        {
+          "face": "սեր",
+          "east": "ser",
+          "west": "ser",
+          "en": "Love",
+          "fr": "Amour",
+          "ru": "Любовь",
+          "tr": "Sevgi"
+        },
+        {
+          "face": "սիրտ",
+          "east": "sirt",
+          "west": "sird",
+          "en": "Heart",
+          "fr": "Cœur",
+          "ru": "Сердце",
+          "tr": "Kalp"
+        },
+        {
+          "face": "սով",
+          "east": "sov",
+          "west": "sov",
+          "en": "Hunger",
+          "fr": "Faim",
+          "ru": "Голод",
+          "tr": "Açlık"
+        }
+      ],
+      "scene": {
+        "text": "սեր  ♥  սիրտ",
+        "translation": "Love and a heart.",
+        "question": "What does the word on the right mean?",
+        "options": [
+          "Hunger",
+          "Heart",
+          "Love"
+        ],
+        "answer": 1,
+        "why": "The middle ի and the final տ distinguish սիրտ from սեր.",
+        "sources": [
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf",
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"
+        ]
+      },
+      "local": {
+        "title": "Evden bir not",
+        "note": "սեր ve սիրտ aynı harfle başlar. Ortadaki ünlüyü bul. սով içinde ո tek başına “o” gibi okunur.",
+        "translation": "Sevgi ve kalp.",
+        "question": "Sağdaki kelime ne demek?",
+        "options": [
+          "Açlık",
+          "Kalp",
+          "Sevgi"
+        ],
+        "why": "սիրտ kelimesini ortadaki ի ve sondaki տ ile tanıyabilirsin."
+      }
+    },
+    {
+      "id": 7,
+      "title": "Tea with Ani",
+      "symbol": "cup.and.saucer",
+      "forms": [
+        "ջ",
+        "թ"
+      ],
+      "note": "A name followed by ջան is an affectionate greeting. Here you also meet Ջ on the drinks menu.",
+      "words": [
+        {
+          "face": "Անի ջան",
+          "east": "Ani jan",
+          "west": "Ani ch’an",
+          "en": "Dear Ani",
+          "fr": "Chère Ani",
+          "ru": "Дорогая Ани",
+          "tr": "Sevgili Ani"
+        },
+        {
+          "face": "ջուր",
+          "east": "jur",
+          "west": "ch’ur",
+          "en": "Water",
+          "fr": "Eau",
+          "ru": "Вода",
+          "tr": "Su"
+        },
+        {
+          "face": "թեյ",
+          "east": "t’ey",
+          "west": "t’ey",
+          "en": "Tea",
+          "fr": "Thé",
+          "ru": "Чай",
+          "tr": "Çay"
+        }
+      ],
+      "scene": {
+        "text": "Անի ջան,\nթեյ, ջուր",
+        "translation": "Dear Ani, tea, water.",
+        "question": "What comes first on Ani’s drinks list?",
+        "options": [
+          "Tea",
+          "Water",
+          "Sugar"
+        ],
+        "answer": 0,
+        "why": "Անի ջան addresses Ani. The list starts with թեյ.",
+        "sources": [
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf",
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"
+        ]
+      },
+      "local": {
+        "title": "Ani ile çay",
+        "note": "İsmin ardından gelen ջան yakınlık ifade eder. Su kelimesinde de aynı Ջ harfini ara.",
+        "translation": "Sevgili Ani, çay, su.",
+        "question": "İçeceklerin başında hangisi yazıyor?",
+        "options": [
+          "Çay",
+          "Su",
+          "Şeker"
+        ],
+        "why": "Անի ջան bir hitap. İlk içecek թեյ yani çay."
+      }
+    },
+    {
+      "id": 8,
+      "title": "On the menu",
+      "symbol": "menucard",
+      "forms": [
+        "չ",
+        "գ",
+        "շ"
+      ],
+      "note": "Գ appears twice on this menu. Compare its reading in each sound guide, then find Չ and Շ.",
+      "words": [
+        {
+          "face": "գաթա",
+          "east": "gat’a",
+          "west": "k’at’a",
+          "en": "Gata pastry",
+          "fr": "Gâteau gata",
+          "ru": "Гата",
+          "tr": "Gata çöreği"
+        },
+        {
+          "face": "գինի",
+          "east": "gini",
+          "west": "k’ini",
+          "en": "Wine",
+          "fr": "Vin",
+          "ru": "Вино",
+          "tr": "Şarap"
+        },
+        {
+          "face": "շաքար",
+          "east": "shak’ar",
+          "west": "shak’ar",
+          "en": "Sugar",
+          "fr": "Sucre",
+          "ru": "Сахар",
+          "tr": "Şeker"
+        },
+        {
+          "face": "չիր",
+          "east": "ch’ir",
+          "west": "ch’ir",
+          "en": "Dried fruit",
+          "fr": "Fruits secs",
+          "ru": "Сухофрукты",
+          "tr": "Kuru meyve"
+        }
+      ],
+      "scene": {
+        "text": "թեյ  ·  500\nգաթա  ·  700\nջուր  ·  300",
+        "translation": "Tea 500. Gata pastry 700. Water 300.",
+        "question": "Which price belongs to the pastry?",
+        "options": [
+          "300",
+          "500",
+          "700"
+        ],
+        "answer": 2,
+        "why": "Find գաթա in the middle row and read across.",
+        "sources": [
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf",
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"
+        ]
+      },
+      "local": {
+        "title": "Menüye göz at",
+        "note": "Menüde Գ ile başlayan iki kelime var. Sonra Չ ve Շ ile başlayanları bul.",
+        "translation": "Çay 500, gata 700, su 300.",
+        "question": "Çöreğin yanındaki fiyat hangisi?",
+        "options": [
+          "300",
+          "500",
+          "700"
+        ],
+        "why": "Ortadaki գաթա satırının karşısına bak."
+      }
+    },
+    {
+      "id": 9,
+      "title": "At the bakery",
+      "symbol": "fork.knife",
+      "forms": [
+        "խ",
+        "դ",
+        "ճ"
+      ],
+      "note": "The sound of Խ comes from the back of the throat. Read it as a single sound even though the guide uses kh.",
+      "words": [
+        {
+          "face": "խմոր",
+          "east": "khəmor",
+          "west": "khəmor",
+          "en": "Dough",
+          "fr": "Pâte",
+          "ru": "Тесто",
+          "tr": "Hamur"
+        },
+        {
+          "face": "դարչին",
+          "east": "darch’in",
+          "west": "t’arch’in",
+          "en": "Cinnamon",
+          "fr": "Cannelle",
+          "ru": "Корица",
+          "tr": "Tarçın"
+        },
+        {
+          "face": "ճաշ",
+          "east": "chash",
+          "west": "jash",
+          "en": "Lunch",
+          "fr": "Déjeuner",
+          "ru": "Обед",
+          "tr": "Öğle yemeği"
+        }
+      ],
+      "scene": {
+        "text": "խմոր  +  դարչին\nգաթա",
+        "translation": "Dough and cinnamon for gata.",
+        "question": "What goes with the dough on this bakery card?",
+        "options": [
+          "Salt",
+          "Cinnamon",
+          "Tea"
+        ],
+        "answer": 1,
+        "why": "Read դարչին after the plus sign. It means cinnamon.",
+        "sources": [
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf",
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"
+        ]
+      },
+      "local": {
+        "title": "Fırında",
+        "note": "Խ tek sestir. Okuma rehberinde “kh” ile gösterilir.",
+        "translation": "Hamur ve tarçın, gata için.",
+        "question": "Fırın notunda hamurun yanına hangi malzeme eklenmiş?",
+        "options": [
+          "Tuz",
+          "Tarçın",
+          "Çay"
+        ],
+        "why": "Artı işaretinden sonra դարչին yani tarçın yazıyor."
+      }
+    },
+    {
+      "id": 10,
+      "title": "Market stalls",
+      "symbol": "basket",
+      "forms": [
+        "ձ",
+        "ղ"
+      ],
+      "note": "The Ղ at the end of աղ is a voiced sound made deep in the throat. In ձուկ, move straight from the first sound into ու.",
+      "words": [
+        {
+          "face": "ձուկ",
+          "east": "dzuk",
+          "west": "ts’ug",
+          "en": "Fish",
+          "fr": "Poisson",
+          "ru": "Рыба",
+          "tr": "Balık"
+        },
+        {
+          "face": "աղ",
+          "east": "agh",
+          "west": "agh",
+          "en": "Salt",
+          "fr": "Sel",
+          "ru": "Соль",
+          "tr": "Tuz"
+        },
+        {
+          "face": "խաղող",
+          "east": "khaghogh",
+          "west": "khaghogh",
+          "en": "Grapes",
+          "fr": "Raisin",
+          "ru": "Виноград",
+          "tr": "Üzüm"
+        }
+      ],
+      "scene": {
+        "text": "ձուկ  ·  2\nխաղող  ·  1\nաղ  ·  1",
+        "translation": "Fish ×2, grapes ×1, salt ×1.",
+        "question": "Which item appears twice on the order?",
+        "options": [
+          "Fish",
+          "Grapes",
+          "Salt"
+        ],
+        "answer": 0,
+        "why": "The 2 sits beside ձուկ. Both other entries have a 1.",
+        "sources": [
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf",
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"
+        ]
+      },
+      "local": {
+        "title": "Pazar tezgâhı",
+        "note": "աղ içindeki Ղ, boğazın gerisinde çıkar. ձուկ içindeki ու tek ses verir.",
+        "translation": "İki balık, bir üzüm, bir tuz.",
+        "question": "Hangi üründen iki tane istenmiş?",
+        "options": [
+          "Balık",
+          "Üzüm",
+          "Tuz"
+        ],
+        "why": "2 sayısı ձուկ kelimesinin karşısında."
+      }
+    },
+    {
+      "id": 11,
+      "title": "Flowers by the sea",
+      "symbol": "sun.max",
+      "forms": [
+        "ծ",
+        "օ"
+      ],
+      "note": "Օ gives an o even at the start of a word. Compare the two identical beginnings in ծով and ծաղիկ.",
+      "words": [
+        {
+          "face": "օր",
+          "east": "or",
+          "west": "or",
+          "en": "Day",
+          "fr": "Jour",
+          "ru": "День",
+          "tr": "Gün"
+        },
+        {
+          "face": "ծով",
+          "east": "tsov",
+          "west": "dzov",
+          "en": "Sea",
+          "fr": "Mer",
+          "ru": "Море",
+          "tr": "Deniz"
+        },
+        {
+          "face": "ծաղիկ",
+          "east": "tsaghik",
+          "west": "dzaghig",
+          "en": "Flower",
+          "fr": "Fleur",
+          "ru": "Цветок",
+          "tr": "Çiçek"
+        }
+      ],
+      "scene": {
+        "text": "ծով  ·  09:00\nծաղիկ  ·  11:00",
+        "translation": "Sea at 09:00. Flower at 11:00.",
+        "question": "A photographer has two subjects. Which comes later?",
+        "options": [
+          "The sea",
+          "The flower",
+          "Both together"
+        ],
+        "answer": 1,
+        "why": "Both words start with ծ. The longer one, ծաղիկ, is next to 11:00.",
+        "sources": [
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf",
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"
+        ]
+      },
+      "local": {
+        "title": "Deniz kıyısında",
+        "note": "Օ, kelime başında da “o” sesini verir. ծով ve ծաղիկ kelimelerinin başına dikkat et.",
+        "translation": "Deniz 09.00, çiçek 11.00.",
+        "question": "Fotoğrafçı hangisini daha geç çekecek?",
+        "options": [
+          "Deniz",
+          "Çiçek",
+          "İkisini aynı anda"
+        ],
+        "why": "İkisi de ծ ile başlıyor. 11.00’in yanında daha uzun olan ծաղիկ yazıyor."
+      }
+    },
+    {
+      "id": 12,
+      "title": "Movie night",
+      "symbol": "film",
+      "forms": [
+        "ֆ",
+        "ժ",
+        "զ"
+      ],
+      "note": "Ֆ often appears in borrowed words. Ժ is close to the s in pleasure. Զ makes the sound in zoo.",
+      "words": [
+        {
+          "face": "ֆիլմ",
+          "east": "film",
+          "west": "film",
+          "en": "Movie",
+          "fr": "Film",
+          "ru": "Фильм",
+          "tr": "Film"
+        },
+        {
+          "face": "ժամ",
+          "east": "zham",
+          "west": "zham",
+          "en": "Hour",
+          "fr": "Heure",
+          "ru": "Час",
+          "tr": "Saat (süre)"
+        },
+        {
+          "face": "զանգ",
+          "east": "zang",
+          "west": "zank’",
+          "en": "Ring of a bell",
+          "fr": "Sonnerie",
+          "ru": "Звонок",
+          "tr": "Zil sesi"
+        }
+      ],
+      "scene": {
+        "text": "ֆիլմ  ·  19:00\n2 ժամ",
+        "translation": "Film at 19:00. Duration 2 hours.",
+        "question": "How long is the film?",
+        "options": [
+          "One hour",
+          "Seven hours",
+          "Two hours"
+        ],
+        "answer": 2,
+        "why": "ժամ is a unit of time here. The 2 gives the duration, while 19:00 is the start.",
+        "sources": [
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf",
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"
+        ]
+      },
+      "local": {
+        "title": "Sinema akşamı",
+        "note": "Ֆ daha çok başka dillerden gelen kelimelerde görülür. Rehberdeki “zh” Türkçedeki j sesine yakındır.",
+        "translation": "Film 19.00’da, süresi iki saat.",
+        "question": "Film ne kadar sürüyor?",
+        "options": [
+          "Bir saat",
+          "Yedi saat",
+          "İki saat"
+        ],
+        "why": "ժամ burada süre bildiriyor. 19.00 başlangıç saati."
+      }
+    },
+    {
+      "id": 13,
+      "title": "A table for family",
+      "symbol": "person.2",
+      "forms": [
+        "ը",
+        "ռ"
+      ],
+      "note": "Ը begins with a soft uh. Ռ is a stronger roll than Ր. Read the final sound of նուռ out loud.",
+      "words": [
+        {
+          "face": "ընտանիք",
+          "east": "əntanik’",
+          "west": "əndanik’",
+          "en": "Family",
+          "fr": "Famille",
+          "ru": "Семья",
+          "tr": "Aile"
+        },
+        {
+          "face": "ընկեր",
+          "east": "ənker",
+          "west": "ənger",
+          "en": "Friend",
+          "fr": "Ami",
+          "ru": "Друг",
+          "tr": "Arkadaş"
+        },
+        {
+          "face": "նուռ",
+          "east": "nurr",
+          "west": "nur",
+          "en": "Pomegranate",
+          "fr": "Grenade",
+          "ru": "Гранат",
+          "tr": "Nar"
+        }
+      ],
+      "scene": {
+        "text": "ընտանիք  ·  4\nընկեր  ·  1",
+        "translation": "Four family members and one friend.",
+        "question": "Which group has one person?",
+        "options": [
+          "A friend",
+          "The family",
+          "Both groups"
+        ],
+        "answer": 0,
+        "why": "ընկեր means friend. Its line ends in 1.",
+        "sources": [
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf",
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"
+        ]
+      },
+      "local": {
+        "title": "Sofraya kim geliyor?",
+        "note": "Ը kısa ve nötr bir ünlüdür. Ռ ile Ր seslerini karşılaştır.",
+        "translation": "Aileden dört kişi ve bir arkadaş.",
+        "question": "Listeye göre hangi gruptan bir kişi var?",
+        "options": [
+          "Arkadaş",
+          "Aile",
+          "İki gruptan da"
+        ],
+        "why": "ընկեր arkadaş demek. Karşısında 1 var."
+      }
+    },
+    {
+      "id": 14,
+      "title": "An invitation",
+      "symbol": "envelope.open",
+      "forms": [
+        "և"
+      ],
+      "note": "Look for և joining two names. In modern capitals you will see ԵՎ. Older and traditional writing can use եւ or ԵՒ.",
+      "words": [
+        {
+          "face": "Անի և Արամ",
+          "east": "Ani yev Aram",
+          "west": "Ani yev Aram",
+          "en": "Ani and Aram",
+          "fr": "Ani et Aram",
+          "ru": "Ани и Арам",
+          "tr": "Ani ve Aram"
+        },
+        {
+          "face": "Հրավեր",
+          "east": "həraver",
+          "west": "həraver",
+          "en": "Invitation",
+          "fr": "Invitation",
+          "ru": "Приглашение",
+          "tr": "Davetiye"
+        },
+        {
+          "face": "հարսանիք",
+          "east": "harsanik’",
+          "west": "harsanik’",
+          "en": "Wedding",
+          "fr": "Mariage",
+          "ru": "Свадьба",
+          "tr": "Düğün"
+        },
+        {
+          "face": "տորթ",
+          "east": "tort’",
+          "west": "dort’",
+          "en": "Cake",
+          "fr": "Gâteau",
+          "ru": "Торт",
+          "tr": "Pasta"
+        }
+      ],
+      "scene": {
+        "text": "Հրավեր\nԱնի և Արամ\nհարսանիք  ·  18:00",
+        "translation": "Invitation. Ani and Aram. Wedding at 18:00.",
+        "question": "What event are Ani and Aram inviting you to?",
+        "options": [
+          "A movie",
+          "A wedding",
+          "A family lunch"
+        ],
+        "answer": 1,
+        "why": "հարսանիք names the event. The և in the line above joins the names.",
+        "sources": [
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf",
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"
+        ]
+      },
+      "local": {
+        "title": "Bir davetiye",
+        "note": "և iki ismi bağlar. Modern büyük harfli yazıda ԵՎ biçimini de görebilirsin.",
+        "translation": "Davetiye. Ani ve Aram. Düğün 18.00’de.",
+        "question": "Ani ve Aram seni hangi etkinliğe davet ediyor?",
+        "options": [
+          "Sinema",
+          "Düğün",
+          "Aile yemeği"
+        ],
+        "why": "հարսանիք düğün demek. İki isim և ile bağlanıyor."
+      }
+    },
+    {
+      "id": 15,
+      "title": "Outside the station",
+      "symbol": "tram.fill",
+      "words": [
+        {
+          "face": "կանգառ",
+          "east": "kangarr",
+          "west": "gank’ar",
+          "en": "Bus stop",
+          "fr": "Arrêt de bus",
+          "ru": "Автобусная остановка",
+          "tr": "Otobüs durağı"
+        },
+        {
+          "face": "մետրո",
+          "east": "metro",
+          "west": "medro",
+          "en": "Metro",
+          "fr": "Métro",
+          "ru": "Метро",
+          "tr": "Metro"
+        },
+        {
+          "face": "տաքսի",
+          "east": "tak’si",
+          "west": "dak’si",
+          "en": "Taxi",
+          "fr": "Taxi",
+          "ru": "Такси",
+          "tr": "Taksi"
+        },
+        {
+          "face": "կայան",
+          "east": "kayan",
+          "west": "gayan",
+          "en": "Station",
+          "fr": "Station",
+          "ru": "Станция",
+          "tr": "İstasyon"
+        }
+      ],
+      "note": "Read each sign before following its arrow. Match the capital Տ with the small տ in your first lessons.",
+      "forms": [],
+      "local": {
+        "title": "İstasyon çıkışında",
+        "note": "Önce tabelayı oku, sonra oka bak. ՏԱՔՍԻ ve տաքսի sözcüklerinin başındaki Տ ile տ aynı harfin büyük ve küçük biçimleri.",
+        "translation": "Metro sağda, taksiler solda, otobüs durağı ileride.",
+        "question": "Taksiye binmek için hangi yöne gitmelisin?",
+        "options": [
+          "Dümdüz",
+          "Sola",
+          "Sağa"
+        ],
+        "why": "ՏԱՔՍԻ, taksi demek. Yanındaki ok solu gösteriyor."
+      },
+      "scene": {
+        "text": "ՄԵՏՐՈ →\nՏԱՔՍԻ ←\nԿԱՆԳԱՌ ↑",
+        "question": "Which way should you go for a taxi?",
+        "options": [
+          "Straight ahead",
+          "Left",
+          "Right"
+        ],
+        "answer": 1,
+        "translation": "Metro to the right, taxis to the left, bus stop straight ahead.",
+        "why": "ՏԱՔՍԻ matches տաքսի. Its arrow points left.",
+        "sources": [
+          "https://www.haylingua.am/armenian-for-travelers/signs",
+          "https://www.haylingua.am/ru/armenian-vocabulary/transport",
+          "https://en.wiktionary.org/wiki/%D5%AF%D5%A1%D5%B6%D5%A3%D5%A1%D5%BC",
+          "https://en.wiktionary.org/wiki/%D5%B4%D5%A5%D5%BF%D6%80%D5%B8",
+          "https://en.wiktionary.org/wiki/%D5%BF%D5%A1%D6%84%D5%BD%D5%AB",
+          "https://en.wiktionary.org/wiki/%D5%AF%D5%A1%D5%B5%D5%A1%D5%B6"
+        ]
+      }
+    },
+    {
+      "id": 16,
+      "title": "On the departure board",
+      "symbol": "train.side.front.car",
+      "words": [
+        {
+          "face": "տոմս",
+          "east": "toms",
+          "west": "doms",
+          "en": "Ticket",
+          "fr": "Billet",
+          "ru": "Билет",
+          "tr": "Bilet"
+        },
+        {
+          "face": "գնացք",
+          "east": "gənats’k’",
+          "west": "k’ənats’k’",
+          "en": "Train",
+          "fr": "Train",
+          "ru": "Поезд",
+          "tr": "Tren"
+        },
+        {
+          "face": "ժամանում",
+          "east": "zhamanum",
+          "west": "zhamanum",
+          "en": "Arrival",
+          "fr": "Arrivée",
+          "ru": "Прибытие",
+          "tr": "Varış"
+        },
+        {
+          "face": "մեկնում",
+          "east": "meknum",
+          "west": "megnum",
+          "en": "Departure",
+          "fr": "Départ",
+          "ru": "Отправление",
+          "tr": "Kalkış"
+        }
+      ],
+      "note": "The two timetable labels both end in ում. Read their first letters to tell them apart.",
+      "forms": [],
+      "local": {
+        "title": "Tren saatleri",
+        "note": "ժամանում ve մեկնում sözcüklerinin ikisi de ում ile bitiyor. Ayırt etmek için ilk harflerine bak.",
+        "translation": "12 numaralı tren 09.15’te kalkıyor, 10.45’te varıyor.",
+        "question": "12 numaralı trenin varış saati kaç?",
+        "options": [
+          "09:15",
+          "10:15",
+          "10:45"
+        ],
+        "why": "Ժամանում varışı, Մեկնում kalkışı gösteriyor. Varış satırında 10:45 yazıyor."
+      },
+      "scene": {
+        "text": "Գնացք № 12\nՄեկնում՝ 09:15\nԺամանում՝ 10:45",
+        "question": "When does train 12 arrive?",
+        "options": [
+          "09:15",
+          "10:15",
+          "10:45"
+        ],
+        "answer": 2,
+        "translation": "Train 12 departs at 09:15 and arrives at 10:45.",
+        "why": "Ժամանում labels the arrival time. The other row, Մեկնում, gives the departure time.",
+        "sources": [
+          "https://www.railway.am/infodocs/almast_shorja_arm.pdf",
+          "https://en.wiktionary.org/wiki/%D5%BF%D5%B8%D5%B4%D5%BD",
+          "https://en.wiktionary.org/wiki/%D5%A3%D5%B6%D5%A1%D6%81%D6%84",
+          "https://en.wiktionary.org/wiki/%D5%AA%D5%A1%D5%B4%D5%A1%D5%B6%D5%B8%D6%82%D5%B4",
+          "https://en.wiktionary.org/wiki/%D5%B4%D5%A5%D5%AF%D5%B6%D5%B8%D6%82%D5%B4"
+        ]
+      }
+    },
+    {
+      "id": 17,
+      "title": "A walk through town",
+      "symbol": "building.columns.fill",
+      "words": [
+        {
+          "face": "փողոց",
+          "east": "p’oghots’",
+          "west": "p’oghots’",
+          "en": "Street",
+          "fr": "Rue",
+          "ru": "Улица",
+          "tr": "Sokak"
+        },
+        {
+          "face": "քաղաք",
+          "east": "k’aghak’",
+          "west": "k’aghak’",
+          "en": "City",
+          "fr": "Ville",
+          "ru": "Город",
+          "tr": "Şehir"
+        },
+        {
+          "face": "թանգարան",
+          "east": "t’angaran",
+          "west": "t’ank’aran",
+          "en": "Museum",
+          "fr": "Musée",
+          "ru": "Музей",
+          "tr": "Müze"
+        },
+        {
+          "face": "այգի",
+          "east": "aygi",
+          "west": "ayk’i",
+          "en": "Park",
+          "fr": "Parc",
+          "ru": "Парк",
+          "tr": "Park"
+        }
+      ],
+      "note": "Look for words you know inside longer forms. A final ը or ն can work like the English word “the”.",
+      "forms": [],
+      "local": {
+        "title": "Şehirde bir gezinti",
+        "note": "թանգարան sözcüğünü թանգարանը içinde bul. Sonuna eklenen ը, hangi müzeden söz edildiğinin bilindiğini gösterir.",
+        "translation": "Müze açık. Park kapalı.",
+        "question": "Şu anda nereyi ziyaret edebilirsin?",
+        "options": [
+          "Müzeyi",
+          "Parkı",
+          "İkisini de"
+        ],
+        "why": "Թանգարանը sözcüğünün ardından gelen բաց է, müzenin açık olduğunu söylüyor."
+      },
+      "scene": {
+        "text": "Թանգարանը բաց է։\nԱյգին փակ է։",
+        "question": "Which place can you visit now?",
+        "options": [
+          "The museum",
+          "The park",
+          "Both places"
+        ],
+        "answer": 0,
+        "translation": "The museum is open. The park is closed.",
+        "why": "Թանգարան takes ը here. The words բաց է tell you the museum is open.",
+        "sources": [
+          "https://en.wiktionary.org/wiki/%D6%83%D5%B8%D5%B2%D5%B8%D6%81",
+          "https://en.wiktionary.org/wiki/%D6%84%D5%A1%D5%B2%D5%A1%D6%84",
+          "https://en.wiktionary.org/wiki/%D5%A9%D5%A1%D5%B6%D5%A3%D5%A1%D6%80%D5%A1%D5%B6",
+          "https://en.wiktionary.org/wiki/%D5%A1%D5%B5%D5%A3%D5%AB"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "title": "Two café orders",
+      "symbol": "cup.and.saucer.fill",
+      "words": [
+        {
+          "face": "սուրճ",
+          "east": "surch",
+          "west": "surj",
+          "en": "Coffee",
+          "fr": "Café",
+          "ru": "Кофе",
+          "tr": "Kahve"
+        },
+        {
+          "face": "կաթ",
+          "east": "kat’",
+          "west": "gat’",
+          "en": "Milk",
+          "fr": "Lait",
+          "ru": "Молоко",
+          "tr": "Süt"
+        },
+        {
+          "face": "հաց",
+          "east": "hats’",
+          "west": "hats’",
+          "en": "Bread",
+          "fr": "Pain",
+          "ru": "Хлеб",
+          "tr": "Ekmek"
+        },
+        {
+          "face": "պանիր",
+          "east": "panir",
+          "west": "banir",
+          "en": "Cheese",
+          "fr": "Fromage",
+          "ru": "Сыр",
+          "tr": "Peynir"
+        }
+      ],
+      "note": "Read each name, then pause at the mark ՝ before the order. The sign և joins two items.",
+      "forms": [],
+      "local": {
+        "title": "Kafede iki sipariş",
+        "note": "Անի adından hemen sonra gelen ՝ işaretinde kısa bir ara ver. Siparişteki iki ürünü և birbirine bağlıyor.",
+        "translation": "Ani kahve ve süt, Aram çay ve ekmek sipariş etti.",
+        "question": "Aram hangi ikisini sipariş etti?",
+        "options": [
+          "Kahve ve süt",
+          "Çay ve ekmek",
+          "Çay ve peynir"
+        ],
+        "why": "Արամ ile başlayan satırda թեյ (çay) ve հաց (ekmek) yazıyor."
+      },
+      "scene": {
+        "text": "Անի՝ սուրճ և կաթ\nԱրամ՝ թեյ և հաց",
+        "question": "Which two items are for Aram?",
+        "options": [
+          "Coffee and milk",
+          "Tea and bread",
+          "Tea and cheese"
+        ],
+        "answer": 1,
+        "translation": "Ani ordered coffee and milk. Aram ordered tea and bread.",
+        "why": "Read the line that starts with Արամ. It lists թեյ and հաց together.",
+        "sources": [
+          "https://tr.wiktionary.org/wiki/%D5%BA%D5%A1%D5%B6%D5%AB%D6%80",
+          "https://en.wiktionary.org/wiki/%D5%BD%D5%B8%D6%82%D6%80%D5%B3",
+          "https://en.wiktionary.org/wiki/%D5%AF%D5%A1%D5%A9",
+          "https://en.wiktionary.org/wiki/%D5%B0%D5%A1%D6%81",
+          "https://en.wiktionary.org/wiki/%D5%BA%D5%A1%D5%B6%D5%AB%D6%80"
+        ]
+      }
+    },
+    {
+      "id": 19,
+      "title": "Two prices for bread",
+      "symbol": "tag.fill",
+      "words": [
+        {
+          "face": "գին",
+          "east": "gin",
+          "west": "k’in",
+          "en": "Price",
+          "fr": "Prix",
+          "ru": "Цена",
+          "tr": "Fiyat"
+        },
+        {
+          "face": "խանութ",
+          "east": "khanut’",
+          "west": "khanut’",
+          "en": "Shop",
+          "fr": "Magasin",
+          "ru": "Магазин",
+          "tr": "Dükkân"
+        },
+        {
+          "face": "դրամ",
+          "east": "dəram",
+          "west": "t’əram",
+          "en": "Armenian dram",
+          "fr": "Dram arménien",
+          "ru": "Армянский драм",
+          "tr": "Ermeni dramı"
+        },
+        {
+          "face": "շուկա",
+          "east": "shuka",
+          "west": "shuga",
+          "en": "Market",
+          "fr": "Marché",
+          "ru": "Рынок",
+          "tr": "Pazar yeri"
+        }
+      ],
+      "note": "A short vowel can be heard between the first two letters of դրամ. Compare the price next to each place.",
+      "forms": [],
+      "local": {
+        "title": "Ekmeğin fiyatı",
+        "note": "դրամ sözcüğünün başındaki դ ile ր arasında yazıda görünmeyen kısa bir ünlü duyulur.",
+        "translation": "Ekmek pazarda 250 dram, dükkânda 300 dram.",
+        "question": "Ekmek nerede daha ucuz?",
+        "options": [
+          "Dükkânda",
+          "İkisinde de aynı fiyat",
+          "Pazarda"
+        ],
+        "why": "Շուկա pazar demek. Bu satırdaki 250 դրամ, dükkândaki 300 dramdan daha az."
+      },
+      "scene": {
+        "text": "Շուկա · հաց՝ 250 դրամ\nԽանութ · հաց՝ 300 դրամ",
+        "question": "Where is the bread cheaper?",
+        "options": [
+          "At the shop",
+          "It costs the same",
+          "At the market"
+        ],
+        "answer": 2,
+        "translation": "Bread costs 250 drams at the market and 300 at the shop.",
+        "why": "Շուկա is the market. Its price of 250 դրամ is lower than the 300 դրամ beside Խանութ.",
+        "sources": [
+          "https://en.wiktionary.org/wiki/%D5%A3%D5%AB%D5%B6",
+          "https://en.wiktionary.org/wiki/%D5%AD%D5%A1%D5%B6%D5%B8%D6%82%D5%A9",
+          "https://en.wiktionary.org/wiki/%D5%A4%D6%80%D5%A1%D5%B4",
+          "https://en.wiktionary.org/wiki/%D5%B7%D5%B8%D6%82%D5%AF%D5%A1"
+        ]
+      }
+    },
+    {
+      "id": 20,
+      "title": "Fruit in pairs",
+      "symbol": "basket.fill",
+      "words": [
+        {
+          "face": "սալոր",
+          "east": "salor",
+          "west": "salor",
+          "en": "Plum",
+          "fr": "Prune",
+          "ru": "Слива",
+          "tr": "Erik"
+        },
+        {
+          "face": "ծիրան",
+          "east": "tsiran",
+          "west": "dziran",
+          "en": "Apricot",
+          "fr": "Abricot",
+          "ru": "Абрикос",
+          "tr": "Kayısı"
+        },
+        {
+          "face": "թութ",
+          "east": "t’ut’",
+          "west": "t’ut’",
+          "en": "Mulberry",
+          "fr": "Mûre (du mûrier)",
+          "ru": "Шелковица",
+          "tr": "Dut"
+        },
+        {
+          "face": "սեխ",
+          "east": "sekh",
+          "west": "sekh",
+          "en": "Melon",
+          "fr": "Melon",
+          "ru": "Дыня",
+          "tr": "Kavun"
+        }
+      ],
+      "note": "Look at the matching letters on either side of ու in թութ. Read the middle pair as one vowel.",
+      "forms": [],
+      "local": {
+        "title": "İkişer meyve",
+        "note": "թութ sözcüğünün başındaki ve sonundaki թ harfleri aynı. Ortadaki ու ikilisini tek bir “u” sesi olarak oku.",
+        "translation": "Kayısı ve erik 800 dram, kavun ve dut 900 dram.",
+        "question": "Kavunun yanında hangi meyve var?",
+        "options": [
+          "Dut",
+          "Erik",
+          "Kayısı"
+        ],
+        "why": "İkinci satırdaki և, Սեխ (kavun) ile թութ (dut) sözcüklerini bağlıyor."
+      },
+      "scene": {
+        "text": "Ծիրան և սալոր՝ 800 դրամ\nՍեխ և թութ՝ 900 դրամ",
+        "question": "Which fruit is paired with melon?",
+        "options": [
+          "Mulberry",
+          "Plum",
+          "Apricot"
+        ],
+        "answer": 0,
+        "translation": "Apricot and plum for 800 drams. Melon and mulberry for 900 drams.",
+        "why": "Սեխ starts the second line. The և connects it to թութ, the mulberry.",
+        "sources": [
+          "https://barik.am/fr/w/sekh.html",
+          "https://en.wiktionary.org/wiki/%D5%BD%D5%A1%D5%AC%D5%B8%D6%80",
+          "https://en.wiktionary.org/wiki/%D5%AE%D5%AB%D6%80%D5%A1%D5%B6",
+          "https://en.wiktionary.org/wiki/%D5%A9%D5%B8%D6%82%D5%A9",
+          "https://en.wiktionary.org/wiki/%D5%BD%D5%A5%D5%AD"
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "title": "Find the right taxi",
+      "symbol": "paintpalette.fill",
+      "words": [
+        {
+          "face": "կարմիր",
+          "east": "karmir",
+          "west": "garmir",
+          "en": "Red",
+          "fr": "Rouge",
+          "ru": "Красный",
+          "tr": "Kırmızı"
+        },
+        {
+          "face": "կանաչ",
+          "east": "kanach’",
+          "west": "ganach’",
+          "en": "Green",
+          "fr": "Vert",
+          "ru": "Зелёный",
+          "tr": "Yeşil"
+        },
+        {
+          "face": "դեղին",
+          "east": "deghin",
+          "west": "t’eghin",
+          "en": "Yellow",
+          "fr": "Jaune",
+          "ru": "Жёлтый",
+          "tr": "Sarı"
+        },
+        {
+          "face": "սև",
+          "east": "sev",
+          "west": "sev",
+          "en": "Black",
+          "fr": "Noir",
+          "ru": "Чёрный",
+          "tr": "Siyah"
+        }
+      ],
+      "note": "The first two colors begin with կա. Compare their third letters to tell them apart.",
+      "forms": [],
+      "local": {
+        "title": "Doğru taksiyi bul",
+        "note": "կարմիր ve կանաչ aynı iki harfle başlıyor. Üçüncü harflerine dikkat et. Birinde ր, diğerinde ն var.",
+        "translation": "Taksi sarı. Ev yeşil.",
+        "question": "Taksi ne renk?",
+        "options": [
+          "Yeşil",
+          "Kırmızı",
+          "Sarı"
+        ],
+        "why": "Տաքսին sözcüğünden sonra դեղին (sarı) geliyor. İkinci cümledeki կանաչ (yeşil) ise evin rengini anlatıyor."
+      },
+      "scene": {
+        "text": "Տաքսին դեղին է։\nՏունը կանաչ է։",
+        "question": "What color is the taxi?",
+        "options": [
+          "Green",
+          "Red",
+          "Yellow"
+        ],
+        "answer": 2,
+        "translation": "The taxi is yellow. The house is green.",
+        "why": "Տաքսին is followed by դեղին. The word կանաչ describes the house.",
+        "sources": [
+          "https://en.wiktionary.org/wiki/%D5%AF%D5%A1%D6%80%D5%B4%D5%AB%D6%80",
+          "https://en.wiktionary.org/wiki/%D5%AF%D5%A1%D5%B6%D5%A1%D5%B9",
+          "https://en.wiktionary.org/wiki/%D5%A4%D5%A5%D5%B2%D5%AB%D5%B6",
+          "https://en.wiktionary.org/wiki/%D5%BD%D6%87"
+        ]
+      }
+    },
+    {
+      "id": 22,
+      "title": "A day in three drinks",
+      "symbol": "sun.horizon.fill",
+      "words": [
+        {
+          "face": "առավոտ",
+          "east": "arravot",
+          "west": "aravod",
+          "en": "Morning",
+          "fr": "Matin",
+          "ru": "Утро",
+          "tr": "Sabah"
+        },
+        {
+          "face": "կեսօր",
+          "east": "kesor",
+          "west": "gesor",
+          "en": "Noon",
+          "fr": "Midi",
+          "ru": "Полдень",
+          "tr": "Öğle"
+        },
+        {
+          "face": "երեկո",
+          "east": "yereko",
+          "west": "yerego",
+          "en": "Evening",
+          "fr": "Soir",
+          "ru": "Вечер",
+          "tr": "Akşam"
+        },
+        {
+          "face": "գիշեր",
+          "east": "gisher",
+          "west": "k’isher",
+          "en": "Night",
+          "fr": "Nuit",
+          "ru": "Ночь",
+          "tr": "Gece"
+        }
+      ],
+      "note": "Time words change shape in a schedule. Compare առավոտ with առավոտյան and երեկո with երեկոյան.",
+      "forms": [],
+      "local": {
+        "title": "Üç vakit, üç içecek",
+        "note": "երեկո “akşam”, երեկոյան “akşamleyin” demek. Sözcüğün sonuna eklenen յան harflerine bak.",
+        "translation": "Sabah çay, öğlen kahve, akşam süt.",
+        "question": "Akşam için hangi içecek yazılmış?",
+        "options": [
+          "Kahve",
+          "Süt",
+          "Çay"
+        ],
+        "why": "Երեկոյան ile başlayan satırda կաթ (süt) yazıyor."
+      },
+      "scene": {
+        "text": "Առավոտյան՝ թեյ\nԿեսօրին՝ սուրճ\nԵրեկոյան՝ կաթ",
+        "question": "Which drink is for the evening?",
+        "options": [
+          "Coffee",
+          "Milk",
+          "Tea"
+        ],
+        "answer": 1,
+        "translation": "Tea in the morning, coffee at noon and milk in the evening.",
+        "why": "Երեկոյան means “in the evening”. It appears on the same line as կաթ, milk.",
+        "sources": [
+          "https://barik.am/en/w/arravotyan.html",
+          "https://barik.am/en/w/kesorin.html",
+          "https://barik.am/en/w/yerekoyan.html",
+          "https://en.wiktionary.org/wiki/%D5%A1%D5%BC%D5%A1%D5%BE%D5%B8%D5%BF",
+          "https://en.wiktionary.org/wiki/%D5%AF%D5%A5%D5%BD%D6%85%D6%80",
+          "https://en.wiktionary.org/wiki/%D5%A5%D6%80%D5%A5%D5%AF%D5%B8",
+          "https://en.wiktionary.org/wiki/%D5%A3%D5%AB%D5%B7%D5%A5%D6%80"
+        ]
+      }
+    },
+    {
+      "id": 23,
+      "title": "The weekend sign",
+      "symbol": "calendar",
+      "words": [
+        {
+          "face": "երկուշաբթի",
+          "east": "yerkushap’t’i",
+          "west": "yergushap’t’i",
+          "en": "Monday",
+          "fr": "Lundi",
+          "ru": "Понедельник",
+          "tr": "Pazartesi"
+        },
+        {
+          "face": "ուրբաթ",
+          "east": "urp’at’",
+          "west": "urp’at’",
+          "en": "Friday",
+          "fr": "Vendredi",
+          "ru": "Пятница",
+          "tr": "Cuma"
+        },
+        {
+          "face": "շաբաթ",
+          "east": "shap’at’",
+          "west": "shap’at’",
+          "en": "Saturday",
+          "fr": "Samedi",
+          "ru": "Суббота",
+          "tr": "Cumartesi"
+        },
+        {
+          "face": "կիրակի",
+          "east": "kiraki",
+          "west": "giragi",
+          "en": "Sunday",
+          "fr": "Dimanche",
+          "ru": "Воскресенье",
+          "tr": "Pazar"
+        }
+      ],
+      "note": "Read only the day names first. Then look at the last two words of each line to check the opening days.",
+      "forms": [],
+      "local": {
+        "title": "Hafta sonu tabelası",
+        "note": "Önce günleri oku. Sonra her satırın sonunda բաց է ya da փակ է ifadesini ara.",
+        "translation": "Cuma ve cumartesi açık. Pazar ve pazartesi kapalı.",
+        "question": "Hangi iki gün kapalı?",
+        "options": [
+          "Cuma ve cumartesi",
+          "Pazar ve pazartesi",
+          "Cumartesi ve pazar"
+        ],
+        "why": "փակ է (kapalı) ile biten satırda կիրակի (pazar) ve երկուշաբթի (pazartesi) yazıyor."
+      },
+      "scene": {
+        "text": "Ուրբաթ և շաբաթ՝ բաց է։\nԿիրակի և երկուշաբթի՝ փակ է։",
+        "question": "Which pair of days is marked closed?",
+        "options": [
+          "Friday and Saturday",
+          "Sunday and Monday",
+          "Saturday and Sunday"
+        ],
+        "answer": 1,
+        "translation": "Open on Friday and Saturday. Closed on Sunday and Monday.",
+        "why": "The line ending in փակ է lists կիրակի and երկուշաբթի, Sunday and Monday.",
+        "sources": [
+          "https://en.wiktionary.org/wiki/%D5%A5%D6%80%D5%AF%D5%B8%D6%82%D5%B7%D5%A1%D5%A2%D5%A9%D5%AB",
+          "https://en.wiktionary.org/wiki/%D5%B8%D6%82%D6%80%D5%A2%D5%A1%D5%A9",
+          "https://en.wiktionary.org/wiki/%D5%B7%D5%A1%D5%A2%D5%A1%D5%A9",
+          "https://en.wiktionary.org/wiki/%D5%AF%D5%AB%D6%80%D5%A1%D5%AF%D5%AB",
+          "https://www.goethe-verlag.com/book2/TR/TRHY/TRHY011.HTM"
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "title": "A two-day forecast",
+      "symbol": "cloud.sun",
+      "words": [
+        {
+          "face": "արև",
+          "east": "arev",
+          "west": "arev",
+          "en": "Sun",
+          "fr": "Soleil",
+          "ru": "Солнце",
+          "tr": "Güneş"
+        },
+        {
+          "face": "ամպ",
+          "east": "amp",
+          "west": "amb",
+          "en": "Cloud",
+          "fr": "Nuage",
+          "ru": "Облако",
+          "tr": "Bulut"
+        },
+        {
+          "face": "անձրև",
+          "east": "andzrev",
+          "west": "ants’rev",
+          "en": "Rain",
+          "fr": "Pluie",
+          "ru": "Дождь",
+          "tr": "Yağmur"
+        },
+        {
+          "face": "քամի",
+          "east": "k’ami",
+          "west": "k’ami",
+          "en": "Wind",
+          "fr": "Vent",
+          "ru": "Ветер",
+          "tr": "Rüzgâr"
+        }
+      ],
+      "note": "The small mark ՝ separates the day from its forecast. Look for և when a day has two weather words.",
+      "forms": [],
+      "local": {
+        "title": "İki günlük hava tahmini",
+        "note": "Շաբաթ ve Կիրակի sözcüklerinden sonraki ՝ işareti günle tahmini ayırıyor. և ise “ve” demek.",
+        "translation": "Cumartesi güneşli. Pazar yağmurlu ve rüzgârlı.",
+        "question": "Pazar günü hava nasıl olacak?",
+        "options": [
+          "Güneşli ve rüzgârlı",
+          "Güneşli",
+          "Yağmurlu ve rüzgârlı"
+        ],
+        "why": "Կիրակի (pazar) sözcüğünden sonra անձրև (yağmur) ve քամի (rüzgâr) geliyor."
+      },
+      "scene": {
+        "text": "Շաբաթ՝ արև։\nԿիրակի՝ անձրև և քամի։",
+        "question": "What is forecast for Sunday?",
+        "options": [
+          "Sun and wind",
+          "Sunshine only",
+          "Rain and wind"
+        ],
+        "answer": 2,
+        "translation": "Saturday will be sunny. Sunday will be rainy and windy.",
+        "why": "After Կիրակի, the words անձրև and քամի give the two conditions.",
+        "sources": [
+          "https://en.wiktionary.org/wiki/%D5%A1%D6%80%D6%87",
+          "https://en.wiktionary.org/wiki/%D5%A1%D5%B4%D5%BA",
+          "https://en.wiktionary.org/wiki/%D5%A1%D5%B6%D5%B1%D6%80%D6%87",
+          "https://en.wiktionary.org/wiki/%D6%84%D5%A1%D5%B4%D5%AB"
+        ]
+      }
+    },
+    {
+      "id": 25,
+      "title": "The lake trail",
+      "symbol": "mountain.2",
+      "words": [
+        {
+          "face": "լեռ",
+          "east": "lerr",
+          "west": "ler",
+          "en": "Mountain",
+          "fr": "Montagne",
+          "ru": "Гора",
+          "tr": "Dağ"
+        },
+        {
+          "face": "լիճ",
+          "east": "lich",
+          "west": "lij",
+          "en": "Lake",
+          "fr": "Lac",
+          "ru": "Озеро",
+          "tr": "Göl"
+        },
+        {
+          "face": "ծառ",
+          "east": "tsarr",
+          "west": "dzar",
+          "en": "Tree",
+          "fr": "Arbre",
+          "ru": "Дерево",
+          "tr": "Ağaç"
+        },
+        {
+          "face": "անտառ",
+          "east": "antarr",
+          "west": "andar",
+          "en": "Forest",
+          "fr": "Forêt",
+          "ru": "Лес",
+          "tr": "Orman"
+        }
+      ],
+      "note": "A word can change form as the sentence changes. Read լիճ and լճի as two forms of the same place.",
+      "forms": [],
+      "local": {
+        "title": "Göl yolu",
+        "note": "լիճ “göl”, լճի ise “gölün” demek. İkinci biçimde ճ harfinden önceki ի düşüyor.",
+        "translation": "Burada bir göl var. Gölün yakınında bir orman var.",
+        "question": "Gölün yakınında ne var?",
+        "options": [
+          "Bir orman",
+          "Bir ev",
+          "Bir dağ"
+        ],
+        "why": "Լճի մոտ “gölün yakınında” demek. Ardından անտառ (orman) geliyor."
+      },
+      "scene": {
+        "text": "Այստեղ լիճ կա։\nԼճի մոտ անտառ կա։",
+        "question": "What is near the lake?",
+        "options": [
+          "A forest",
+          "A house",
+          "A mountain"
+        ],
+        "answer": 0,
+        "translation": "There is a lake here. There is a forest near the lake.",
+        "why": "Լճի մոտ means near the lake. The next word, անտառ, names the forest.",
+        "sources": [
+          "https://en.wiktionary.org/wiki/%D5%AC%D5%A5%D5%BC",
+          "https://en.wiktionary.org/wiki/%D5%AC%D5%AB%D5%B3",
+          "https://en.wiktionary.org/wiki/%D5%AE%D5%A1%D5%BC",
+          "https://en.wiktionary.org/wiki/%D5%A1%D5%B6%D5%BF%D5%A1%D5%BC"
+        ]
+      }
+    },
+    {
+      "id": 26,
+      "title": "Who has a horse?",
+      "symbol": "pawprint",
+      "words": [
+        {
+          "face": "շուն",
+          "east": "shun",
+          "west": "shun",
+          "en": "Dog",
+          "fr": "Chien",
+          "ru": "Собака",
+          "tr": "Köpek"
+        },
+        {
+          "face": "կատու",
+          "east": "katu",
+          "west": "gadu",
+          "en": "Cat",
+          "fr": "Chat",
+          "ru": "Кошка",
+          "tr": "Kedi"
+        },
+        {
+          "face": "ձի",
+          "east": "dzi",
+          "west": "ts’i",
+          "en": "Horse",
+          "fr": "Cheval",
+          "ru": "Лошадь",
+          "tr": "At"
+        },
+        {
+          "face": "կով",
+          "east": "kov",
+          "west": "gov",
+          "en": "Cow",
+          "fr": "Vache",
+          "ru": "Корова",
+          "tr": "İnek"
+        }
+      ],
+      "note": "Find the two names and read each list after ունի, meaning has. The pair ու in շուն and կատու makes one vowel.",
+      "forms": [],
+      "local": {
+        "title": "Kimin atı var?",
+        "note": "Önce Ani ve Aram’ın adlarını bul. Hangi hayvanın kime ait olduğunu anlamak için ունի sözcüğünden sonrasını oku.",
+        "translation": "Ani’nin bir köpeği ve bir kedisi var. Aram’ın bir atı ve bir ineği var.",
+        "question": "Aram’ın atından başka hangi hayvanı var?",
+        "options": [
+          "Kedisi",
+          "İneği",
+          "Köpeği"
+        ],
+        "why": "Aram’ın adının geçtiği ikinci satırda ձի և կով (at ve inek) yazıyor."
+      },
+      "scene": {
+        "text": "Անին ունի շուն և կատու։\nԱրամն ունի ձի և կով։",
+        "question": "Which animal does Aram have along with a horse?",
+        "options": [
+          "A cat",
+          "A cow",
+          "A dog"
+        ],
+        "answer": 1,
+        "translation": "Ani has a dog and a cat. Aram has a horse and a cow.",
+        "why": "In the second line, ձի և կով means a horse and a cow.",
+        "sources": [
+          "https://en.wiktionary.org/wiki/%D5%B7%D5%B8%D6%82%D5%B6",
+          "https://en.wiktionary.org/wiki/%D5%AF%D5%A1%D5%BF%D5%B8%D6%82",
+          "https://en.wiktionary.org/wiki/%D5%B1%D5%AB",
+          "https://en.wiktionary.org/wiki/%D5%AF%D5%B8%D5%BE",
+          "https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "title": "The missing key",
+      "symbol": "key",
+      "words": [
+        {
+          "face": "դուռ",
+          "east": "durr",
+          "west": "t’ur",
+          "en": "Door",
+          "fr": "Porte",
+          "ru": "Дверь",
+          "tr": "Kapı"
+        },
+        {
+          "face": "պատուհան",
+          "east": "patuhan",
+          "west": "baduhan",
+          "en": "Window",
+          "fr": "Fenêtre",
+          "ru": "Окно",
+          "tr": "Pencere"
+        },
+        {
+          "face": "սեղան",
+          "east": "seghan",
+          "west": "seghan",
+          "en": "Table",
+          "fr": "Table",
+          "ru": "Стол",
+          "tr": "Masa"
+        },
+        {
+          "face": "բանալի",
+          "east": "banali",
+          "west": "p’anali",
+          "en": "Key",
+          "fr": "Clé",
+          "ru": "Ключ",
+          "tr": "Anahtar"
+        }
+      ],
+      "note": "Look for the ending ը or ն. It can do the work of the English word “the”.",
+      "forms": [],
+      "local": {
+        "title": "Kayıp anahtar",
+        "note": "դուռը ve բանալին sözcüklerinin sonundaki ը ve ն, belirli bir kapıdan ve anahtardan söz edildiğini gösterir.",
+        "translation": "Kapı kapalı. Anahtar masanın üstünde.",
+        "question": "Anahtar nerede?",
+        "options": [
+          "Masanın üstünde",
+          "Kapının kilidinde",
+          "Pencerenin yanında"
+        ],
+        "why": "Anahtarın geçtiği ikinci cümledeki սեղանի վրա “masanın üstünde” demek."
+      },
+      "scene": {
+        "text": "Դուռը փակ է։\nԲանալին սեղանի վրա է։",
+        "question": "Where is the key?",
+        "options": [
+          "On the table",
+          "In the door",
+          "By the window"
+        ],
+        "answer": 0,
+        "translation": "The door is closed. The key is on the table.",
+        "why": "Սեղանի վրա means on the table. Դուռը appears only in the first sentence.",
+        "sources": [
+          "https://en.wiktionary.org/wiki/%D5%A4%D5%B8%D6%82%D5%BC",
+          "https://en.wiktionary.org/wiki/%D5%BA%D5%A1%D5%BF%D5%B8%D6%82%D5%B0%D5%A1%D5%B6",
+          "https://en.wiktionary.org/wiki/%D5%BD%D5%A5%D5%B2%D5%A1%D5%B6",
+          "https://en.wiktionary.org/wiki/%D5%A2%D5%A1%D5%B6%D5%A1%D5%AC%D5%AB"
+        ]
+      }
+    },
+    {
+      "id": 28,
+      "title": "Before class",
+      "symbol": "books.vertical",
+      "words": [
+        {
+          "face": "գիրք",
+          "east": "girk’",
+          "west": "k’irk’",
+          "en": "Book",
+          "fr": "Livre",
+          "ru": "Книга",
+          "tr": "Kitap"
+        },
+        {
+          "face": "տետր",
+          "east": "tetər",
+          "west": "dedər",
+          "en": "Notebook",
+          "fr": "Cahier",
+          "ru": "Тетрадь",
+          "tr": "Defter"
+        },
+        {
+          "face": "գրիչ",
+          "east": "gərich’",
+          "west": "k’ərich’",
+          "en": "Pen",
+          "fr": "Stylo",
+          "ru": "Ручка",
+          "tr": "Kalem"
+        },
+        {
+          "face": "դաս",
+          "east": "das",
+          "west": "t’as",
+          "en": "Lesson",
+          "fr": "Leçon",
+          "ru": "Урок",
+          "tr": "Ders"
+        }
+      ],
+      "note": "The two sentences follow the same pattern. Read the word just before վրա to find what each item rests on.",
+      "forms": [],
+      "local": {
+        "title": "Dersten önce",
+        "note": "Eşyanın neyin üstünde olduğunu bulmak için iki cümlede de վրա sözcüğünden hemen önceki kelimeyi oku.",
+        "translation": "Kitap masanın üstünde. Kalem defterin üstünde.",
+        "question": "Defterin üstünde ne var?",
+        "options": [
+          "Anahtar",
+          "Kitap",
+          "Kalem"
+        ],
+        "why": "Տետրի վրա “defterin üstünde” demek. Bu ifadenin geçtiği cümle Գրիչը (kalem) ile başlıyor."
+      },
+      "scene": {
+        "text": "Գիրքը սեղանի վրա է։\nԳրիչը տետրի վրա է։",
+        "question": "What is on the notebook?",
+        "options": [
+          "The key",
+          "The book",
+          "The pen"
+        ],
+        "answer": 2,
+        "translation": "The book is on the table. The pen is on the notebook.",
+        "why": "Տետրի վրա is in the second line, which starts with Գրիչը, the pen.",
+        "sources": [
+          "https://en.wiktionary.org/wiki/%D5%A3%D5%AB%D6%80%D6%84",
+          "https://en.wiktionary.org/wiki/%D5%BF%D5%A5%D5%BF%D6%80",
+          "https://en.wiktionary.org/wiki/%D5%A3%D6%80%D5%AB%D5%B9",
+          "https://en.wiktionary.org/wiki/%D5%A4%D5%A1%D5%BD"
+        ]
+      }
+    },
+    {
+      "id": 29,
+      "title": "Meet my family",
+      "symbol": "person.2",
+      "words": [
+        {
+          "face": "բարև",
+          "east": "barev",
+          "west": "p’arev",
+          "en": "Hello",
+          "fr": "Bonjour",
+          "ru": "Привет",
+          "tr": "Merhaba"
+        },
+        {
+          "face": "ես",
+          "east": "yes",
+          "west": "yes",
+          "en": "I",
+          "fr": "Je",
+          "ru": "Я",
+          "tr": "Ben"
+        },
+        {
+          "face": "նա",
+          "east": "na",
+          "west": "na",
+          "en": "He or she",
+          "fr": "Il ou elle",
+          "ru": "Он или она",
+          "tr": "O"
+        },
+        {
+          "face": "քույր",
+          "east": "k’uyr",
+          "west": "k’uyr",
+          "en": "Sister",
+          "fr": "Sœur",
+          "ru": "Сестра",
+          "tr": "Kız kardeş"
+        }
+      ],
+      "note": "Ես introduces the speaker. Նա points to someone else and can mean either he or she.",
+      "forms": [],
+      "local": {
+        "title": "Ailemle tanış",
+        "note": "Ես “ben”, նա ise “o” demek. Türkçedeki gibi, նա hem kadınlar hem erkekler için kullanılır.",
+        "translation": "Merhaba. Ben Aram. Bu da kız kardeşim Ani.",
+        "question": "Aram, Ani’yi nasıl tanıtıyor?",
+        "options": [
+          "Annesi olarak",
+          "Kız kardeşi olarak",
+          "Arkadaşı olarak"
+        ],
+        "why": "Aram, Ani’nin adını söylemeden önce իմ քույրն է (benim kız kardeşim) diyor."
+      },
+      "scene": {
+        "text": "Բարև։ Ես Արամն եմ։\nՆա իմ քույրն է՝ Անին։",
+        "question": "Who is Ani to Aram?",
+        "options": [
+          "His mother",
+          "His sister",
+          "His friend"
+        ],
+        "answer": 1,
+        "translation": "Hello. I’m Aram. She’s my sister, Ani.",
+        "why": "Aram says իմ քույրն է, meaning she is my sister, and then gives her name.",
+        "sources": [
+          "https://en.wiktionary.org/wiki/%D5%A2%D5%A1%D6%80%D6%87",
+          "https://en.wiktionary.org/wiki/%D5%A5%D5%BD",
+          "https://en.wiktionary.org/wiki/%D5%B6%D5%A1",
+          "https://en.wiktionary.org/wiki/%D6%84%D5%B8%D6%82%D5%B5%D6%80"
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "title": "A note for Ani",
+      "symbol": "envelope",
+      "words": [
+        {
+          "face": "նամակ",
+          "east": "namak",
+          "west": "namag",
+          "en": "Letter (message)",
+          "fr": "Lettre (courrier)",
+          "ru": "Письмо",
+          "tr": "Mektup"
+        },
+        {
+          "face": "հանդիպում",
+          "east": "handipum",
+          "west": "hant’ibum",
+          "en": "Meeting",
+          "fr": "Rencontre",
+          "ru": "Встреча",
+          "tr": "Buluşma"
+        },
+        {
+          "face": "այսօր",
+          "east": "aysor",
+          "west": "aysor",
+          "en": "Today",
+          "fr": "Aujourd’hui",
+          "ru": "Сегодня",
+          "tr": "Bugün"
+        },
+        {
+          "face": "վաղը",
+          "east": "vaghə",
+          "west": "vaghə",
+          "en": "Tomorrow",
+          "fr": "Demain",
+          "ru": "Завтра",
+          "tr": "Yarın"
+        }
+      ],
+      "note": "The first two words address the reader. Scan for a time word at the start of each plan.",
+      "forms": [],
+      "local": {
+        "title": "Ani’ye bir not",
+        "note": "Անի ջան “Sevgili Ani” demek. Hitaptan sonraki iki planı okurken zaman sözcüklerini bul.",
+        "translation": "Sevgili Ani, bugün dersim var. Yarın Aram’la buluşacağım.",
+        "question": "Notu yazan kişi yarın ne yapacak?",
+        "options": [
+          "Aram’la buluşacak",
+          "Derse gidecek",
+          "Ani’yle buluşacak"
+        ],
+        "why": "Վաղը “yarın”, Արամի հետ ise “Aram’la” demek. Ani, notun gönderildiği kişi."
+      },
+      "scene": {
+        "text": "Անի ջան, այսօր դաս ունեմ։\nՎաղը հանդիպում ունեմ Արամի հետ։",
+        "question": "What is the writer doing tomorrow?",
+        "options": [
+          "Meeting Aram",
+          "Going to class",
+          "Meeting Ani"
+        ],
+        "answer": 0,
+        "translation": "Dear Ani, I have class today. Tomorrow I have a meeting with Aram.",
+        "why": "Վաղը places the հանդիպում tomorrow. Արամի հետ means with Aram. Ani is the person receiving the note.",
+        "sources": [
+          "https://en.wiktionary.org/wiki/%D5%B6%D5%A1%D5%B4%D5%A1%D5%AF",
+          "https://en.wiktionary.org/wiki/%D5%B0%D5%A1%D5%B6%D5%A4%D5%AB%D5%BA%D5%B8%D6%82%D5%B4",
+          "https://en.wiktionary.org/wiki/%D5%A1%D5%B5%D5%BD%D6%85%D6%80",
+          "https://en.wiktionary.org/wiki/%D5%BE%D5%A1%D5%B2%D5%A8"
+        ]
+      }
+    }
+  ]
+}

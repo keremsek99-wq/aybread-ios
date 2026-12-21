@@ -1,0 +1,32 @@
+{
+  "identifier" : "70A2BBB2",
+  "nonRenewingSubscriptions" : [],
+  "products" : [
+    {
+      "displayPrice" : "9.99",
+      "familyShareable" : false,
+      "internalID" : "26C20F2A",
+      "localizations" : [
+        {
+          "description" : "Fill in missing words and retry mistakes.",
+          "displayName" : "Reading workshop",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.keremsekerci.preview.aybread.pro",
+      "referenceName" : "AybRead Pro",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_billingGracePeriodEnabled" : false,
+    "_renewalBillingIssuesEnabled" : false,
+    "_storefront" : "USA",
+    "_timeRate" : 0
+  },
+  "subscriptionGroups" : [],
+  "version" : {
+    "major" : 2,
+    "minor" : 0
+  }
+}

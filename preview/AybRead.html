@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>AybRead · Ermenice okuma</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf6ed">
+<style>
+:root{--berry:#a42647;--plum:#37233e;--paper:#faf6ed;--cream:#fffdf8;--dark:#312539;--muted:#716975;--rule:#e6dece;--sun:#ffc181;--leaf:#226352;--pale:#e5f2e7;--pink:#fae8e6;--serif:Georgia,"Times New Roman",serif;--hy:Sylfaen,"Noto Serif Armenian","Mshtakan",Georgia,serif;color:var(--dark);background:var(--paper);font:15px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box;min-width:0}body,h1,h2,h3,p,figure{margin:0}body:has(dialog[open]){overflow:hidden}button,input,select{font:inherit;color:inherit}button,select,summary{cursor:pointer}button{border:1px solid transparent;border-radius:14px;font-weight:610;display:inline-flex;align-items:center;justify-content:center;line-height:1.3;font-size:14px;background:transparent;min-height:44px;gap:8px;padding:9px 14px;transition:background .15s,border-color .15s,transform .12s}button:disabled{opacity:.43;cursor:default}button:enabled:active{transform:scale(.982)}:focus-visible{outline:3px solid #c95f49;outline-offset:2px}a{color:var(--berry);overflow-wrap:anywhere}h1,h2,h3{line-height:1.14;letter-spacing:-.035em}h1,h2{font-family:var(--serif)}h1{font-size:clamp(32px,4vw,44px)}h2{font-size:26px}h3{font-size:18px;letter-spacing:-.02em}small,.small{font-size:13px;line-height:1.5;color:var(--muted);font-weight:430}strong,b{font-weight:650}.hy{font-family:var(--hy);font-weight:500;line-height:1.35;letter-spacing:0;overflow-wrap:anywhere}.sym{width:20px;height:20px;flex:none;vertical-align:middle}.row,.pair,.between,.brand,.nav,.top,.actions{display:flex;align-items:center;gap:9px}.between,.top{justify-content:space-between}.stack{display:grid;align-content:start;gap:15px}.widegap{gap:22px}.snug{gap:5px}.pair{align-items:stretch}.pair>*{flex:1}.wrap{flex-wrap:wrap}.grow{flex:1}.fixed{flex:none}.full{width:100%}.cut{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.left{text-align:left;justify-content:flex-start}.center{text-align:center}.sub{color:var(--muted)}.good{color:var(--leaf)}.danger,.wine{color:var(--berry)}.filled{background:var(--berry);color:#fff}.apricot{background:var(--sun);color:var(--plum)}.ink{background:var(--plum);color:white}.soft{background:#f2ecdf}.flat{padding:6px 5px;color:var(--berry)}.line{background:var(--cream);border-color:var(--rule)}.big{font-size:16px;min-height:53px}.ic{padding:0;min-height:43px;width:43px;flex:none}.ic.on{background:var(--pink);color:var(--berry)}.ic.on svg{fill:var(--berry)}.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;background:#f5eee3;font-size:12px;color:#695e60;white-space:nowrap;border-radius:40px;font-weight:570}.chip .sym{width:16px;height:16px}.tab{color:var(--muted);font-weight:560;padding:10px 15px}.tab[aria-pressed=true]{color:var(--berry);background:#f3e3df;font-weight:660}.shell{width:min(1110px,93%);margin:auto}.top{min-height:78px;border-bottom:1px solid var(--rule);gap:15px}.brand{font:700 28px/1 var(--serif);letter-spacing:-.06em}.brand img{width:37px;height:37px;border-radius:11px}.nav{gap:4px}.nav .sym{width:18px;height:18px}.top .gear{border-color:var(--rule);background:var(--cream)}.main{padding:28px 0 45px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:23px}.panel{background:var(--cream);border:1px solid var(--rule);border-radius:23px;overflow:hidden}.pad{padding:22px 24px}.hero{border-radius:26px;overflow:hidden;background:var(--plum);color:white;isolation:isolate;padding:25px 25px 23px;position:relative;min-height:283px;display:flex;flex-direction:column;justify-content:space-between;gap:13px}.city{position:absolute;bottom:0;right:-4%;width:67%;height:auto;max-height:99%;pointer-events:none;z-index:-1}.hero .eyebrow{display:flex;align-items:center;gap:7px;color:#ffcc92;font-size:14px;font-weight:600}.hero h1{max-width:59%;font-size:clamp(29px,3.1vw,41px);color:#fff8eb}.hero .meta{color:#efdce2;max-width:50%;font-size:14px}.hero .hy{font-size:31px;color:#ffe4c2}.hero button{min-height:48px;gap:18px;width:fit-content;font-size:15px;padding-inline:18px;max-width:68%}.goal{display:grid;grid-template-columns:repeat(10,1fr);gap:5px}.goal i{height:7px;background:#ece5dc;border-radius:20px}.goal .done{background:var(--leaf)}.rule{border-top:1px solid var(--rule);padding-top:15px}.quick{flex:1;text-align:left;justify-content:flex-start;padding:12px 14px;gap:11px}.quick .sym{color:var(--berry);width:23px;height:23px}.quick small,.item small{display:block;font-size:12.5px;margin-top:4px}.duo{border-radius:19px;background:#f3e8da;padding:17px 20px}.duo .hy{font-size:29px}.duo .sym{width:18px}.link{width:100%;padding:0;text-align:left;justify-content:space-between;gap:8px}.jump{font-size:13px;color:var(--berry)}.lineup{border-top:1px solid var(--rule);max-height:565px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d4c8b9 transparent}.lesson{border-bottom:1px solid var(--rule);padding:14px 20px;gap:13px;min-height:78px;display:flex;text-align:left;width:100%;justify-content:start;border-radius:0}.lesson:last-child{border-bottom:none}.lesson .seq{display:grid;place-items:center;width:39px;height:39px;border:1px solid var(--rule);border-radius:50%;font-size:15px;flex:none;color:#695875}.lesson.active{background:#fcf0e9}.lesson.active .seq{background:var(--berry);color:white;border-color:transparent}.lesson.pass .seq{background:var(--pale);color:var(--leaf);border-color:transparent}.lesson b{font-size:16px}.lesson .hy{font-size:18px;color:#72526a}.lesson .rightcue{font-size:20px;text-align:right;width:auto;max-width:35%}.lesson .sym{width:17px}.seg{display:flex;gap:3px;padding:4px;background:#f0eadf;border-radius:14px}.seg button{padding:7px 8px;min-height:37px;border-radius:10px;color:#726173;font-size:13px;flex:1;gap:4px}.seg [aria-pressed=true]{background:var(--cream);box-shadow:0 1px 4px #40213d12;color:var(--berry);font-weight:650}.numbers{display:flex;align-items:center;gap:8px}.numbers b{font-size:18px}.rail{height:6px;border-radius:10px;background:#e9e1d4;overflow:hidden}.rail i{height:100%;background:var(--berry);display:block;border-radius:10px}.smallrow{font-size:13px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(83px,1fr));gap:9px}.glyph{display:grid;gap:4px;justify-items:center;padding:10px 5px;border-color:var(--rule);background:var(--cream);min-height:89px}.glyph .hy{font-size:30px}.glyph b{color:var(--berry);font-size:14px}.item{display:flex;border-radius:0;border-bottom:1px solid var(--rule);padding:10px 5px;gap:8px;align-items:center}.item:last-child{border-bottom:none}.item .hy{font-size:23px}.item button:first-child{display:flex;justify-content:space-between;padding:0;text-align:left;gap:12px}.item .meaning{text-align:right;color:var(--berry);font-size:14px;font-weight:590;max-width:43%;overflow-wrap:anywhere}.search{background:white;border:1px solid var(--rule);padding:12px 15px;border-radius:13px;font-size:16px;width:100%}.pill{border:1px solid var(--rule);border-radius:13px;padding:13px;display:grid;gap:6px}.pill.active{border:1.5px solid var(--berry);background:#fff1e9}.pill b{font-size:19px;overflow-wrap:anywhere}.sheethead{position:sticky;top:0;z-index:2;padding:10px 20px;background:var(--cream);border-bottom:1px solid var(--rule)}.sheethead h2{font-size:23px}.callout{background:#f5eddf;padding:15px 17px;border-radius:16px;overflow-wrap:anywhere}.alert{color:#944529;background:#fff2d8;padding:11px 15px;border-radius:14px;font-size:14px}.compact{max-width:706px;margin:auto}.paper{padding:27px 29px}.front{background:var(--plum);padding:22px;border-radius:20px;color:white;display:grid;gap:9px;align-content:center;text-align:center;min-height:165px;position:relative;overflow:hidden}.front .hy{font-size:clamp(38px,5.8vw,66px);color:#fff9eb}.front .hy.scene{font-size:clamp(24px,3.8vw,35px);white-space:pre-line}.front small{color:#efdfe9}.front b{color:#ffcca0}.front .orn{position:absolute;left:-23px;top:-25px;width:92px;opacity:.22;pointer-events:none}.front .orn.r{left:auto;top:auto;bottom:-25px;right:-23px}.front>*:not(svg){z-index:1}.answer{min-height:58px;background:var(--cream);border-color:#e1d8ca;border-radius:16px;text-align:left;font-size:17px;gap:15px;justify-content:flex-start;padding:11px 15px}.answer .hy{font-size:34px}.letter{display:grid;place-items:center;font-size:14px;border-radius:10px;background:#f4eee4;width:32px;height:32px;flex:none}.answer.right,.yes{background:var(--pale);color:var(--leaf);border-color:var(--leaf)}.answer.wrong,.no{background:#fce6e3;color:#9e2841;border-color:#c9767c}.answer:disabled{opacity:1}.answer.right .letter{background:var(--leaf);color:white}.answer.wrong .letter{background:var(--berry);color:white}.answer.ok{border:1px solid var(--berry);background:#fcf2eb}.answer.right .hy{font-weight:650}.outcome{padding:15px 18px;border-radius:17px}.outcome p{font-size:15px}.outcome .hy{font-size:25px}.counter{font-size:14px;font-weight:560}.tile{border-radius:14px;padding:7px 10px;min-height:53px;min-width:48px;background:var(--cream);border:1px solid #d8cabb;box-shadow:0 2px 0 #d8cabb}.tile.hy{font-size:29px}.tile:disabled{opacity:.28}.tile.used{background:#f5e7da;border-color:#edc8ab;box-shadow:none}.trays{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px;min-height:70px}.slot{border-bottom:2px solid #c6b3a0;width:29px;height:39px}.thin{padding:14px 17px}.mast{padding:0 0 8px}.centerbutton{justify-self:center}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat{padding:19px}.stat strong{font-size:30px;letter-spacing:-.04em;display:block}.empty{padding:30px 18px;text-align:center;color:var(--muted)}.link:disabled{opacity:.55}dialog{border:0;color:var(--dark);background:var(--cream);border-radius:23px;margin:auto;max-height:91dvh;overflow:auto;width:min(95%,530px);padding:0;box-shadow:0 28px 80px #351e443d;overscroll-behavior:contain}dialog::backdrop{background:#24182bad}dialog audio{max-width:100%}#alert:empty,#toast:empty{display:none}#alert{background:#fce8d3;color:#813423;font-size:13px;padding:10px;text-align:center}#toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;padding:13px 21px;color:white;background:var(--plum);z-index:6;border-radius:14px}.mnav{display:none}
+@media(hover:hover){button:enabled:hover{background-color:#f2e7db}.ink:enabled:hover{background:#52355c}.filled:enabled:hover{background:#84213e}.apricot:enabled:hover{background:#ffad62}.answer:enabled:hover,.glyph:enabled:hover{border-color:#a56675}}
+@media(max-width:950px){.grid{gap:15px}.hero{padding:21px}.pad,.paper{padding:18px}.quick{padding:11px;gap:6px}.quick .sym{width:18px}.lesson{padding:11px 14px;gap:9px}.lesson b{font-size:15px}.rightcue{font-size:17px}.tab{padding-inline:10px}.city{right:-8%;width:77%}.widegap{gap:16px}.hero .meta{font-size:13px}.top{min-height:70px}.top .gear{padding:9px}.top .gear .txt{display:none}}
+@media(max-width:760px){.shell{width:min(92%,540px)}.top{min-height:64px}.brand{font-size:25px}.brand img{width:31px;height:31px;border-radius:9px}.top .gear{padding:8px 12px;min-height:39px}.top .gear .txt{display:inline}.top .gear .sym{width:17px}.nav{display:none}.mnav{display:flex;gap:1px;position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--cream);border-top:1px solid var(--rule);padding:7px 6px max(7px,env(safe-area-inset-bottom))}.mnav:empty{display:none}.mnav button{flex:1;display:grid;justify-items:center;gap:3px;font-size:12px;min-height:49px;padding:5px}.mnav button .sym{width:21px;height:21px}.main{padding:16px 0 calc(87px + env(safe-area-inset-bottom))}.main.study{padding-bottom:calc(25px + env(safe-area-inset-bottom))}.grid{display:grid;grid-template-columns:1fr}.hero{min-height:229px;padding:19px 20px;gap:12px}.hero h1{font-size:30px}.hero .meta{font-size:13px;max-width:52%}.hero button{min-height:45px;font-size:14px;gap:10px;padding-inline:14px}.city{width:70%;right:-9%}.hero .hy{font-size:26px}.lesson{min-height:69px}.hero .eyebrow{font-size:13px}.quick small{font-size:12px}.quick{padding:11px}.lineup{max-height:none}.stack{gap:13px}.stack.snug{gap:5px}.item{padding:8px 0}.pad,.paper{padding:16px}.panel{border-radius:19px}.sheethead{padding:10px 15px}.sheethead h2{font-size:21px}dialog{width:100%;max-width:100%;margin:auto 0 0;max-height:95dvh;border-radius:23px 23px 0 0;padding-bottom:env(safe-area-inset-bottom)}.front{min-height:145px;padding:18px 14px}.front .hy{font-size:44px}.answer{min-height:54px;padding:10px 13px;gap:12px;font-size:16px}.stats{gap:8px}.stat{padding:12px}.stat small{font-size:12px}.stat strong{font-size:24px}.main.study h2{font-size:24px}.mhide{display:none!important}.cards{grid-template-columns:repeat(auto-fit,minmax(71px,1fr));gap:7px}.glyph{min-height:78px}.glyph .hy{font-size:26px}.item .hy{font-size:21px}.tile.hy{font-size:26px}.tile{min-width:43px}#toast{bottom:91px}.front .orn{width:76px}.chip{font-size:12px}}
+@media(max-width:370px){.hero{padding:17px 15px}.hero button{font-size:13px}.hero h1{font-size:26px}.top .gear .txt{display:none}.city{right:-12%}.quick .sym{display:none}.seg button{font-size:12px}.lesson .rightcue{font-size:17px}.lesson .seq{width:31px;height:31px}.stat{padding:10px}.stat small{font-size:11.5px}}
+#modal .center>.hy{font-size:clamp(29px,8vw,40px);line-height:1.25;overflow-wrap:anywhere}#modal .pill b{overflow-wrap:anywhere}
+</style></head>
+<body><div role="alert" id="alert"></div><div class="shell"><header class="top" id="top"></header><main id="root" class="main"></main></div><nav class="mnav" id="bottom"></nav><dialog id="modal" aria-labelledby="heading"></dialog><div id="toast" role="status"></div>
+<script type="application/json" id="course">{"alphabet":[{"face":"Ա","small":"ա","east":"a","west":"a"},{"face":"Բ","small":"բ","east":"b","west":"p’"},{"face":"Գ","small":"գ","east":"g","west":"k’"},{"face":"Դ","small":"դ","east":"d","west":"t’"},{"face":"Ե","small":"ե","east":"ye / e","west":"ye / e"},{"face":"Զ","small":"զ","east":"z","west":"z"},{"face":"Է","small":"է","east":"e","west":"e"},{"face":"Ը","small":"ը","east":"ə","west":"ə"},{"face":"Թ","small":"թ","east":"t’","west":"t’"},{"face":"Ժ","small":"ժ","east":"zh","west":"zh"},{"face":"Ի","small":"ի","east":"i","west":"i"},{"face":"Լ","small":"լ","east":"l","west":"l"},{"face":"Խ","small":"խ","east":"kh","west":"kh"},{"face":"Ծ","small":"ծ","east":"ts","west":"dz"},{"face":"Կ","small":"կ","east":"k","west":"g"},{"face":"Հ","small":"հ","east":"h","west":"h"},{"face":"Ձ","small":"ձ","east":"dz","west":"ts’"},{"face":"Ղ","small":"ղ","east":"gh","west":"gh"},{"face":"Ճ","small":"ճ","east":"ch","west":"j"},{"face":"Մ","small":"մ","east":"m","west":"m"},{"face":"Յ","small":"յ","east":"y","west":"y / h"},{"face":"Ն","small":"ն","east":"n","west":"n"},{"face":"Շ","small":"շ","east":"sh","west":"sh"},{"face":"Ո","small":"ո","east":"vo / o","west":"vo / o"},{"face":"Չ","small":"չ","east":"ch’","west":"ch’"},{"face":"Պ","small":"պ","east":"p","west":"b"},{"face":"Ջ","small":"ջ","east":"j","west":"ch’"},{"face":"Ռ","small":"ռ","east":"rr","west":"rr"},{"face":"Ս","small":"ս","east":"s","west":"s"},{"face":"Վ","small":"վ","east":"v","west":"v"},{"face":"Տ","small":"տ","east":"t","west":"d"},{"face":"Ր","small":"ր","east":"r","west":"r"},{"face":"Ց","small":"ց","east":"ts’","west":"ts’"},{"face":"Ւ","small":"ւ","east":"v / u","west":"v / u"},{"face":"Փ","small":"փ","east":"p’","west":"p’"},{"face":"Ք","small":"ք","east":"k’","west":"k’"},{"face":"Օ","small":"օ","east":"o","west":"o"},{"face":"Ֆ","small":"ֆ","east":"f","west":"f"},{"face":"ՈՒ","small":"ու","east":"u","west":"u"},{"face":"ԵՎ","small":"և","east":"yev / ev","west":"yev / ev"}],"days":[{"id":1,"title":"Find the exit","symbol":"arrow.up.right.square","forms":["ե","լ","ք"],"note":"Read from left to right. At the start of this sign, Ե sounds like ye. Find the matching small letters, then read the whole sign.","words":[{"face":"ԵԼՔ","east":"yelk’","west":"yelk’","en":"Exit","fr":"Sortie","ru":"Выход","tr":"Çıkış"}],"scene":{"text":"ԵԼՔ  →","translation":"Exit on the right.","question":"What does this arrow point to?","options":["An entrance","An exit","A ticket desk"],"answer":1,"why":"ԵԼՔ means exit. The arrow tells you which way to go.","sources":["https://www.haylingua.am/armenian-for-travelers/signs"]},"local":{"title":"Çıkışı bul","note":"Soldan sağa oku. Ե bu tabelanın başında “ye” gibi okunur. Önce büyük ve küçük harfleri eşleştir.","translation":"Sağda çıkış.","question":"Ok neyi gösteriyor?","options":["Giriş","Çıkış","Bilet gişesi"],"why":"ԵԼՔ çıkış demek. Ok çıkışın yönünü gösteriyor."}},{"id":2,"title":"The other door","symbol":"door.left.hand.open","forms":["մ","ո","ւ","տ","ու"],"note":"Ո and Ւ combine to make ՈՒ. Here they sound like the vowel in food. Read the pair together.","words":[{"face":"ՄՈՒՏՔ","east":"mutk’","west":"mudk’","en":"Entrance","fr":"Entrée","ru":"Вход","tr":"Giriş"}],"scene":{"text":"←  ՄՈՒՏՔ       ԵԼՔ  →","translation":"Entrance on the left, exit on the right.","question":"You are going in. Which way do you turn?","options":["Left","Right","Neither door"],"answer":0,"why":"Look for ՄՈՒՏՔ. The two letters ՈՒ form one reading unit.","sources":["https://www.haylingua.am/armenian-for-travelers/signs"]},"local":{"title":"Diğer kapı","note":"Ո ve Ւ yan yana geldiğinde ՈՒ olur. Bu örnekte ikisini birlikte “u” diye oku.","translation":"Solda giriş, sağda çıkış.","question":"İçeri girmek istiyorsun. Hangi tarafa dönersin?","options":["Sola","Sağa","İki kapıdan da giremem"],"why":"ՄՈՒՏՔ giriş demek. Ortadaki ՈՒ tek ses verir."}},{"id":3,"title":"Open for business","symbol":"storefront","forms":["ա","բ","ց","է"],"note":"A sign ending in Է can describe how things are. Watch what happens to Բ when you change the sound guide.","words":[{"face":"ԲԱՑ Է","east":"bats’ e","west":"p’ats’ e","en":"It’s open","fr":"C’est ouvert","ru":"Открыто","tr":"Açık"}],"scene":{"text":"ՄՈՒՏՔ\nԲԱՑ Է","translation":"The entrance is open.","question":"Which statement matches the notice?","options":["The exit is closed.","The exit is open.","The entrance is open."],"answer":2,"why":"ՄՈՒՏՔ names the entrance. ԲԱՑ Է says it is open.","sources":["https://www.haylingua.am/armenian-for-travelers/signs"]},"local":{"title":"Dükkân açık mı?","note":"Bir tabelanın sonundaki Է durumu bildirir. Բ harfinin iki okunuşunu karşılaştır.","translation":"Giriş açık.","question":"Tabelaya göre hangisi doğru?","options":["Çıkış kapalı.","Çıkış açık.","Giriş açık."],"why":"ՄՈՒՏՔ girişi, ԲԱՑ Է açık olduğunu söylüyor."}},{"id":4,"title":"Back tomorrow","symbol":"lock","forms":["կ","փ","ն"],"note":"Spot the first letter of ՓԱԿ before looking at Է. The earlier sign for open ends exactly the same way.","words":[{"face":"ՓԱԿ Է","east":"p’ak e","west":"p’ag e","en":"It’s closed","fr":"C’est fermé","ru":"Закрыто","tr":"Kapalı"},{"face":"տուն","east":"tun","west":"dun","en":"House","fr":"Maison","ru":"Дом","tr":"Ev"},{"face":"անուն","east":"anun","west":"anun","en":"Name","fr":"Nom","ru":"Имя","tr":"İsim"}],"scene":{"text":"ՄՈՒՏՔ  ·  ՓԱԿ Է\nԵԼՔ  ·  ԲԱՑ Է","translation":"Entrance closed. Exit open.","question":"Which door is closed?","options":["The entrance","The exit","Both doors"],"answer":0,"why":"ՓԱԿ Է follows ՄՈՒՏՔ, while the second line says ԲԱՑ Է.","sources":["https://www.haylingua.am/armenian-for-travelers/signs"]},"local":{"title":"Yarın tekrar gel","note":"Açık ve kapalı tabelaları aynı Է ile bitiyor. İlk kelimenin başındaki Փ harfini ara.","translation":"Giriş kapalı. Çıkış açık.","question":"Hangi kapı kapalı?","options":["Giriş","Çıkış","İkisi de"],"why":"ՄՈՒՏՔ yanında ՓԱԿ Է yazıyor. Diğer satırdaki ԲԱՑ Է açık demek."}},{"id":5,"title":"Family photos","symbol":"photo.on.rectangle","forms":["հ","յ","ր","պ"],"note":"In մայր and հայր the last three letters match. Only the first sound changes. Look for այ, close to the sound in eye.","words":[{"face":"մայր","east":"mayr","west":"mayr","en":"Mother","fr":"Mère","ru":"Мать","tr":"Anne"},{"face":"հայր","east":"hayr","west":"hayr","en":"Father","fr":"Père","ru":"Отец","tr":"Baba"},{"face":"պապ","east":"pap","west":"bab","en":"Grandfather","fr":"Grand-père","ru":"Дедушка","tr":"Büyükbaba"},{"face":"տատ","east":"tat","west":"dad","en":"Grandmother","fr":"Grand-mère","ru":"Бабушка","tr":"Büyükanne"}],"scene":{"text":"մայր  ·  հայր\nտատ  ·  պապ","translation":"Mother, father. Grandmother, grandfather.","question":"Who is on the second line of this photo caption?","options":["The parents","Two fathers","The grandparents"],"answer":2,"why":"տատ and պապ are the two grandparents. The first line names the parents.","sources":["https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf","https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"]},"local":{"title":"Aile albümü","note":"մայր ve հայր aynı üç harfle biter. Baştaki harf değişince anlam da değişir.","translation":"Anne, baba. Büyükanne, büyükbaba.","question":"Albümde ikinci satırda kimler var?","options":["Anne ve baba","İki baba","Büyükanne ve büyükbaba"],"why":"տատ büyükanne, պապ büyükbaba demek."}},{"id":6,"title":"A note from home","symbol":"heart","forms":["ս","ի","վ"],"note":"The first two words share a first letter. Read the middle vowel carefully. The ո in սով gives a plain o.","words":[{"face":"սեր","east":"ser","west":"ser","en":"Love","fr":"Amour","ru":"Любовь","tr":"Sevgi"},{"face":"սիրտ","east":"sirt","west":"sird","en":"Heart","fr":"Cœur","ru":"Сердце","tr":"Kalp"},{"face":"սով","east":"sov","west":"sov","en":"Hunger","fr":"Faim","ru":"Голод","tr":"Açlık"}],"scene":{"text":"սեր  ♥  սիրտ","translation":"Love and a heart.","question":"What does the word on the right mean?","options":["Hunger","Heart","Love"],"answer":1,"why":"The middle ի and the final տ distinguish սիրտ from սեր.","sources":["https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf","https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"]},"local":{"title":"Evden bir not","note":"սեր ve սիրտ aynı harfle başlar. Ortadaki ünlüyü bul. սով içinde ո tek başına “o” gibi okunur.","translation":"Sevgi ve kalp.","question":"Sağdaki kelime ne demek?","options":["Açlık","Kalp","Sevgi"],"why":"սիրտ kelimesini ortadaki ի ve sondaki տ ile tanıyabilirsin."}},{"id":7,"title":"Tea with Ani","symbol":"cup.and.saucer","forms":["ջ","թ"],"note":"A name followed by ջան is an affectionate greeting. Here you also meet Ջ on the drinks menu.","words":[{"face":"Անի ջան","east":"Ani jan","west":"Ani ch’an","en":"Dear Ani","fr":"Chère Ani","ru":"Дорогая Ани","tr":"Sevgili Ani"},{"face":"ջուր","east":"jur","west":"ch’ur","en":"Water","fr":"Eau","ru":"Вода","tr":"Su"},{"face":"թեյ","east":"t’ey","west":"t’ey","en":"Tea","fr":"Thé","ru":"Чай","tr":"Çay"}],"scene":{"text":"Անի ջան,\nթեյ, ջուր","translation":"Dear Ani, tea, water.","question":"What comes first on Ani’s drinks list?","options":["Tea","Water","Sugar"],"answer":0,"why":"Անի ջան addresses Ani. The list starts with թեյ.","sources":["https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf","https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"]},"local":{"title":"Ani ile çay","note":"İsmin ardından gelen ջան yakınlık ifade eder. Su kelimesinde de aynı Ջ harfini ara.","translation":"Sevgili Ani, çay, su.","question":"İçeceklerin başında hangisi yazıyor?","options":["Çay","Su","Şeker"],"why":"Անի ջան bir hitap. İlk içecek թեյ yani çay."}},{"id":8,"title":"On the menu","symbol":"menucard","forms":["չ","գ","շ"],"note":"Գ appears twice on this menu. Compare its reading in each sound guide, then find Չ and Շ.","words":[{"face":"գաթա","east":"gat’a","west":"k’at’a","en":"Gata pastry","fr":"Gâteau gata","ru":"Гата","tr":"Gata çöreği"},{"face":"գինի","east":"gini","west":"k’ini","en":"Wine","fr":"Vin","ru":"Вино","tr":"Şarap"},{"face":"շաքար","east":"shak’ar","west":"shak’ar","en":"Sugar","fr":"Sucre","ru":"Сахар","tr":"Şeker"},{"face":"չիր","east":"ch’ir","west":"ch’ir","en":"Dried fruit","fr":"Fruits secs","ru":"Сухофрукты","tr":"Kuru meyve"}],"scene":{"text":"թեյ  ·  500\nգաթա  ·  700\nջուր  ·  300","translation":"Tea 500. Gata pastry 700. Water 300.","question":"Which price belongs to the pastry?","options":["300","500","700"],"answer":2,"why":"Find գաթա in the middle row and read across.","sources":["https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf","https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"]},"local":{"title":"Menüye göz at","note":"Menüde Գ ile başlayan iki kelime var. Sonra Չ ve Շ ile başlayanları bul.","translation":"Çay 500, gata 700, su 300.","question":"Çöreğin yanındaki fiyat hangisi?","options":["300","500","700"],"why":"Ortadaki գաթա satırının karşısına bak."}},{"id":9,"title":"At the bakery","symbol":"fork.knife","forms":["խ","դ","ճ"],"note":"The sound of Խ comes from the back of the throat. Read it as a single sound even though the guide uses kh.","words":[{"face":"խմոր","east":"khəmor","west":"khəmor","en":"Dough","fr":"Pâte","ru":"Тесто","tr":"Hamur"},{"face":"դարչին","east":"darch’in","west":"t’arch’in","en":"Cinnamon","fr":"Cannelle","ru":"Корица","tr":"Tarçın"},{"face":"ճաշ","east":"chash","west":"jash","en":"Lunch","fr":"Déjeuner","ru":"Обед","tr":"Öğle yemeği"}],"scene":{"text":"խմոր  +  դարչին\nգաթա","translation":"Dough and cinnamon for gata.","question":"What goes with the dough on this bakery card?","options":["Salt","Cinnamon","Tea"],"answer":1,"why":"Read դարչին after the plus sign. It means cinnamon.","sources":["https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf","https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"]},"local":{"title":"Fırında","note":"Խ tek sestir. Okuma rehberinde “kh” ile gösterilir.","translation":"Hamur ve tarçın, gata için.","question":"Fırın notunda hamurun yanına hangi malzeme eklenmiş?","options":["Tuz","Tarçın","Çay"],"why":"Artı işaretinden sonra դարչին yani tarçın yazıyor."}},{"id":10,"title":"Market stalls","symbol":"basket","forms":["ձ","ղ"],"note":"The Ղ at the end of աղ is a voiced sound made deep in the throat. In ձուկ, move straight from the first sound into ու.","words":[{"face":"ձուկ","east":"dzuk","west":"ts’ug","en":"Fish","fr":"Poisson","ru":"Рыба","tr":"Balık"},{"face":"աղ","east":"agh","west":"agh","en":"Salt","fr":"Sel","ru":"Соль","tr":"Tuz"},{"face":"խաղող","east":"khaghogh","west":"khaghogh","en":"Grapes","fr":"Raisin","ru":"Виноград","tr":"Üzüm"}],"scene":{"text":"ձուկ  ·  2\nխաղող  ·  1\nաղ  ·  1","translation":"Fish ×2, grapes ×1, salt ×1.","question":"Which item appears twice on the order?","options":["Fish","Grapes","Salt"],"answer":0,"why":"The 2 sits beside ձուկ. Both other entries have a 1.","sources":["https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf","https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"]},"local":{"title":"Pazar tezgâhı","note":"աղ içindeki Ղ, boğazın gerisinde çıkar. ձուկ içindeki ու tek ses verir.","translation":"İki balık, bir üzüm, bir tuz.","question":"Hangi üründen iki tane istenmiş?","options":["Balık","Üzüm","Tuz"],"why":"2 sayısı ձուկ kelimesinin karşısında."}},{"id":11,"title":"Flowers by the sea","symbol":"sun.max","forms":["ծ","օ"],"note":"Օ gives an o even at the start of a word. Compare the two identical beginnings in ծով and ծաղիկ.","words":[{"face":"օր","east":"or","west":"or","en":"Day","fr":"Jour","ru":"День","tr":"Gün"},{"face":"ծով","east":"tsov","west":"dzov","en":"Sea","fr":"Mer","ru":"Море","tr":"Deniz"},{"face":"ծաղիկ","east":"tsaghik","west":"dzaghig","en":"Flower","fr":"Fleur","ru":"Цветок","tr":"Çiçek"}],"scene":{"text":"ծով  ·  09:00\nծաղիկ  ·  11:00","translation":"Sea at 09:00. Flower at 11:00.","question":"A photographer has two subjects. Which comes later?","options":["The sea","The flower","Both together"],"answer":1,"why":"Both words start with ծ. The longer one, ծաղիկ, is next to 11:00.","sources":["https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf","https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"]},"local":{"title":"Deniz kıyısında","note":"Օ, kelime başında da “o” sesini verir. ծով ve ծաղիկ kelimelerinin başına dikkat et.","translation":"Deniz 09.00, çiçek 11.00.","question":"Fotoğrafçı hangisini daha geç çekecek?","options":["Deniz","Çiçek","İkisini aynı anda"],"why":"İkisi de ծ ile başlıyor. 11.00’in yanında daha uzun olan ծաղիկ yazıyor."}},{"id":12,"title":"Movie night","symbol":"film","forms":["ֆ","ժ","զ"],"note":"Ֆ often appears in borrowed words. Ժ is close to the s in pleasure. Զ makes the sound in zoo.","words":[{"face":"ֆիլմ","east":"film","west":"film","en":"Movie","fr":"Film","ru":"Фильм","tr":"Film"},{"face":"ժամ","east":"zham","west":"zham","en":"Hour","fr":"Heure","ru":"Час","tr":"Saat (süre)"},{"face":"զանգ","east":"zang","west":"zank’","en":"Ring of a bell","fr":"Sonnerie","ru":"Звонок","tr":"Zil sesi"}],"scene":{"text":"ֆիլմ  ·  19:00\n2 ժամ","translation":"Film at 19:00. Duration 2 hours.","question":"How long is the film?","options":["One hour","Seven hours","Two hours"],"answer":2,"why":"ժամ is a unit of time here. The 2 gives the duration, while 19:00 is the start.","sources":["https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf","https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"]},"local":{"title":"Sinema akşamı","note":"Ֆ daha çok başka dillerden gelen kelimelerde görülür. Rehberdeki “zh” Türkçedeki j sesine yakındır.","translation":"Film 19.00’da, süresi iki saat.","question":"Film ne kadar sürüyor?","options":["Bir saat","Yedi saat","İki saat"],"why":"ժամ burada süre bildiriyor. 19.00 başlangıç saati."}},{"id":13,"title":"A table for family","symbol":"person.2","forms":["ը","ռ"],"note":"Ը begins with a soft uh. Ռ is a stronger roll than Ր. Read the final sound of նուռ out loud.","words":[{"face":"ընտանիք","east":"əntanik’","west":"əndanik’","en":"Family","fr":"Famille","ru":"Семья","tr":"Aile"},{"face":"ընկեր","east":"ənker","west":"ənger","en":"Friend","fr":"Ami","ru":"Друг","tr":"Arkadaş"},{"face":"նուռ","east":"nurr","west":"nur","en":"Pomegranate","fr":"Grenade","ru":"Гранат","tr":"Nar"}],"scene":{"text":"ընտանիք  ·  4\nընկեր  ·  1","translation":"Four family members and one friend.","question":"Which group has one person?","options":["A friend","The family","Both groups"],"answer":0,"why":"ընկեր means friend. Its line ends in 1.","sources":["https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf","https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"]},"local":{"title":"Sofraya kim geliyor?","note":"Ը kısa ve nötr bir ünlüdür. Ռ ile Ր seslerini karşılaştır.","translation":"Aileden dört kişi ve bir arkadaş.","question":"Listeye göre hangi gruptan bir kişi var?","options":["Arkadaş","Aile","İki gruptan da"],"why":"ընկեր arkadaş demek. Karşısında 1 var."}},{"id":14,"title":"An invitation","symbol":"envelope.open","forms":["և"],"note":"Look for և joining two names. In modern capitals you will see ԵՎ. Older and traditional writing can use եւ or ԵՒ.","words":[{"face":"Անի և Արամ","east":"Ani yev Aram","west":"Ani yev Aram","en":"Ani and Aram","fr":"Ani et Aram","ru":"Ани и Арам","tr":"Ani ve Aram"},{"face":"Հրավեր","east":"həraver","west":"həraver","en":"Invitation","fr":"Invitation","ru":"Приглашение","tr":"Davetiye"},{"face":"հարսանիք","east":"harsanik’","west":"harsanik’","en":"Wedding","fr":"Mariage","ru":"Свадьба","tr":"Düğün"},{"face":"տորթ","east":"tort’","west":"dort’","en":"Cake","fr":"Gâteau","ru":"Торт","tr":"Pasta"}],"scene":{"text":"Հրավեր\nԱնի և Արամ\nհարսանիք  ·  18:00","translation":"Invitation. Ani and Aram. Wedding at 18:00.","question":"What event are Ani and Aram inviting you to?","options":["A movie","A wedding","A family lunch"],"answer":1,"why":"հարսանիք names the event. The և in the line above joins the names.","sources":["https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf","https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"]},"local":{"title":"Bir davetiye","note":"և iki ismi bağlar. Modern büyük harfli yazıda ԵՎ biçimini de görebilirsin.","translation":"Davetiye. Ani ve Aram. Düğün 18.00’de.","question":"Ani ve Aram seni hangi etkinliğe davet ediyor?","options":["Sinema","Düğün","Aile yemeği"],"why":"հարսանիք düğün demek. İki isim և ile bağlanıyor."}},{"id":15,"title":"Outside the station","symbol":"tram.fill","words":[{"face":"կանգառ","east":"kangarr","west":"gank’ar","en":"Bus stop","fr":"Arrêt de bus","ru":"Автобусная остановка","tr":"Otobüs durağı"},{"face":"մետրո","east":"metro","west":"medro","en":"Metro","fr":"Métro","ru":"Метро","tr":"Metro"},{"face":"տաքսի","east":"tak’si","west":"dak’si","en":"Taxi","fr":"Taxi","ru":"Такси","tr":"Taksi"},{"face":"կայան","east":"kayan","west":"gayan","en":"Station","fr":"Station","ru":"Станция","tr":"İstasyon"}],"note":"Read each sign before following its arrow. Match the capital Տ with the small տ in your first lessons.","forms":[],"local":{"title":"İstasyon çıkışında","note":"Önce tabelayı oku, sonra oka bak. ՏԱՔՍԻ ve տաքսի sözcüklerinin başındaki Տ ile տ aynı harfin büyük ve küçük biçimleri.","translation":"Metro sağda, taksiler solda, otobüs durağı ileride.","question":"Taksiye binmek için hangi yöne gitmelisin?","options":["Dümdüz","Sola","Sağa"],"why":"ՏԱՔՍԻ, taksi demek. Yanındaki ok solu gösteriyor."},"scene":{"text":"ՄԵՏՐՈ →\nՏԱՔՍԻ ←\nԿԱՆԳԱՌ ↑","question":"Which way should you go for a taxi?","options":["Straight ahead","Left","Right"],"answer":1,"translation":"Metro to the right, taxis to the left, bus stop straight ahead.","why":"ՏԱՔՍԻ matches տաքսի. Its arrow points left.","sources":["https://www.haylingua.am/armenian-for-travelers/signs","https://www.haylingua.am/ru/armenian-vocabulary/transport","https://en.wiktionary.org/wiki/%D5%AF%D5%A1%D5%B6%D5%A3%D5%A1%D5%BC","https://en.wiktionary.org/wiki/%D5%B4%D5%A5%D5%BF%D6%80%D5%B8","https://en.wiktionary.org/wiki/%D5%BF%D5%A1%D6%84%D5%BD%D5%AB","https://en.wiktionary.org/wiki/%D5%AF%D5%A1%D5%B5%D5%A1%D5%B6"]}},{"id":16,"title":"On the departure board","symbol":"train.side.front.car","words":[{"face":"տոմս","east":"toms","west":"doms","en":"Ticket","fr":"Billet","ru":"Билет","tr":"Bilet"},{"face":"գնացք","east":"gənats’k’","west":"k’ənats’k’","en":"Train","fr":"Train","ru":"Поезд","tr":"Tren"},{"face":"ժամանում","east":"zhamanum","west":"zhamanum","en":"Arrival","fr":"Arrivée","ru":"Прибытие","tr":"Varış"},{"face":"մեկնում","east":"meknum","west":"megnum","en":"Departure","fr":"Départ","ru":"Отправление","tr":"Kalkış"}],"note":"The two timetable labels both end in ում. Read their first letters to tell them apart.","forms":[],"local":{"title":"Tren saatleri","note":"ժամանում ve մեկնում sözcüklerinin ikisi de ում ile bitiyor. Ayırt etmek için ilk harflerine bak.","translation":"12 numaralı tren 09.15’te kalkıyor, 10.45’te varıyor.","question":"12 numaralı trenin varış saati kaç?","options":["09:15","10:15","10:45"],"why":"Ժամանում varışı, Մեկնում kalkışı gösteriyor. Varış satırında 10:45 yazıyor."},"scene":{"text":"Գնացք № 12\nՄեկնում՝ 09:15\nԺամանում՝ 10:45","question":"When does train 12 arrive?","options":["09:15","10:15","10:45"],"answer":2,"translation":"Train 12 departs at 09:15 and arrives at 10:45.","why":"Ժամանում labels the arrival time. The other row, Մեկնում, gives the departure time.","sources":["https://www.railway.am/infodocs/almast_shorja_arm.pdf","https://en.wiktionary.org/wiki/%D5%BF%D5%B8%D5%B4%D5%BD","https://en.wiktionary.org/wiki/%D5%A3%D5%B6%D5%A1%D6%81%D6%84","https://en.wiktionary.org/wiki/%D5%AA%D5%A1%D5%B4%D5%A1%D5%B6%D5%B8%D6%82%D5%B4","https://en.wiktionary.org/wiki/%D5%B4%D5%A5%D5%AF%D5%B6%D5%B8%D6%82%D5%B4"]}},{"id":17,"title":"A walk through town","symbol":"building.columns.fill","words":[{"face":"փողոց","east":"p’oghots’","west":"p’oghots’","en":"Street","fr":"Rue","ru":"Улица","tr":"Sokak"},{"face":"քաղաք","east":"k’aghak’","west":"k’aghak’","en":"City","fr":"Ville","ru":"Город","tr":"Şehir"},{"face":"թանգարան","east":"t’angaran","west":"t’ank’aran","en":"Museum","fr":"Musée","ru":"Музей","tr":"Müze"},{"face":"այգի","east":"aygi","west":"ayk’i","en":"Park","fr":"Parc","ru":"Парк","tr":"Park"}],"note":"Look for words you know inside longer forms. A final ը or ն can work like the English word “the”.","forms":[],"local":{"title":"Şehirde bir gezinti","note":"թանգարան sözcüğünü թանգարանը içinde bul. Sonuna eklenen ը, hangi müzeden söz edildiğinin bilindiğini gösterir.","translation":"Müze açık. Park kapalı.","question":"Şu anda nereyi ziyaret edebilirsin?","options":["Müzeyi","Parkı","İkisini de"],"why":"Թանգարանը sözcüğünün ardından gelen բաց է, müzenin açık olduğunu söylüyor."},"scene":{"text":"Թանգարանը բաց է։\nԱյգին փակ է։","question":"Which place can you visit now?","options":["The museum","The park","Both places"],"answer":0,"translation":"The museum is open. The park is closed.","why":"Թանգարան takes ը here. The words բաց է tell you the museum is open.","sources":["https://en.wiktionary.org/wiki/%D6%83%D5%B8%D5%B2%D5%B8%D6%81","https://en.wiktionary.org/wiki/%D6%84%D5%A1%D5%B2%D5%A1%D6%84","https://en.wiktionary.org/wiki/%D5%A9%D5%A1%D5%B6%D5%A3%D5%A1%D6%80%D5%A1%D5%B6","https://en.wiktionary.org/wiki/%D5%A1%D5%B5%D5%A3%D5%AB"]}},{"id":18,"title":"Two café orders","symbol":"cup.and.saucer.fill","words":[{"face":"սուրճ","east":"surch","west":"surj","en":"Coffee","fr":"Café","ru":"Кофе","tr":"Kahve"},{"face":"կաթ","east":"kat’","west":"gat’","en":"Milk","fr":"Lait","ru":"Молоко","tr":"Süt"},{"face":"հաց","east":"hats’","west":"hats’","en":"Bread","fr":"Pain","ru":"Хлеб","tr":"Ekmek"},{"face":"պանիր","east":"panir","west":"banir","en":"Cheese","fr":"Fromage","ru":"Сыр","tr":"Peynir"}],"note":"Read each name, then pause at the mark ՝ before the order. The sign և joins two items.","forms":[],"local":{"title":"Kafede iki sipariş","note":"Անի adından hemen sonra gelen ՝ işaretinde kısa bir ara ver. Siparişteki iki ürünü և birbirine bağlıyor.","translation":"Ani kahve ve süt, Aram çay ve ekmek sipariş etti.","question":"Aram hangi ikisini sipariş etti?","options":["Kahve ve süt","Çay ve ekmek","Çay ve peynir"],"why":"Արամ ile başlayan satırda թեյ (çay) ve հաց (ekmek) yazıyor."},"scene":{"text":"Անի՝ սուրճ և կաթ\nԱրամ՝ թեյ և հաց","question":"Which two items are for Aram?","options":["Coffee and milk","Tea and bread","Tea and cheese"],"answer":1,"translation":"Ani ordered coffee and milk. Aram ordered tea and bread.","why":"Read the line that starts with Արամ. It lists թեյ and հաց together.","sources":["https://tr.wiktionary.org/wiki/%D5%BA%D5%A1%D5%B6%D5%AB%D6%80","https://en.wiktionary.org/wiki/%D5%BD%D5%B8%D6%82%D6%80%D5%B3","https://en.wiktionary.org/wiki/%D5%AF%D5%A1%D5%A9","https://en.wiktionary.org/wiki/%D5%B0%D5%A1%D6%81","https://en.wiktionary.org/wiki/%D5%BA%D5%A1%D5%B6%D5%AB%D6%80"]}},{"id":19,"title":"Two prices for bread","symbol":"tag.fill","words":[{"face":"գին","east":"gin","west":"k’in","en":"Price","fr":"Prix","ru":"Цена","tr":"Fiyat"},{"face":"խանութ","east":"khanut’","west":"khanut’","en":"Shop","fr":"Magasin","ru":"Магазин","tr":"Dükkân"},{"face":"դրամ","east":"dəram","west":"t’əram","en":"Armenian dram","fr":"Dram arménien","ru":"Армянский драм","tr":"Ermeni dramı"},{"face":"շուկա","east":"shuka","west":"shuga","en":"Market","fr":"Marché","ru":"Рынок","tr":"Pazar yeri"}],"note":"A short vowel can be heard between the first two letters of դրամ. Compare the price next to each place.","forms":[],"local":{"title":"Ekmeğin fiyatı","note":"դրամ sözcüğünün başındaki դ ile ր arasında yazıda görünmeyen kısa bir ünlü duyulur.","translation":"Ekmek pazarda 250 dram, dükkânda 300 dram.","question":"Ekmek nerede daha ucuz?","options":["Dükkânda","İkisinde de aynı fiyat","Pazarda"],"why":"Շուկա pazar demek. Bu satırdaki 250 դրամ, dükkândaki 300 dramdan daha az."},"scene":{"text":"Շուկա · հաց՝ 250 դրամ\nԽանութ · հաց՝ 300 դրամ","question":"Where is the bread cheaper?","options":["At the shop","It costs the same","At the market"],"answer":2,"translation":"Bread costs 250 drams at the market and 300 at the shop.","why":"Շուկա is the market. Its price of 250 դրամ is lower than the 300 դրամ beside Խանութ.","sources":["https://en.wiktionary.org/wiki/%D5%A3%D5%AB%D5%B6","https://en.wiktionary.org/wiki/%D5%AD%D5%A1%D5%B6%D5%B8%D6%82%D5%A9","https://en.wiktionary.org/wiki/%D5%A4%D6%80%D5%A1%D5%B4","https://en.wiktionary.org/wiki/%D5%B7%D5%B8%D6%82%D5%AF%D5%A1"]}},{"id":20,"title":"Fruit in pairs","symbol":"basket.fill","words":[{"face":"սալոր","east":"salor","west":"salor","en":"Plum","fr":"Prune","ru":"Слива","tr":"Erik"},{"face":"ծիրան","east":"tsiran","west":"dziran","en":"Apricot","fr":"Abricot","ru":"Абрикос","tr":"Kayısı"},{"face":"թութ","east":"t’ut’","west":"t’ut’","en":"Mulberry","fr":"Mûre (du mûrier)","ru":"Шелковица","tr":"Dut"},{"face":"սեխ","east":"sekh","west":"sekh","en":"Melon","fr":"Melon","ru":"Дыня","tr":"Kavun"}],"note":"Look at the matching letters on either side of ու in թութ. Read the middle pair as one vowel.","forms":[],"local":{"title":"İkişer meyve","note":"թութ sözcüğünün başındaki ve sonundaki թ harfleri aynı. Ortadaki ու ikilisini tek bir “u” sesi olarak oku.","translation":"Kayısı ve erik 800 dram, kavun ve dut 900 dram.","question":"Kavunun yanında hangi meyve var?","options":["Dut","Erik","Kayısı"],"why":"İkinci satırdaki և, Սեխ (kavun) ile թութ (dut) sözcüklerini bağlıyor."},"scene":{"text":"Ծիրան և սալոր՝ 800 դրամ\nՍեխ և թութ՝ 900 դրամ","question":"Which fruit is paired with melon?","options":["Mulberry","Plum","Apricot"],"answer":0,"translation":"Apricot and plum for 800 drams. Melon and mulberry for 900 drams.","why":"Սեխ starts the second line. The և connects it to թութ, the mulberry.","sources":["https://barik.am/fr/w/sekh.html","https://en.wiktionary.org/wiki/%D5%BD%D5%A1%D5%AC%D5%B8%D6%80","https://en.wiktionary.org/wiki/%D5%AE%D5%AB%D6%80%D5%A1%D5%B6","https://en.wiktionary.org/wiki/%D5%A9%D5%B8%D6%82%D5%A9","https://en.wiktionary.org/wiki/%D5%BD%D5%A5%D5%AD"]}},{"id":21,"title":"Find the right taxi","symbol":"paintpalette.fill","words":[{"face":"կարմիր","east":"karmir","west":"garmir","en":"Red","fr":"Rouge","ru":"Красный","tr":"Kırmızı"},{"face":"կանաչ","east":"kanach’","west":"ganach’","en":"Green","fr":"Vert","ru":"Зелёный","tr":"Yeşil"},{"face":"դեղին","east":"deghin","west":"t’eghin","en":"Yellow","fr":"Jaune","ru":"Жёлтый","tr":"Sarı"},{"face":"սև","east":"sev","west":"sev","en":"Black","fr":"Noir","ru":"Чёрный","tr":"Siyah"}],"note":"The first two colors begin with կա. Compare their third letters to tell them apart.","forms":[],"local":{"title":"Doğru taksiyi bul","note":"կարմիր ve կանաչ aynı iki harfle başlıyor. Üçüncü harflerine dikkat et. Birinde ր, diğerinde ն var.","translation":"Taksi sarı. Ev yeşil.","question":"Taksi ne renk?","options":["Yeşil","Kırmızı","Sarı"],"why":"Տաքսին sözcüğünden sonra դեղին (sarı) geliyor. İkinci cümledeki կանաչ (yeşil) ise evin rengini anlatıyor."},"scene":{"text":"Տաքսին դեղին է։\nՏունը կանաչ է։","question":"What color is the taxi?","options":["Green","Red","Yellow"],"answer":2,"translation":"The taxi is yellow. The house is green.","why":"Տաքսին is followed by դեղին. The word կանաչ describes the house.","sources":["https://en.wiktionary.org/wiki/%D5%AF%D5%A1%D6%80%D5%B4%D5%AB%D6%80","https://en.wiktionary.org/wiki/%D5%AF%D5%A1%D5%B6%D5%A1%D5%B9","https://en.wiktionary.org/wiki/%D5%A4%D5%A5%D5%B2%D5%AB%D5%B6","https://en.wiktionary.org/wiki/%D5%BD%D6%87"]}},{"id":22,"title":"A day in three drinks","symbol":"sun.horizon.fill","words":[{"face":"առավոտ","east":"arravot","west":"aravod","en":"Morning","fr":"Matin","ru":"Утро","tr":"Sabah"},{"face":"կեսօր","east":"kesor","west":"gesor","en":"Noon","fr":"Midi","ru":"Полдень","tr":"Öğle"},{"face":"երեկո","east":"yereko","west":"yerego","en":"Evening","fr":"Soir","ru":"Вечер","tr":"Akşam"},{"face":"գիշեր","east":"gisher","west":"k’isher","en":"Night","fr":"Nuit","ru":"Ночь","tr":"Gece"}],"note":"Time words change shape in a schedule. Compare առավոտ with առավոտյան and երեկո with երեկոյան.","forms":[],"local":{"title":"Üç vakit, üç içecek","note":"երեկո “akşam”, երեկոյան “akşamleyin” demek. Sözcüğün sonuna eklenen յան harflerine bak.","translation":"Sabah çay, öğlen kahve, akşam süt.","question":"Akşam için hangi içecek yazılmış?","options":["Kahve","Süt","Çay"],"why":"Երեկոյան ile başlayan satırda կաթ (süt) yazıyor."},"scene":{"text":"Առավոտյան՝ թեյ\nԿեսօրին՝ սուրճ\nԵրեկոյան՝ կաթ","question":"Which drink is for the evening?","options":["Coffee","Milk","Tea"],"answer":1,"translation":"Tea in the morning, coffee at noon and milk in the evening.","why":"Երեկոյան means “in the evening”. It appears on the same line as կաթ, milk.","sources":["https://barik.am/en/w/arravotyan.html","https://barik.am/en/w/kesorin.html","https://barik.am/en/w/yerekoyan.html","https://en.wiktionary.org/wiki/%D5%A1%D5%BC%D5%A1%D5%BE%D5%B8%D5%BF","https://en.wiktionary.org/wiki/%D5%AF%D5%A5%D5%BD%D6%85%D6%80","https://en.wiktionary.org/wiki/%D5%A5%D6%80%D5%A5%D5%AF%D5%B8","https://en.wiktionary.org/wiki/%D5%A3%D5%AB%D5%B7%D5%A5%D6%80"]}},{"id":23,"title":"The weekend sign","symbol":"calendar","words":[{"face":"երկուշաբթի","east":"yerkushap’t’i","west":"yergushap’t’i","en":"Monday","fr":"Lundi","ru":"Понедельник","tr":"Pazartesi"},{"face":"ուրբաթ","east":"urp’at’","west":"urp’at’","en":"Friday","fr":"Vendredi","ru":"Пятница","tr":"Cuma"},{"face":"շաբաթ","east":"shap’at’","west":"shap’at’","en":"Saturday","fr":"Samedi","ru":"Суббота","tr":"Cumartesi"},{"face":"կիրակի","east":"kiraki","west":"giragi","en":"Sunday","fr":"Dimanche","ru":"Воскресенье","tr":"Pazar"}],"note":"Read only the day names first. Then look at the last two words of each line to check the opening days.","forms":[],"local":{"title":"Hafta sonu tabelası","note":"Önce günleri oku. Sonra her satırın sonunda բաց է ya da փակ է ifadesini ara.","translation":"Cuma ve cumartesi açık. Pazar ve pazartesi kapalı.","question":"Hangi iki gün kapalı?","options":["Cuma ve cumartesi","Pazar ve pazartesi","Cumartesi ve pazar"],"why":"փակ է (kapalı) ile biten satırda կիրակի (pazar) ve երկուշաբթի (pazartesi) yazıyor."},"scene":{"text":"Ուրբաթ և շաբաթ՝ բաց է։\nԿիրակի և երկուշաբթի՝ փակ է։","question":"Which pair of days is marked closed?","options":["Friday and Saturday","Sunday and Monday","Saturday and Sunday"],"answer":1,"translation":"Open on Friday and Saturday. Closed on Sunday and Monday.","why":"The line ending in փակ է lists կիրակի and երկուշաբթի, Sunday and Monday.","sources":["https://en.wiktionary.org/wiki/%D5%A5%D6%80%D5%AF%D5%B8%D6%82%D5%B7%D5%A1%D5%A2%D5%A9%D5%AB","https://en.wiktionary.org/wiki/%D5%B8%D6%82%D6%80%D5%A2%D5%A1%D5%A9","https://en.wiktionary.org/wiki/%D5%B7%D5%A1%D5%A2%D5%A1%D5%A9","https://en.wiktionary.org/wiki/%D5%AF%D5%AB%D6%80%D5%A1%D5%AF%D5%AB","https://www.goethe-verlag.com/book2/TR/TRHY/TRHY011.HTM"]}},{"id":24,"title":"A two-day forecast","symbol":"cloud.sun","words":[{"face":"արև","east":"arev","west":"arev","en":"Sun","fr":"Soleil","ru":"Солнце","tr":"Güneş"},{"face":"ամպ","east":"amp","west":"amb","en":"Cloud","fr":"Nuage","ru":"Облако","tr":"Bulut"},{"face":"անձրև","east":"andzrev","west":"ants’rev","en":"Rain","fr":"Pluie","ru":"Дождь","tr":"Yağmur"},{"face":"քամի","east":"k’ami","west":"k’ami","en":"Wind","fr":"Vent","ru":"Ветер","tr":"Rüzgâr"}],"note":"The small mark ՝ separates the day from its forecast. Look for և when a day has two weather words.","forms":[],"local":{"title":"İki günlük hava tahmini","note":"Շաբաթ ve Կիրակի sözcüklerinden sonraki ՝ işareti günle tahmini ayırıyor. և ise “ve” demek.","translation":"Cumartesi güneşli. Pazar yağmurlu ve rüzgârlı.","question":"Pazar günü hava nasıl olacak?","options":["Güneşli ve rüzgârlı","Güneşli","Yağmurlu ve rüzgârlı"],"why":"Կիրակի (pazar) sözcüğünden sonra անձրև (yağmur) ve քամի (rüzgâr) geliyor."},"scene":{"text":"Շաբաթ՝ արև։\nԿիրակի՝ անձրև և քամի։","question":"What is forecast for Sunday?","options":["Sun and wind","Sunshine only","Rain and wind"],"answer":2,"translation":"Saturday will be sunny. Sunday will be rainy and windy.","why":"After Կիրակի, the words անձրև and քամի give the two conditions.","sources":["https://en.wiktionary.org/wiki/%D5%A1%D6%80%D6%87","https://en.wiktionary.org/wiki/%D5%A1%D5%B4%D5%BA","https://en.wiktionary.org/wiki/%D5%A1%D5%B6%D5%B1%D6%80%D6%87","https://en.wiktionary.org/wiki/%D6%84%D5%A1%D5%B4%D5%AB"]}},{"id":25,"title":"The lake trail","symbol":"mountain.2","words":[{"face":"լեռ","east":"lerr","west":"ler","en":"Mountain","fr":"Montagne","ru":"Гора","tr":"Dağ"},{"face":"լիճ","east":"lich","west":"lij","en":"Lake","fr":"Lac","ru":"Озеро","tr":"Göl"},{"face":"ծառ","east":"tsarr","west":"dzar","en":"Tree","fr":"Arbre","ru":"Дерево","tr":"Ağaç"},{"face":"անտառ","east":"antarr","west":"andar","en":"Forest","fr":"Forêt","ru":"Лес","tr":"Orman"}],"note":"A word can change form as the sentence changes. Read լիճ and լճի as two forms of the same place.","forms":[],"local":{"title":"Göl yolu","note":"լիճ “göl”, լճի ise “gölün” demek. İkinci biçimde ճ harfinden önceki ի düşüyor.","translation":"Burada bir göl var. Gölün yakınında bir orman var.","question":"Gölün yakınında ne var?","options":["Bir orman","Bir ev","Bir dağ"],"why":"Լճի մոտ “gölün yakınında” demek. Ardından անտառ (orman) geliyor."},"scene":{"text":"Այստեղ լիճ կա։\nԼճի մոտ անտառ կա։","question":"What is near the lake?","options":["A forest","A house","A mountain"],"answer":0,"translation":"There is a lake here. There is a forest near the lake.","why":"Լճի մոտ means near the lake. The next word, անտառ, names the forest.","sources":["https://en.wiktionary.org/wiki/%D5%AC%D5%A5%D5%BC","https://en.wiktionary.org/wiki/%D5%AC%D5%AB%D5%B3","https://en.wiktionary.org/wiki/%D5%AE%D5%A1%D5%BC","https://en.wiktionary.org/wiki/%D5%A1%D5%B6%D5%BF%D5%A1%D5%BC"]}},{"id":26,"title":"Who has a horse?","symbol":"pawprint","words":[{"face":"շուն","east":"shun","west":"shun","en":"Dog","fr":"Chien","ru":"Собака","tr":"Köpek"},{"face":"կատու","east":"katu","west":"gadu","en":"Cat","fr":"Chat","ru":"Кошка","tr":"Kedi"},{"face":"ձի","east":"dzi","west":"ts’i","en":"Horse","fr":"Cheval","ru":"Лошадь","tr":"At"},{"face":"կով","east":"kov","west":"gov","en":"Cow","fr":"Vache","ru":"Корова","tr":"İnek"}],"note":"Find the two names and read each list after ունի, meaning has. The pair ու in շուն and կատու makes one vowel.","forms":[],"local":{"title":"Kimin atı var?","note":"Önce Ani ve Aram’ın adlarını bul. Hangi hayvanın kime ait olduğunu anlamak için ունի sözcüğünden sonrasını oku.","translation":"Ani’nin bir köpeği ve bir kedisi var. Aram’ın bir atı ve bir ineği var.","question":"Aram’ın atından başka hangi hayvanı var?","options":["Kedisi","İneği","Köpeği"],"why":"Aram’ın adının geçtiği ikinci satırda ձի և կով (at ve inek) yazıyor."},"scene":{"text":"Անին ունի շուն և կատու։\nԱրամն ունի ձի և կով։","question":"Which animal does Aram have along with a horse?","options":["A cat","A cow","A dog"],"answer":1,"translation":"Ani has a dog and a cat. Aram has a horse and a cow.","why":"In the second line, ձի և կով means a horse and a cow.","sources":["https://en.wiktionary.org/wiki/%D5%B7%D5%B8%D6%82%D5%B6","https://en.wiktionary.org/wiki/%D5%AF%D5%A1%D5%BF%D5%B8%D6%82","https://en.wiktionary.org/wiki/%D5%B1%D5%AB","https://en.wiktionary.org/wiki/%D5%AF%D5%B8%D5%BE","https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf"]}},{"id":27,"title":"The missing key","symbol":"key","words":[{"face":"դուռ","east":"durr","west":"t’ur","en":"Door","fr":"Porte","ru":"Дверь","tr":"Kapı"},{"face":"պատուհան","east":"patuhan","west":"baduhan","en":"Window","fr":"Fenêtre","ru":"Окно","tr":"Pencere"},{"face":"սեղան","east":"seghan","west":"seghan","en":"Table","fr":"Table","ru":"Стол","tr":"Masa"},{"face":"բանալի","east":"banali","west":"p’anali","en":"Key","fr":"Clé","ru":"Ключ","tr":"Anahtar"}],"note":"Look for the ending ը or ն. It can do the work of the English word “the”.","forms":[],"local":{"title":"Kayıp anahtar","note":"դուռը ve բանալին sözcüklerinin sonundaki ը ve ն, belirli bir kapıdan ve anahtardan söz edildiğini gösterir.","translation":"Kapı kapalı. Anahtar masanın üstünde.","question":"Anahtar nerede?","options":["Masanın üstünde","Kapının kilidinde","Pencerenin yanında"],"why":"Anahtarın geçtiği ikinci cümledeki սեղանի վրա “masanın üstünde” demek."},"scene":{"text":"Դուռը փակ է։\nԲանալին սեղանի վրա է։","question":"Where is the key?","options":["On the table","In the door","By the window"],"answer":0,"translation":"The door is closed. The key is on the table.","why":"Սեղանի վրա means on the table. Դուռը appears only in the first sentence.","sources":["https://en.wiktionary.org/wiki/%D5%A4%D5%B8%D6%82%D5%BC","https://en.wiktionary.org/wiki/%D5%BA%D5%A1%D5%BF%D5%B8%D6%82%D5%B0%D5%A1%D5%B6","https://en.wiktionary.org/wiki/%D5%BD%D5%A5%D5%B2%D5%A1%D5%B6","https://en.wiktionary.org/wiki/%D5%A2%D5%A1%D5%B6%D5%A1%D5%AC%D5%AB"]}},{"id":28,"title":"Before class","symbol":"books.vertical","words":[{"face":"գիրք","east":"girk’","west":"k’irk’","en":"Book","fr":"Livre","ru":"Книга","tr":"Kitap"},{"face":"տետր","east":"tetər","west":"dedər","en":"Notebook","fr":"Cahier","ru":"Тетрадь","tr":"Defter"},{"face":"գրիչ","east":"gərich’","west":"k’ərich’","en":"Pen","fr":"Stylo","ru":"Ручка","tr":"Kalem"},{"face":"դաս","east":"das","west":"t’as","en":"Lesson","fr":"Leçon","ru":"Урок","tr":"Ders"}],"note":"The two sentences follow the same pattern. Read the word just before վրա to find what each item rests on.","forms":[],"local":{"title":"Dersten önce","note":"Eşyanın neyin üstünde olduğunu bulmak için iki cümlede de վրա sözcüğünden hemen önceki kelimeyi oku.","translation":"Kitap masanın üstünde. Kalem defterin üstünde.","question":"Defterin üstünde ne var?","options":["Anahtar","Kitap","Kalem"],"why":"Տետրի վրա “defterin üstünde” demek. Bu ifadenin geçtiği cümle Գրիչը (kalem) ile başlıyor."},"scene":{"text":"Գիրքը սեղանի վրա է։\nԳրիչը տետրի վրա է։","question":"What is on the notebook?","options":["The key","The book","The pen"],"answer":2,"translation":"The book is on the table. The pen is on the notebook.","why":"Տետրի վրա is in the second line, which starts with Գրիչը, the pen.","sources":["https://en.wiktionary.org/wiki/%D5%A3%D5%AB%D6%80%D6%84","https://en.wiktionary.org/wiki/%D5%BF%D5%A5%D5%BF%D6%80","https://en.wiktionary.org/wiki/%D5%A3%D6%80%D5%AB%D5%B9","https://en.wiktionary.org/wiki/%D5%A4%D5%A1%D5%BD"]}},{"id":29,"title":"Meet my family","symbol":"person.2","words":[{"face":"բարև","east":"barev","west":"p’arev","en":"Hello","fr":"Bonjour","ru":"Привет","tr":"Merhaba"},{"face":"ես","east":"yes","west":"yes","en":"I","fr":"Je","ru":"Я","tr":"Ben"},{"face":"նա","east":"na","west":"na","en":"He or she","fr":"Il ou elle","ru":"Он или она","tr":"O"},{"face":"քույր","east":"k’uyr","west":"k’uyr","en":"Sister","fr":"Sœur","ru":"Сестра","tr":"Kız kardeş"}],"note":"Ես introduces the speaker. Նա points to someone else and can mean either he or she.","forms":[],"local":{"title":"Ailemle tanış","note":"Ես “ben”, նա ise “o” demek. Türkçedeki gibi, նա hem kadınlar hem erkekler için kullanılır.","translation":"Merhaba. Ben Aram. Bu da kız kardeşim Ani.","question":"Aram, Ani’yi nasıl tanıtıyor?","options":["Annesi olarak","Kız kardeşi olarak","Arkadaşı olarak"],"why":"Aram, Ani’nin adını söylemeden önce իմ քույրն է (benim kız kardeşim) diyor."},"scene":{"text":"Բարև։ Ես Արամն եմ։\nՆա իմ քույրն է՝ Անին։","question":"Who is Ani to Aram?","options":["His mother","His sister","His friend"],"answer":1,"translation":"Hello. I’m Aram. She’s my sister, Ani.","why":"Aram says իմ քույրն է, meaning she is my sister, and then gives her name.","sources":["https://en.wiktionary.org/wiki/%D5%A2%D5%A1%D6%80%D6%87","https://en.wiktionary.org/wiki/%D5%A5%D5%BD","https://en.wiktionary.org/wiki/%D5%B6%D5%A1","https://en.wiktionary.org/wiki/%D6%84%D5%B8%D6%82%D5%B5%D6%80"]}},{"id":30,"title":"A note for Ani","symbol":"envelope","words":[{"face":"նամակ","east":"namak","west":"namag","en":"Letter (message)","fr":"Lettre (courrier)","ru":"Письмо","tr":"Mektup"},{"face":"հանդիպում","east":"handipum","west":"hant’ibum","en":"Meeting","fr":"Rencontre","ru":"Встреча","tr":"Buluşma"},{"face":"այսօր","east":"aysor","west":"aysor","en":"Today","fr":"Aujourd’hui","ru":"Сегодня","tr":"Bugün"},{"face":"վաղը","east":"vaghə","west":"vaghə","en":"Tomorrow","fr":"Demain","ru":"Завтра","tr":"Yarın"}],"note":"The first two words address the reader. Scan for a time word at the start of each plan.","forms":[],"local":{"title":"Ani’ye bir not","note":"Անի ջան “Sevgili Ani” demek. Hitaptan sonraki iki planı okurken zaman sözcüklerini bul.","translation":"Sevgili Ani, bugün dersim var. Yarın Aram’la buluşacağım.","question":"Notu yazan kişi yarın ne yapacak?","options":["Aram’la buluşacak","Derse gidecek","Ani’yle buluşacak"],"why":"Վաղը “yarın”, Արամի հետ ise “Aram’la” demek. Ani, notun gönderildiği kişi."},"scene":{"text":"Անի ջան, այսօր դաս ունեմ։\nՎաղը հանդիպում ունեմ Արամի հետ։","question":"What is the writer doing tomorrow?","options":["Meeting Aram","Going to class","Meeting Ani"],"answer":0,"translation":"Dear Ani, I have class today. Tomorrow I have a meeting with Aram.","why":"Վաղը places the հանդիպում tomorrow. Արամի հետ means with Aram. Ani is the person receiving the note.","sources":["https://en.wiktionary.org/wiki/%D5%B6%D5%A1%D5%B4%D5%A1%D5%AF","https://en.wiktionary.org/wiki/%D5%B0%D5%A1%D5%B6%D5%A4%D5%AB%D5%BA%D5%B8%D6%82%D5%B4","https://en.wiktionary.org/wiki/%D5%A1%D5%B5%D5%BD%D6%85%D6%80","https://en.wiktionary.org/wiki/%D5%BE%D5%A1%D5%B2%D5%A8"]}}]}</script><script>
+'use strict';
+// All persisted keys match the stable card IDs used by the Swift reader.
+function aybEngine(bank,rand=Math.random){
+ const cards=new Map(), lessons=new Map(), words=[], forms=[];
+ const accents=['east','west'], languages=['tr','en','fr','ru'], intervals=[1,3,7,14,30];
+ const modes=['lesson','review','sound','build','mix'];
+ const unique=a=>[...new Set(a)];
+ function shuffle(source){
+  const a=source.slice();
+  for(let i=a.length-1;i>0;i--){
+   const j=Math.floor(rand()*(i+1)); [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+ }
+ function split(face){
+  const a=Array.from(face),parts=[];
+  for(let i=0;i<a.length;i++){
+   if(i+1<a.length&&(a[i]+a[i+1]).toLowerCase()==='ու')parts.push(a[i]+a[++i]);
+   else parts.push(a[i]);
+  }
+  return parts;
+ }
+ function register(c,n){
+  const id=c.small?'form.'+c.small:'read.'+c.face;
+  if(cards.has(id))throw Error('Duplicate card '+id);
+  cards.set(id,{...c,id,day:n,tiles:split(c.face)});
+  (c.small?forms:words).push(id);
+  return id;
+ }
+ for(const c of bank.alphabet)register(c,bank.days.find(d=>d.forms.includes(c.small)).id);
+ for(const d of bank.days){
+  const ids=d.forms.map(f=>'form.'+f).concat(d.words.map(c=>register(c,d.id)));
+  lessons.set(d.id,{ids,scene:d.scene,local:d.local});
+ }
+ const known=id=>cards.has(id);
+ const sounds=words.filter(id=>cards.get(id).east!==cards.get(id).west);
+ const buildable=words.filter(id=>{
+  const c=cards.get(id);
+  return !/\s/.test(c.face)&&c.tiles.length>=2&&c.tiles.length<=9;
+ });
+ const fresh=()=>({accent:'east',lang:'tr',traces:{},completed:[],saved:[],day:null,today:[],round:null});
+ // Day numbers follow the local calendar, including 23- and 25-hour days.
+ function day(ms=Date.now()){
+  const d=new Date(ms);
+  return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000;
+ }
+ const missed=s=>[...cards.keys()].filter(id=>s.traces[id]?.miss);
+ function due(s,ms=Date.now()){
+  const today=day(ms);
+  return [...cards.keys()].filter(id=>{
+   const t=s.traces[id];return t&&!t.miss&&t.due<=today;
+  }).sort((a,b)=>s.traces[a].due-s.traces[b].due||(a<b?-1:a>b?1:0));
+ }
+ const daily=(s,ms=Date.now())=>s.day===day(ms)?s.today.length:0;
+ function log(s,r,id,ok,today){
+  if(s.day!==today){s.day=today;s.today=[]}
+  if(!s.today.includes(id))s.today.push(id);
+  const previous=s.traces[id],skill=r.mode==='build'?'build':r.mode==='sound'?r.accent:null;
+  // A pronunciation or spelling drill cannot clear another skill's mistake
+  // or advance an existing reading interval, even on its review date.
+  if(skill&&previous){
+   if(previous.miss&&(previous.skill!==skill||!ok))return;
+   if(!previous.miss&&ok)return;
+  }
+  if(!ok){
+   s.traces[id]={due:today,level:0,miss:true};
+   if(skill)s.traces[id].skill=skill;
+   return;
+  }
+  if(previous&&!previous.miss&&previous.due>today)return;
+  const level=Math.min((previous?.level??0)+1,intervals.length);
+  s.traces[id]={due:today+intervals[level-1],level,miss:false};
+ }
+ function question(r,id){
+  if(id==='scene.'+r.n){
+   const d=lessons.get(r.n);
+   return {kind:'scene',id,options:d.local.options.slice(),correct:d.scene.answer};
+  }
+  const c=cards.get(id);
+  if(r.mode==='build'){
+   const options=shuffle(c.tiles);
+   if(options.join('')===c.face){
+    const i=options.findIndex(x=>x!==options[0]);
+    if(i>0)[options[0],options[i]]=[options[i],options[0]];
+   }
+   return {kind:'build',id,options,correct:-1};
+  }
+  const sound=r.mode==='sound',value=x=>sound?x[r.accent]:x.small||x[r.lang];
+  const target=value(c),list=new Set([target]);
+  if(sound)list.add(c[r.accent==='east'?'west':'east']);
+  const peers=lessons.get(c.day).ids.filter(k=>!!cards.get(k).small===!!c.small);
+  for(const candidate of [...shuffle(peers),...shuffle(c.small?forms:words)]){
+   list.add(value(cards.get(candidate)));if(list.size===3)break;
+  }
+  const options=shuffle([...list]);
+  return {kind:sound?'sound':'card',id,options,correct:options.indexOf(target)};
+ }
+ function start(s,mode,n=0,ids=null){
+  if(!modes.includes(mode)||s.round&&!s.round.done||ids!==null&&!Array.isArray(ids))return false;
+  let pool;
+  if(mode==='lesson'){
+   if(!lessons.has(n))return false;
+   pool=lessons.get(n).ids.concat('scene.'+n);
+  }else if(mode==='review')pool=unique(ids??missed(s).concat(due(s))).filter(known).slice(0,12);
+  else if(mode==='mix')pool=shuffle(unique(ids??words).filter(id=>known(id)&&!cards.get(id).small)).slice(0,12);
+  else if(mode==='sound')pool=shuffle(sounds).slice(0,10);
+  else pool=shuffle(buildable).slice(0,8);
+  if(!pool.length)return false;
+  const r={mode,n,questions:[],index:0,selected:null,misses:[],done:false,accent:s.accent,lang:s.lang};
+  r.questions=pool.map(id=>question(r,id));s.round=r;
+  return true;
+ }
+ const validChoice=(q,a)=>q.kind==='build'?
+  Array.isArray(a)&&a.length===q.options.length&&new Set(a).size===a.length&&a.every(i=>Number.isInteger(i)&&i>=0&&i<a.length):
+  Number.isInteger(a)&&a>=0&&a<q.options.length;
+ const matches=(q,a)=>q.kind==='build'?a.map(i=>q.options[i]).join('')===cards.get(q.id).face:a===q.correct;
+ function answer(s,a,ms=Date.now()){
+  const r=s.round;if(!r||r.done||r.selected!==null)return false;
+  const q=r.questions[r.index],today=day(ms);
+  if(!q||!validChoice(q,a)||!Number.isInteger(today))return false;
+  const ok=matches(q,a);
+  r.selected=Array.isArray(a)?a.slice():a;
+  if(!ok)r.misses.push(q);
+  if(q.kind!=='scene')log(s,r,q.id,ok,today);
+  return true;
+ }
+ function next(s){
+  const r=s.round;if(!r||r.done||r.selected===null)return false;
+  r.selected=null;
+  if(r.index+1<r.questions.length){r.index++;return true}
+  r.done=true;
+  if(r.mode==='lesson'&&!r.misses.length&&!s.completed.includes(r.n)&&
+    lessons.get(r.n).ids.every(id=>s.traces[id]?.miss===false))s.completed.push(r.n);
+  return true;
+ }
+ function retry(s){
+  const r=s.round;if(!r?.done||!r.misses.length)return false;
+  r.questions=r.misses.map(q=>question(r,q.id));
+  r.index=0;r.selected=null;r.misses=[];r.done=false;return true;
+ }
+ function validQuestion(q,r){
+  if(!q||!Array.isArray(q.options)||!Number.isInteger(q.correct))return false;
+  const a=q.options;
+  if(q.kind==='scene'){
+   const d=lessons.get(r.n);
+   return r.mode==='lesson'&&d&&q.id==='scene.'+r.n&&q.correct===d.scene.answer&&
+    a.length===3&&a.every((v,i)=>v===d.local.options[i]);
+  }
+  const c=cards.get(q.id);
+  if(!c||r.mode==='lesson'&&c.day!==r.n||r.mode==='mix'&&c.small)return false;
+  if(r.mode==='build')return q.kind==='build'&&buildable.includes(q.id)&&q.correct===-1&&
+   a.length===c.tiles.length&&a.every(x=>typeof x==='string')&&
+   JSON.stringify(a.slice().sort())===JSON.stringify(c.tiles.slice().sort());
+  if(a.length!==3||new Set(a).size!==3||!a.every(v=>typeof v==='string'&&v.length>0))return false;
+  if(r.mode==='sound')return q.kind==='sound'&&sounds.includes(q.id)&&a[q.correct]===c[r.accent]&&
+   a.every(v=>v===c.east||v===c.west||words.some(id=>cards.get(id)[r.accent]===v));
+  return q.kind==='card'&&a[q.correct]===(c.small||c[r.lang])&&
+   a.every(v=>(c.small?forms:words).some(id=>(cards.get(id).small||cards.get(id)[r.lang])===v));
+ }
+ function restore(r){
+  if(!r||!modes.includes(r.mode)||!languages.includes(r.lang)||!accents.includes(r.accent)
+   ||!Number.isInteger(r.n)||r.mode==='lesson'&&!lessons.has(r.n)||typeof r.done!=='boolean'
+   ||!Array.isArray(r.questions)||!r.questions.length||r.questions.length>(r.mode==='build'?8:r.mode==='sound'?10:12)
+   ||!r.questions.every(q=>validQuestion(q,r))||!Number.isInteger(r.index)||r.index<0||r.index>=r.questions.length
+   ||!Array.isArray(r.misses))return null;
+  const keys=r.questions.map(q=>q.id);
+  if(unique(keys).length!==keys.length||r.done&&(r.index!==keys.length-1||r.selected!==null)
+   ||r.selected!==null&&!validChoice(r.questions[r.index],r.selected))return null;
+  const errors=r.misses.map(q=>keys.indexOf(q?.id));
+  if(errors.some((v,i)=>v<0||v>r.index||i>0&&errors[i-1]>=v))return null;
+  if(!r.done&&errors.includes(r.index)!==(r.selected!==null&&!matches(r.questions[r.index],r.selected)))return null;
+  r.misses=errors.map(i=>r.questions[i]);return r;
+ }
+ function load(json){
+  const saved=JSON.parse(json);
+  const record=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+  if(!record(saved)||!record(saved.traces)||!Array.isArray(saved.completed))throw Error('Invalid AybRead progress');
+  const s=fresh();
+  if(accents.includes(saved.accent))s.accent=saved.accent;
+  if(languages.includes(saved.lang))s.lang=saved.lang;
+  if(Number.isSafeInteger(saved.day))s.day=saved.day;
+  for(const key of ['today','saved'])if(Array.isArray(saved[key]))s[key]=unique(saved[key].filter(known));
+  s.completed=unique(saved.completed.filter(n=>lessons.has(n)));
+  for(const [id,t] of Object.entries(saved.traces)){
+   if(!known(id)||!record(t)||!Number.isSafeInteger(t.due)||!Number.isInteger(t.level)||typeof t.miss!=='boolean'
+    ||t.level<0||t.level>5||t.miss!==(t.level===0))continue;
+   const item={due:t.due,level:t.level,miss:t.miss};
+   if(t.miss&&['east','west','build'].includes(t.skill))item.skill=t.skill;
+   s.traces[id]=item;
+  }
+  s.round=restore(saved.round);
+  return s;
+ }
+ return {cards,fresh,load,day,missed,due,daily,start,answer,next,retry};
+}
+
+// Mount in an individual practice panel. The caller disposes the returned session on navigation.
+function aybVoice(host, face, accent) {
+  const doc = host.ownerDocument || document, win = doc.defaultView || window;
+  const synth = win.speechSynthesis;
+  const devices = win.navigator?.mediaDevices;
+  const canRecord = !!(devices?.getUserMedia && win.MediaRecorder && win.URL?.createObjectURL);
+  const root = doc.createElement('div');
+  root.className = 'stack';
+  root.style.gap = '9px';
+  const line = doc.createElement('small'), note = doc.createElement('small');
+  const buttons = doc.createElement('div'), status = doc.createElement('small');
+  buttons.className = 'row';
+  buttons.style.flexWrap = 'wrap';
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
+  note.textContent = canRecord
+    ? 'En fazla 8 saniye. Kayıt cihazda kalır. Paneli kapatınca veya arka plana geçince silinir.'
+    : 'Bu tarayıcıda mikrofon kaydı kullanılamıyor. Yazılı okunuşu sesli tekrarla.';
+  root.append(line, buttons, note, status);
+  host.replaceChildren(root);
+  let disposed = false, epoch = 0, mode = 'idle', take = '', player = null;
+  let utterance = null, recorder = null, stream = null, endTimer = 0, countdown = 0;
+  const message = text => {
+    status.textContent = text;
+    status.style.display = text ? '' : 'none';
+  };
+  const available = () => {
+    try {
+      if (!synth || !win.SpeechSynthesisUtterance) return null;
+      return synth.getVoices().find(v => {
+        if (v.localService !== true) return false;
+        const parts = String(v.lang).toLowerCase().replaceAll('_', '-').split('-');
+        if (parts.includes('')) return false;
+        return accent === 'west' ? parts[0] === 'hyw' :
+          accent === 'east' && ['hy','hye'].includes(parts[0]) && !parts.includes('arevmda');
+      }) || null;
+    } catch { return null; }
+  };
+  function button(label, cls, run) {
+    const el = doc.createElement('button');
+    el.type = 'button';
+    el.className = cls;
+    el.textContent = label;
+    el.addEventListener('click', () => { if (!disposed && !doc.hidden) run(); });
+    buttons.append(el);
+  }
+  function render() {
+    if (disposed) return;
+    const voice = available();
+    line.textContent = voice
+      ? (accent === 'west' ? 'Batı Ermenicesi cihaz sesi. Telaffuz sentetiktir.' :
+        'Genel Ermenice cihaz sesi. Doğu okunuşundan farklılık gösterebilir.')
+      : (accent === 'west' ? 'Cihazda Batı Ermenicesi sesi bulunamadı.' :
+        'Cihazda Ermenice ses bulunamadı.');
+    buttons.replaceChildren();
+    if (mode === 'pending') button('Vazgeç', 'soft', () => halt(false));
+    else if (mode === 'recording') button('Kaydı durdur', 'filled', finishRecording);
+    else if (mode === 'playing' || mode === 'speaking') button('Durdur', 'soft', () => halt(false));
+    else if (mode === 'idle') {
+      if (voice) button('Örneği dinle', 'soft', speak);
+      if (canRecord) button(take ? 'Yeniden kaydet' : 'Kendimi kaydet', 'filled', record);
+      if (take) {
+        button('Kaydımı dinle', 'soft', replay);
+        button('Sil', 'flat danger', () => halt(true));
+      }
+    }
+  }
+  function stopTracks(input) {
+    if (!input) return;
+    for (const track of input.getTracks()) { try { track.stop(); } catch {} }
+  }
+  function clearTimers() {
+    win.clearTimeout(endTimer);
+    win.clearInterval(countdown);
+    endTimer = countdown = 0;
+  }
+  function halt(erase, text = '') {
+    ++epoch;
+    clearTimers();
+    if (utterance) {
+      utterance.onend = utterance.onerror = null;
+      utterance = null;
+      try { synth.cancel(); } catch {}
+    }
+    if (recorder) {
+      recorder.ondataavailable = recorder.onstop = recorder.onerror = null;
+      try { if (recorder.state !== 'inactive') recorder.stop(); } catch {}
+      recorder = null;
+    }
+    stopTracks(stream);
+    stream = null;
+    if (player) {
+      player.onended = player.onerror = null;
+      player.pause();
+      player.removeAttribute('src');
+      player = null;
+    }
+    if (erase && take) { win.URL.revokeObjectURL(take); take = ''; }
+    mode = 'idle';
+    if (!disposed) { message(text); render(); }
+  }
+  function speak() {
+    const voice = available();
+    if (!voice || mode !== 'idle') { render(); return; }
+    const stamp = ++epoch;
+    try {
+      utterance = new win.SpeechSynthesisUtterance(String(face).toLowerCase());
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
+      utterance.rate = 0.82;
+      utterance.onend = () => { if (epoch === stamp) { utterance = null; halt(false); } };
+      utterance.onerror = () => { if (epoch === stamp) halt(false, 'Cihaz sesi çalınamadı.'); };
+      mode = 'speaking';
+      render();
+      message('Cihaz sesi çalıyor…');
+      endTimer = win.setTimeout(() => { if (epoch === stamp) halt(false); }, 30000);
+      synth.speak(utterance);
+    } catch { halt(false, 'Cihaz sesi çalınamadı.'); }
+  }
+  function replay() {
+    if (!take || mode !== 'idle') return;
+    const stamp = ++epoch;
+    function fail() { if (epoch === stamp) halt(false, 'Kayıt oynatılamadı. Yeniden deneyebilirsin.'); }
+    try {
+      player = doc.createElement('audio');
+      player.src = take;
+      player.onended = () => { if (epoch === stamp) halt(false); };
+      player.onerror = fail;
+      mode = 'playing';
+      render();
+      message('Kaydın çalıyor…');
+      player.play()?.catch(fail);
+    } catch { fail(); }
+  }
+  function finishRecording() {
+    if (mode !== 'recording' || !recorder) return;
+    mode = 'finishing';
+    clearTimers();
+    try {
+      if (recorder.state !== 'inactive') recorder.stop();
+      stopTracks(stream);
+      stream = null;
+      message('Kayıt hazırlanıyor…');
+      render();
+      const stamp = epoch;
+      endTimer = win.setTimeout(() => {
+        if (epoch === stamp) halt(false, 'Kayıt tamamlanamadı. Yeniden dene.');
+      }, 4000);
+    } catch { halt(false, 'Kayıt tamamlanamadı.'); }
+  }
+  async function record() {
+    if (!canRecord || mode !== 'idle') return;
+    const stamp = ++epoch;
+    mode = 'pending';
+    render();
+    message('Mikrofon izni bekleniyor…');
+    try {
+      const input = await devices.getUserMedia({audio:true, video:false});
+      if (stamp !== epoch || disposed || doc.hidden || !host.isConnected) {
+        stopTracks(input);
+        if (stamp === epoch) halt(true);
+        return;
+      }
+      stream = input;
+      const rec = recorder = new win.MediaRecorder(input);
+      const chunks = [];
+      rec.ondataavailable = event => {
+        if (stamp === epoch && event.data?.size) chunks.push(event.data);
+      };
+      rec.onerror = () => { if (stamp === epoch) halt(false, 'Kayıt kesildi. Yeniden dene.'); };
+      rec.onstop = () => {
+        if (stamp !== epoch) return;
+        if (disposed || doc.hidden || !host.isConnected) { halt(true); return; }
+        if (!chunks.length) { halt(false, 'Biraz daha uzun oku.'); return; }
+        try {
+          const blob = new win.Blob(chunks, {type:rec.mimeType || chunks[0].type});
+          const next = win.URL.createObjectURL(blob);
+          if (take) win.URL.revokeObjectURL(take);
+          take = next;
+          halt(false, 'Kaydın hazır. Dinleyip tekrar deneyebilirsin.');
+        } catch { halt(false, 'Kayıt hazırlanamadı.'); }
+      };
+      rec.start();
+      mode = 'recording';
+      render();
+      message('Kaydediliyor · 8 sn');
+      const start = Date.now();
+      countdown = win.setInterval(() => {
+        if (epoch !== stamp) return;
+        const left = Math.max(0, 8 - Math.floor((Date.now() - start) / 1000));
+        if (left) message('Kaydediliyor · ' + left + ' sn');
+        else finishRecording();
+      }, 500);
+      endTimer = win.setTimeout(() => { if (epoch === stamp) finishRecording(); }, 8000);
+    } catch (err) {
+      if (epoch === stamp) halt(false, err.name === 'NotAllowedError'
+        ? 'Mikrofon izni verilmedi. İzinleri tarayıcı ayarlarından değiştirebilirsin.'
+        : 'Mikrofon kullanılamıyor. Yazılı okunuşla çalışabilirsin.');
+    }
+  }
+  const background = () => halt(true);
+  const visibility = () => { if (doc.hidden) background(); else render(); };
+  doc.addEventListener('visibilitychange', visibility);
+  win.addEventListener('pagehide', background);
+  synth?.addEventListener?.('voiceschanged', render);
+  message('');
+  render();
+  return function cleanup() {
+    if (disposed) return;
+    disposed = true;
+    doc.removeEventListener('visibilitychange', visibility);
+    win.removeEventListener('pagehide', background);
+    synth?.removeEventListener?.('voiceschanged', render);
+    halt(true);
+    root.remove();
+  };
+}
+
+
+const $=k=>document.getElementById(k),bank=JSON.parse($('course').textContent),E=aybEngine(bank),all=[...E.cards.values()],letters=all.filter(c=>c.small),words=all.filter(c=>!c.small),contrast=words.filter(c=>c.east!==c.west);
+const langNames={tr:'Türkçe',en:'English',fr:'Français',ru:'Русский'},guides={east:'Doğu',west:'Batı'},stageNames=['Harfler','Sokakta','Günlük hayat'],stages=[[1,14],[15,22],[23,30]];
+const symbols={home:'M3 10 12 3l9 7v10h-6v-6H9v6H3z',book:'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14',tiles:'M3 4h7v7H3zm11 0h7v7h-7zM3 15h7v6H3zm11 0h7v6h-7z',wave:'M3 10v4m4-8v12m5-15v18m5-15v12m4-8v4',next:'M9 5l7 7-7 7',back:'M15 5l-7 7 7 7',arrow:'M4 12h16m-6-6 6 6-6 6',close:'M6 6l12 12M6 18 18 6',globe:'M12 3a9 9 0 1 0 .01 0M3 12h18M12 3q-8 9 0 18 8-9 0-18',settings:'M3 7h4m4 0h10M3 17h10m4 0h4M7 5h4v4H7zM13 15h4v4h-4z',review:'M4 11a8 8 0 1 1 2 7M4 4v7h7M12 8v5l3 2',tick:'M4 12l5 5L20 6',save:'M6 3h12v18l-6-4-6 4z',spark:'m12 2 2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z',undo:'M3 9h11a6 6 0 0 1 0 12h-3M8 4 3 9l5 5',info:'M12 3a9 9 0 1 0 .01 0M12 11v5m0-9v.6',mix:'M3 6h3c6 0 6 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3.5M14 9q2-3 4-3h3m-3-3 3 3-3 3'};
+const I=k=>k?`<svg class="sym" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${symbols[k]}"/></svg>`:'';
+const e=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const B=(label,action,cls='flat',icon='',attrs='')=>`<button type="button" onclick="${action}" class="${cls}" ${attrs}>${I(icon)}${label}</button>`;
+const ib=(k,label,action,cls='')=>B('',action,'ic '+cls,k,'aria-label="'+e(label)+'" title="'+e(label)+'"');
+const hy=(v,cls='')=>`<span lang="hy" class="hy ${cls}">${e(v)}</span>`;
+const flower=`<g fill="#ffc081">${Array.from({length:8},(_,i)=>`<ellipse rx="6" ry="13" cy="-14" transform="rotate(${45*i})"/>`).join('')}<circle r="8" fill="#a12847"/><circle r="3" fill="#ffeacf"/></g>`;
+const city=`<svg class="city" viewBox="0 0 350 310" aria-hidden="true" fill="none">
+<circle cx="211" cy="146" r="94" fill="#ef965a"/><circle cx="211" cy="146" r="75" stroke="#ffd096" stroke-width="1.2" stroke-dasharray="3 6"/>
+<path d="M60 187 142 85l26 22 41-62 34 35 51 91 53 22v118H58z" fill="#bb5261"/>
+<path d="m112 123 30-38 26 22 41-62 34 35 20 37-39-27-5 13-12-17-21 34-8-6-18 24-21-30-9 14-3-6z" fill="#ffdfad"/>
+<path d="M59 199q98-110 176-48 44 36 114-32v191H50" fill="#85344c"/>
+<path d="M111 252v-67h26v-21h52v87m64 4V120h43v79l33-25v95" fill="#e58761"/>
+<path d="M133 164h61l-30-19zM245 122h58l-30-18z" fill="#62283e"/>
+<path d="M260 133h8v15h-8zm19 0h8v15h-8zM145 176h10v16h-10zm21 0h10v16h-10z" fill="#693049"/>
+<path d="M76 310v-91h47v-14h48v105M258 310v-96h76v96" fill="#61344b"/>
+<path d="M86 310v-61q0-21 12-20 11 0 11 20v61m15 0v-61q0-21 12-20 11 0 11 20v61m129 0v-61q0-21 12-20 11 0 11 20v61" fill="#39243e"/>
+<path d="M152 311V193l63-35 56 35v118" fill="#fac587"/><path d="M215 159l56 34v118h-56z" fill="#db755b"/>
+<path d="M140 200l75-46 69 46-4 7-65-33-71 32z" fill="#65283d"/><path d="M190 161v-39h49v39l-24-10z" fill="#ffcd91"/>
+<path d="m179 125 36-61 35 61z" fill="#7d3045"/><path d="m215 65 35 60h-28z" fill="#4a293d"/>
+<path d="M206 151v-12a8 8 0 0 1 16 0v12" fill="#7f384c"/>
+<path d="M180 310v-65a33 33 0 0 1 66 0v65" stroke="#964754" stroke-width="3"/><path d="M187 310v-63a26 26 0 0 1 52 0v63" fill="#522c46"/>
+<path d="M213 222v88m-25-49h51" stroke="#eb9064" stroke-width="1.5"/>
+<path d="M0 310v-17q60-33 139-11t210-26v54z" fill="#1d4142"/>
+<g fill="#2e6553"><ellipse cx="159" cy="245" rx="15" ry="54"/><ellipse cx="134" cy="265" rx="11" ry="37"/><ellipse cx="271" cy="240" rx="16" ry="57"/><ellipse cx="296" cy="264" rx="12" ry="28"/></g>
+<path d="M158 299v-86m114 78v-91" stroke="#d8ba88" stroke-width="1.4"/><path d="M193 310l14-34h16l36 34" fill="#efab79"/>
+<path d="M103 56q8 0 13 7 4-8 12-10m-39 25q7 0 10 6 3-7 10-8M246 33q7-2 10 5 4-8 11-7" stroke="#ffe5bd" stroke-width="2" stroke-linecap="round"/>
+<g transform="translate(303 72) scale(.47)">${flower}</g></svg>`;
+const storageKey='aybread.practice.2',root=$('root'),modal=$('modal');
+let page='home',intro=0,group=0,libraryMode=0,query='',tray=[],toastTimer,undoVoice=null,s=E.fresh(),readOnly=false;
+try{const raw=localStorage.getItem(storageKey);if(raw)s=E.load(raw)}catch{readOnly=true}
+const nextDay=()=>bank.days.find(d=>!s.completed.includes(d.id));
+const stage=n=>n<15?0:n<23?1:2;
+group=stage(nextDay()?.id||30);
+function persist(){
+ let ok=false;
+ if(!readOnly)try{localStorage.setItem(storageKey,JSON.stringify(s));ok=true}catch{}
+ $('alert').textContent=ok?'':'İlerleme yalnızca bu oturumda geçerli. Tarayıcıdaki kayıt kullanılamıyor.'
+}
+function toast(v){clearTimeout(toastTimer);$('toast').textContent=v;toastTimer=setTimeout(()=>{$('toast').textContent=''},2400)}
+function silence(){if(undoVoice){undoVoice();undoVoice=null}}
+function dismiss(){silence();if(modal.open)modal.close();modal.innerHTML=''}
+modal.addEventListener('close',()=>{if(!modal.open)silence()});
+function sheet(title,body){silence();modal.innerHTML=`<div class="sheethead between"><h2 id="heading">${e(title)}</h2>${ib('close','Kapat','dismiss()')}</div><div class="pad stack">${body}</div>`;if(!modal.open)modal.showModal();modal.scrollTop=0}
+function seg(opts,val,fn){return `<div class="seg">${opts.map(([k,v])=>B(v,fn+'('+(typeof k==='string'?"'"+k+"'":k)+')','','','aria-pressed="'+(val===k)+'"')).join('')}</div>`}
+const dayAt=n=>bank.days[n-1],cardAt=i=>all[i];
+const cardN=c=>all.indexOf(c),reading=(c,lang=s.lang)=>c.small||c[lang];
+const pressed=(v)=>'aria-pressed="'+v+'"';
+const ribbon=(val,total)=>`<div class="rail"><i style="width:${Math.min(100,val/total*100)}%"></i></div>`;
+function render(scroll=true){
+ const r=s.round,study=!!r||!!intro;
+ const links=[['home','Dersler','home'],['lib','Sözlük','book'],['practice','Atölye','tiles'],['review','Tekrar','review']].map(([k,t,i])=>B(t,"navigate('"+k+"')",'tab',i,pressed(page===k))).join('');
+ $('top').innerHTML=study?`<div class="row">${ib('close','Çalışmadan çık','leave()','line')}<b>${r?roundTitle(r):intro+'. gün'}</b></div><small class="cut">${guides[r?.accent||s.accent]} · ${langNames[r?.lang||s.lang]}</small>`:`<div class="brand"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAIAAABt+uBvAAAK+ElEQVR4nO2caYwcxRXH61VVX3Pv7IG9eME3+MAQSMAWEWCDkAgghYRDIlLEF5SQIOUQRBFJlKCQfIg4FCCCfCBKFKJAjJVIUcKRYIwQBgwYMLbBFz7W3st7zdHTZ9WLqmc29q4xbe8uzBr3X6PRbE9vddWvX71X3fNew9ol15NExxf9hO8SJYDilVhQjBJAMUoAxSgBFKMEUIwSQDFKAMUoARSjBNApDQhOc0BAgDYoAIX658aHaIsMkWAzO0gI4U07MhAZogiQaQAAgRMCBcpB+AIoaCb17TDTYQQ1oTDB6QYIFJ10m57p0Ms9XuCKuata53wpr6dZddDf+/Jwz3uVpdd3tM61Nj5+gBsU8fSzIKDg22LJNe1t52S8Yd+aZRAAIrB1SebsC/MDO+2OSwpbnugOfeQmkOYRapIPQkIpCWri5Qf3lg441mxT2gLtED2J5ZAQ0nFeFkvhwE6b682k00wnjUiYBohEBpIIVH6IAgABpjZiiLVBv9zrUa2Z86upUQyIFGikWbbDiAAd9RUiaLTc43pVQVmTQ33zAGHkhhzplkOk46M5EsKIPRSgwNN6HQQUAkfs3zQKKYYCUaqN6p0BCXH/G6OUN9kBTTmKwWTtPxo2StRT7MPnB1vnpTq/3EJciY4AkxKNbvlLz+GdtpZiitfJHmRamU4BECIKEXX/pDoU7U8jh1z/S+Krj+2fv61y9qpC27Ls6O7ae0/39rxf5hpIX9SPdFKNA6WTP3PTBgiRapxZRnS6Tqo3SACE60s/UMNAFbYIkg+fO7z/tdGV3z7r7T8dKve5qaJBjck27ngyCKeL0WQAAWP+aHnpd2485/ZbSFgBxqKtcELTKhREy+x75tl37vuj3pJVNhjZh5nTpMSNj+4nQBn4XV+5cvkPbyNh9eQaF4Lw7M4n/rbt0bV6IRcZeJMsSAppnVE024qEZKKTLAiR0evYa/D6BKHRi0V/6ukz26WU43aS0W5AKKfCF1Z7wWxrJSRbn4Rjr481KJzQuDWrVYpxjX/mgBCZoQ+8vjU950yjYBiteT2X5hmLWabqYhgcNQwkXCOEStcJqm5Qtt2hklfyejZsZob2sd4UpWSmfvidnQeff8UoGGYxp+UzWsZiKVM1G6p19hExSoBJ1w2qjl+yveGSN+oPvLaVGfp0uWqY5G/zAMJVU53qGjN0LW3p+TRPWxfde3txxbkYukABJQI3yrv2vvmT3/ujVb9ih1VHuL7wfcqZonm8MQAITzkpqmnM1HnK1PMZqrEVd32jc80qDGtAKSIC0+wDva/f/Yg3Ug3Kdmg7wvWE+i/OzLr/aqqT5pZBUqaaGlL6pYpfqriDpfLu7uL55xF01NlGJKBV9vX2vvSWUcxH93ooNTRm6QSVpXxS44ZOLINIRIlB2Q7KNWdgqLyru/PKyxojV40zd7DU/+oWnjKju0iUGno9bjQmbHPDPKpO1B0HAOeUUS2Toro2PiqrYKdl08zQldNRV1l4IutjRCT13YAAZ5Qx1bgxoXH1ldqucbX/CTfejJU0RqojOPYrKRsDmIGNn9r3pGeAEkAxSgDFKAEUowRQjBJAMUoAxSgBFKMEUIwSQDFKAMUoARSjBFCMEkAxSgDFKAEUowRQjBJAMUoAxSgBFKMEUIwSQDFKAMUoARSjBNDnHBCeUoAQMZyQkjCdCXGNZKqjNqj8ADxlAAEiCR03+tzIO1AZPIauGE11HCq3jqeMCe2oH+xVCQwDRoHCzK/VQH+0Oj4JTGq5KPtiyvkowKjRkjuSZKbao95gyekf1nPpKI1EJRMBYx+f5jAjAAHU+of+f5KjPFZhFHM8bYY1V02QyfYbpeSmnprVqnL9xurLCAbZ+Z0X//qO0Avs7v7Szu7ynm6/XNWz6QammQUIkTJaPdBPSBjVyUWZl1IYrXmzvaW8+yDnbJJ8AGQQmq359Jx2QsKx/GEgws8t6sotXtw4fFAb3dG9/x8v73n6haDqaBkLpyNTcdp8ECJSXavs7RF2BTirmxEKQfV0flFXI+l3UgIA6fn5xWdphRY8kt+LhDMCJiEeemXploGSluULLvjpHVc985vieQuCsg2MziQnjQpQrWewtOsgAW2ssECVXZyxcnlk8JN1ogAyFLMv/wIhWlSpUM+/4/5Quftf60e37gFDp2ZaZVIFnvRG8ufMXf3kfcXzFwVVJ4oPMybMA6Vhze175d1oJJEJqf65nasvNNsKOCFB9UQbJTIIrY6WrmtWEnSjBuvBy/po3Uvrb/35f2+65z83/Hj43R2gpZSr5hy9qpbLrHro+1raUqnSU1tkTO86SDJD7372dQyqJFqzAAAGvnVm11nXXeqXbcpP2uVRzv1Sdf7NV1mz52DgKQekjJJJr7Jv3QbrjCJofPCtDzbc9ovKRweAGVFqrWKUXbBo4a1X+2V7ikY0nYBQIk+Zw1t3H3pxE7B0I9FduWpv2Z03p2a3hY57Un6BcuaXqi3L5i397k0oGvMFZQgsu2/d+uFtHzFDx1DFAXdgdPvv1hJ6lOWiN/drl2uZ1BTz7af9UgMp59seXis9m1AV15URCc+aPWvl/d9DKYXrKzuKM3tVf6hxv2Qbxdylj9yt5bJEKveMUoJmOX0Htzz0lJY267FcBqGWsQbe2B5WRkDj6qCUEunnFnblF3UJ15/KGnKaAaFEnraGtux+/8EngedUSYAqnGPo27OuuOSyJ35mFLLu4AiGQq19WX0FrBbB9UTnxkZKhR84AyMty+at+euv8ksWYlBTjUgZvZM37nrYGRhWKcdjOdPAmTdcqvUNEeCNbUICT+UWd8lg8gH0U6l6RiGMQmb743/PnD17wa03oD+qcp0ZRb8y+4qLr/7nAx88tu7Avzc6fUNqwHVG0QBUGBISpaQaz87rnH/zVYtvu45ZFga24hKGYJiKzg/u792wWW8ZX6sCIP0gtN2x8qz6O013tkeL+JkEiERRWEtbb97zeFCpnfutWwgJ0XcIUPSr1qzihffeufTOGw9v2j707q7q/l5vuCy8QHUlZZhthdyCOW0Xndv+xSUsXSDSRr9WT9oHI+/092360W8PvfiWMYFO46j1VcU4Fno+PSPr5jG6tkybm3/5h8HNO1bc/c3cwvmEBER40nUJOmZ7vuva1V3XronKhAIipBoXZWp9oGa9IMKRzoiyL10nxETh7nvmufcf+LN9aNAo5lRN1XGP3Ei5r6efH3MDYOY8WACVJzBast3Pvta/ccvcr14x7+triivmU7MQFTYFRNYa90bUKYeopEoQ4qvpxjlhFrU4IcIdONyz/sU9T70w+PaHzDL0fPq4dBQOCqATPSSEAhdRgVSzqn1OWMr7hMKv1HjKbFk6r/2S5W0XLMrO77Q6WrSMBVrdZOouA4kMw5rnjVTsgwMj2/YefvODoXd22D2Hmc552lK1LcctEFJeObdgjl7IEimjWkYklNkH+5y+IeAqtJ14n8c1/Fk8qhSiQCalcFzhBcCYKp8qZPRCRsukmKlTxlTRhR8Etir78kcrQaUmPB8Y5ZZJdR5THTQm4fkTLlCpxo8Eu5n77A6MiiWVG7Z4Wl0QoJDeUMkZGI6qqY6qGhqL9DxlKJMhqrDpxC/KVYXWeCc99TqXz/ThJniUFYDGuc6Prd+sF59GsVlMvkLr8/D8IGywIDNbp/qvGp+6EkAxSgDFKAEUowRQjBJAMUoAxSgBFKMEUIwSQDFKAMUoARSjBFCMEkAxSgDFKAEUowQQ+WT9Dx5vZYZfYieTAAAAAElFTkSuQmCC" alt="">AybRead</div><nav class="nav">${links}</nav>${B('<span class="txt">'+guides[s.accent]+' · '+langNames[s.lang]+'</span>','settings()','gear','settings','aria-label="Dil ve okunuş"')}`;
+ $('bottom').innerHTML=study?'':links;
+ root.className='main'+(study?' study':'');
+ root.innerHTML=r?quiz(r):intro?lesson(dayAt(intro)):page==='lib'?library():page==='practice'?practice():page==='review'?review():dashboard();
+ persist();if(scroll)window.scrollTo(0,0)
+}
+function navigate(k){dismiss();page=k;intro=0;query='';if(k==='home')group=stage(nextDay()?.id||30);render()}
+function goDay(n){dismiss();s.round=null;intro=n;page='home';render()}
+function changeGroup(i){group=i;render(false)}
+function settings(){
+ sheet('Dil ve okunuş',`<b>Kelime anlamları</b>${seg(Object.entries(langNames),s.lang,'setGloss')}<b>Okuma rehberi</b>${seg(Object.entries(guides),s.accent,'setGuide')}
+ <small>Yazım modern Ermenice olarak sabit kalır. Doğu ve Batı seçenekleri aynı yazı için yaklaşık okunuş gösterir. Aileler ve bölgeler arasında farklar olabilir.</small>
+ <div class="callout small">sh ≈ ş · ch ≈ ç · j ≈ c · zh ≈ j · y ≈ y · ə kısa ve nötr bir ünlüdür. ’ işareti daha belirgin bir hava çıkışını gösterir. kh ve gh boğazdan gelen seslerdir.</div>
+ ${B('Tamam','dismiss()','filled full')+B('Kaynaklar ve notlar','references()','flat','info')+B('İlerlemeyi temizle','resetPrompt()','flat danger')}`)
+}
+function references(){
+ const guide=[['Doğu Ermenicesi','https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/EastAlphabetChart.pdf'],['Batı Ermenicesi','https://arak29.org/gotoroot/wp-content/uploads/sites/9/2020/04/WestAlphabetChart.pdf'],['Ermenistan’da tabelalar','https://www.haylingua.am/armenian-for-travelers/signs'],['Yazı ve çevriyazı','https://assets.publishing.service.gov.uk/media/636cd40ad3bf7f164de3c9f3/ROMANIZATION_OF_ARMENIAN_2022_final.pdf']];
+ const anchor=(title,url)=>`<a href="${e(url)}" rel="noopener noreferrer" target="_blank">${e(title)} ↗</a>`;
+ sheet('Kaynaklar',`<small>Bu kursta 38 geleneksel harf ve iki okuma birimi (ու, և) ayrı çalışılır. Kısa metinler, saat ve fiyatlar alıştırma için kurgulanmıştır. Latin harfli okunuşlar yaklaşık karşılıklardır.</small>${guide.map(x=>anchor(...x)).join('')}
+ <details><summary>Ek ders kaynakları</summary>${bank.days.slice(14).map(d=>`<div class="rule stack snug"><b>${e(d.local.title)}</b>${d.scene.sources.map((url,i)=>anchor(new URL(url).hostname+' · '+(i+1),url)).join('')}</div>`).join('')}</details>${B('Ayarlara dön','settings()','soft')}`)
+}
+function setGuide(a){s.accent=a;render(false);settings()}
+function setGloss(k){s.lang=k;render(false);settings()}
+function resetPrompt(){sheet('İlerleme silinsin mi?','<p>Yalnızca bu tarayıcıdaki ders, tekrar ve yer imi kayıtları temizlenecek.</p><div class="pair">'+B('Vazgeç','dismiss()','soft')+B('Sil','clearBook()','filled')+'</div>')}
+function clearBook(){s=E.fresh();readOnly=false;tray=[];navigate('home')}
+
+
+function dashboard(){
+ const next=nextDay(),n=next?.id||30,count=s.completed.length,attempts=E.daily(s),mistakes=E.missed(s),due=E.due(s),contrastCard=contrast[(Math.max(0,n-1)*3)%contrast.length];
+ const hero=`<section class="hero">${city}<div class="eyebrow">${I('spark')}${next?n+'. gün · '+stageNames[stage(n)]:'30 gün tamamlandı'}</div>
+ <div class="stack snug"><h1>${next?e(next.local.title):'Okumaya devam'}</h1><div class="meta">${next?(next.forms.length?next.forms.length+' yeni biçim · ':'')+next.words.length+' ifade':'Yeni bir karışık tur başlat.'}</div></div>
+ ${B((next?(count?'Derse devam':'İlk derse başla'):'Karışık tur')+I('arrow'),next?'goDay('+n+')':"startRound('mix')",'apricot')}</section>`;
+ const quick=(k,label,sub,action)=>B(`<span>${label}<small>${sub}</small></span>`,action,'line quick',k);
+ const daily=`<section class="panel pad stack"><div class="between"><h3>Bugünkü hedef</h3><b>${attempts} / 10 kart</b></div><div class="goal">${Array.from({length:10},(_,i)=>'<i class="'+(i<attempts?'done':'')+'"></i>').join('')}</div>
+ ${mistakes.length||due.length?B('Tekrar et · '+Math.min(12,mistakes.length+due.length)+' kart'+I('arrow'),"startRound('review')",'ink full'):''}
+ <div class="pair">${quick('wave','Okunuş','10 soru',"startRound('sound')")+quick('tiles','Kelime kur','8 kelime',"startRound('build')")}</div></section>`;
+ const pair=`<div class="duo">${B(`<div class="stack snug"><small>İki okunuşu karşılaştır</small>${hy(contrastCard.face)}</div><div class="stack snug"><small>Doğu · ${e(contrastCard.east)}</small><small>Batı · ${e(contrastCard.west)}</small></div>${I('next')}`,'detail('+cardN(contrastCard)+')','link')}</div>`;
+ const plan=bank.days.filter(d=>stage(d.id)===group).map(d=>{
+  const pass=s.completed.includes(d.id),active=d.id===next?.id;
+  const icon=pass?I('tick'):d.id,caption=d.forms.length?d.forms.join('  '):d.words.length+' kelime · 1 metin';
+  return B(`<div class="seq">${icon}</div><div class="grow"><b>${e(d.local.title)}</b><small style="display:block;margin-top:4px" class="${d.forms.length?'hy':''}">${e(caption)}</small></div>${hy(d.words[0].face,'rightcue')}${I('next')}`,'goDay('+d.id+')','lesson '+(pass?'pass':active?'active':''))
+ }).join('');
+ return `<div class="grid"><div class="stack widegap">${hero+daily+pair}</div><div class="panel"><div class="pad stack"><div class="between"><h2>Okuma yolu</h2><span class="chip">${count} / 30 ders</span></div>${ribbon(count,30)}${seg(stageNames.map((v,i)=>[i,v]),group,'changeGroup')}</div><div class="lineup" id="lessonList">${plan}</div></div></div>`
+}
+function bookmark(c){const on=s.saved.includes(c.id);return ib('save',on?'Kayıtlardan çıkar':'Kaydet','toggleSave('+cardN(c)+')',on?'on':'')}
+function toggleSave(i){
+ const c=cardAt(i),ix=s.saved.indexOf(c.id);
+ if(ix===-1)s.saved.push(c.id);else s.saved.splice(ix,1);
+ render(false);toast(ix===-1?'Kaydedildi':'Kayıtlardan çıkarıldı')
+}
+function glyph(c){return B(hy(c.face+' '+c.small)+'<b>'+e(c[s.accent])+'</b>','detail('+cardN(c)+')','glyph')}
+function item(c){return `<div class="item">${B('<span>'+hy(c.face)+'<small>'+e(c[s.accent])+'</small></span><span class="meaning">'+e(reading(c))+'</span>','detail('+cardN(c)+')','grow')}${bookmark(c)}</div>`}
+function cardList(cs,blank='Kayıt yok.'){return cs.length?cs.map(item).join(''):`<p class="empty">${blank}</p>`}
+function detail(i,accent=s.accent){
+ const c=cardAt(i),example=words.filter(w=>w.face.toLowerCase().includes(c.small)).slice(0,3);
+ const guidesBlock=Object.entries(guides).map(([a,label])=>B(`<small>${label}</small><b>${e(c[a])}</b>`,"detail("+i+",'"+a+"')","pill "+(a===accent?'active':''),'',pressed(a===accent))).join('');
+ sheet(c.day+'. gün · '+dayAt(c.day).local.title,`<div class="center stack snug">${hy(c.small?c.face+' '+c.small:c.face)}<strong>${e(c.small?'Büyük ve küçük harf':reading(c))}</strong></div><div class="pair">${guidesBlock}</div>
+ ${c.small?'<div><b>Kelime içinde</b>'+cardList(example,'Bu biçim tek başına az kullanılır.')+'</div>':'<div id="voice"></div><div class="rule stack snug">'+Object.entries(langNames).map(([k,v])=>'<div class="between"><small>'+v+'</small><b>'+e(c[k])+'</b></div>').join('')+'</div>'}
+ ${B('Kapat','dismiss()','soft full')}`);
+ if(!c.small)undoVoice=aybVoice($('voice'),c.face,accent)
+}
+function byIDs(ids){return ids.map(id=>E.cards.get(id)).filter(Boolean)}
+function searchResult(){
+ const q=query.trim().toLocaleLowerCase('tr-TR'),pool=libraryMode===2?byIDs(s.saved):libraryMode===1?words:letters;
+ const matches=pool.filter(c=>!q||[c.face,c.small,c.tr,c.en,c.fr,c.ru,c.west,c.east].some(v=>v&&v.toLocaleLowerCase('tr-TR').includes(q)));
+ if(libraryMode!==0)return cardList(matches,q?'Bu aramada sonuç yok.':'Bir karttaki yer imiyle buraya ekleyebilirsin.');
+ const block=(name,arr)=>arr.length?`<div class="stack"><h3>${name}</h3><div class="cards">${arr.map(glyph).join('')}</div></div>`:'';
+ return block('Geleneksel harfler',matches.filter(c=>letters.indexOf(c)<38))+block('Birlikte okunan biçimler',matches.filter(c=>letters.indexOf(c)>=38))||'<p class="empty">Sonuç bulunamadı.</p>'
+}
+function searchWords(v){query=v;$('matches').innerHTML=searchResult()}
+function switchLibrary(n){libraryMode=n;query='';render(false)}
+function library(){
+ return `<div class="compact stack"><div class="between"><h1>Sözlük</h1>${B('Rehber','references()','flat','info')}</div>${seg([[0,'Harfler'],[1,'Kelimeler'],[2,'Kayıtlar · '+s.saved.length]],libraryMode,'switchLibrary')}
+ <input type="search" class="search" oninput="searchWords(this.value)" aria-label="Sözlükte ara" placeholder="Harf, okunuş veya anlam ara" value="${e(query)}">
+ ${libraryMode===2&&s.saved.length?B('Kayıtlı kartları çalış',"startRound('review',0,s.saved)",'filled full','save'):''}
+ <div class="panel pad stack" id="matches">${searchResult()}</div></div>`
+}
+function practice(){
+ const block=(t,p,act,i)=>B(`<div class="grow stack snug left"><h3>${t}</h3><small>${p}</small></div>${I('next')}`,act,'line thin',i);
+ return `<div class="grid"><div class="stack"><h1>Atölye</h1><small>Harfleri birleştir, kelimeyi oku, iki okunuşu karşılaştır.</small>${seg(Object.entries(guides),s.accent,'workGuide')}
+ ${block('Okunuşu seç',guides[s.accent]+' rehberi · 10 kelime',"startRound('sound')",'wave')+block('Kelimeyi kur','Harfleri sırala · 8 kelime',"startRound('build')",'tiles')+block('Karışık okuma','Kelimeden anlama · 12 kart',"startRound('mix')",'mix')}
+ <div class="callout small">Dinlemek veya kendi sesini kaydetmek için bir kelimeyi aç. Konuşma sentezi yalnızca cihazda uygun Ermenice ses varsa kullanılabilir. Okunuş alıştırması yazılıdır.</div></div>
+ <div class="panel"><div class="pad stack snug"><h2>Bir kelime, iki okunuş</h2><small>${contrast.length} ifade · Karşılaştırmak için dokun.</small></div><div class="lineup">${contrast.map(c=>B(`<div class="grow">${hy(c.face)}<small style="display:block">${e(reading(c))}</small></div><div class="stack snug"><small>Doğu · ${e(c.east)}</small><small>Batı · ${e(c.west)}</small></div>${I('next')}`,'detail('+cardN(c)+')','lesson')).join('')}</div></div></div>`
+}
+function workGuide(a){s.accent=a;render(false)}
+function review(){
+ const miss=E.missed(s),due=E.due(s),scheduled=all.filter(c=>s.traces[c.id]&&!s.traces[c.id].miss&&s.traces[c.id].due>E.day()).sort((a,b)=>s.traces[a.id].due-s.traces[b.id].due);
+ const stats=[['Görülen kart',Object.keys(s.traces).length],['Yanlış',miss.length],['Vakti geldi',due.length]].map(([t,n])=>`<div class="panel stat"><small>${t}</small><strong>${n}</strong></div>`).join('');
+ return `<div class="grid"><div class="stack"><h1>Tekrar</h1><div class="stats">${stats}</div>${miss.length+due.length?B('Tekrarı başlat · '+Math.min(12,miss.length+due.length)+' kart',"startRound('review')",'filled big full','review'):B(nextDay()?'Sıradaki derse geç':'Karışık oku',nextDay()?'goDay('+nextDay().id+')':"startRound('mix')",'filled big full','arrow')}
+ <div class="callout small">Yanlışlar önce gelir. Doğru okuduğun kartlar 1, 3, 7, 14 ve 30 gün arayla geri döner. Aynı gün tekrar etmek sıradaki tarihi değiştirmez.</div>
+ ${scheduled.length?`<div class="panel pad stack"><h3>Yaklaşan tekrarlar</h3>${scheduled.slice(0,7).map(c=>B(hy(c.face)+'<small>'+new Date(s.traces[c.id].due*86400000).toLocaleDateString('tr-TR',{day:'numeric',month:'long',timeZone:'UTC'})+'</small>','detail('+cardN(c)+')','link')).join('')}</div>`:''}</div>
+ <section class="panel pad stack"><h2>Yanlışlar</h2><div>${cardList(byIDs(miss),'Şu anda yanlış kartın yok.')}</div><h2 class="rule">Bugün çalış</h2><div>${cardList(byIDs(due),'Vakti gelen kart yok.')}</div></section></div>`
+}
+function lesson(d){
+ const alphabet=d.forms.map(v=>E.cards.get('form.'+v));
+ return `<section class="compact stack"><div class="stack snug"><span class="wine">${stageNames[stage(d.id)]} · ${d.id} / 30</span><h1>${e(d.local.title)}</h1></div>
+ ${seg(Object.entries(guides),s.accent,'workGuide')}<div class="callout">${e(d.local.note)}</div>
+ ${alphabet.length?'<div class="cards">'+alphabet.map(glyph).join('')+'</div>':''}
+ <div class="panel pad"><h3>Sesli oku</h3>${cardList(d.words.map(c=>E.cards.get('read.'+c.face)))}</div>
+ <small>Okunuşları karşılaştırmak için bir kelimeye dokun. Son soruda kısa bir metin okuyacaksın.</small>
+ ${B('Başla · '+(alphabet.length+d.words.length+1)+' soru'+I('arrow'),"startRound('lesson',"+d.id+")",'filled big full')}</section>`
+}
+
+
+function roundTitle(r){return {lesson:r.n+'. gün',mix:'Karışık okuma',build:'Kelimeyi kur',review:'Tekrar',sound:'Okunuşu seç'}[r.mode]}
+function startRound(mode,n=0,ids=null){
+ if(!E.start(s,mode,n,ids))return toast('Çalışılacak kart bulunamadı.');
+ intro=0;tray=[];dismiss();render()
+}
+function leave(){
+ if(!s.round||s.round.done)return finish();
+ sheet('Çalışmadan çıkılsın mı?',`<p>Verdiğin yanıtlar kaydedilir. Bu turu yeniden baştan çözebilirsin.</p><div class="pair">${B('Devam et','dismiss()','soft')+B('Turu kapat','finish()','filled')}</div>`)
+}
+function finish(){s.round=null;intro=0;tray=[];navigate(page)}
+function advance(){
+ if(!E.next(s))return;tray=[];render()
+}
+function retry(){if(E.retry(s)){tray=[];render()}}
+function answer(a){
+ if(E.answer(s,a)){render(false);$('feedback')?.scrollIntoView({block:'nearest',behavior:'smooth'})}
+}
+function readyToBuild(){
+ const r=s.round,q=r?.questions[r.index];return r&&!r.done&&r.selected===null&&q.kind==='build'?q:null
+}
+function moveTile(i){
+ const q=readyToBuild();
+ if(!q||tray.includes(i)||!Number.isInteger(i)||i<0||i>=q.options.length)return;
+ tray.push(i);render(false)
+}
+function removeTile(i){if(readyToBuild()&&i>=0&&i<tray.length){tray.splice(i,1);render(false)}}
+function resetTray(){if(readyToBuild()){tray=[];render(false)}}
+function answerTile(){answer(tray.slice())}
+function tileBody(q,locked){
+ const slots=locked?s.round.selected:tray;
+ const a=slots.map((i,j)=>B(e(q.options[i]),'removeTile('+j+')','tile used hy','','lang="hy" '+(locked?'disabled':''))).join('');
+ const blanks=Array.from({length:q.options.length-slots.length},()=>'<i class="slot"></i>').join('');
+ const b=q.options.map((v,i)=>B(e(v),'moveTile('+i+')','tile hy','','lang="hy" '+(locked||slots.includes(i)?'disabled':''))).join('');
+ return `<section class="panel pad stack"><div class="trays" aria-label="Cevap">${a+blanks}</div>${locked?'':`<div class="trays rule">${b}</div><div class="between">${B('Temizle','resetTray()','flat','undo',slots.length?'':'disabled')+B('Kontrol et','answerTile()','filled','tick',slots.length===q.options.length?'':'disabled')}</div>`}</section>`
+}
+function quiz(r){
+ if(r.done)return result(r);
+ const q=r.questions[r.index],c=E.cards.get(q.id),d=dayAt(r.n),sc=q.kind==='scene',build=q.kind==='build',sound=q.kind==='sound',locked=r.selected!==null,letter=c?.small;
+ const success=locked&&(build?r.selected.map(i=>q.options[i]).join('')===c.face:r.selected===q.correct);
+ const prompt=sc?d.local.question:build?'Harfleri sırayla seç':sound?guides[r.accent]+' rehberine göre nasıl okunur?':letter?'Küçük harf eşini bul':'Hangi anlama geliyor?';
+ const word=sc?hy(d.scene.text,'scene'):build?`<h2>${e(c[r.lang])}</h2>`:hy(c.face);
+ const sub=sc?'Kısa okuma':build?'Kelimeyi kur':sound?guides[r.accent]+' Ermenicesi':letter?'Harf eşleştirme':'Kelimeyi oku';
+ const hint=build||letter?'<b>'+e(c[r.accent])+'</b>':'';
+ const face=`<figure class="front">${['','r'].map(k=>`<svg class="orn ${k}" aria-hidden="true" viewBox="-28 -28 56 56">${flower}</svg>`).join('')}<small>${sub}</small>${word+hint}</figure>`;
+ const buttons=build?tileBody(q,locked):`<div class="stack" style="gap:9px">${q.options.map((v,i)=>{
+ const cls=locked?(i===q.correct?'right':i===r.selected?'wrong':''):'';
+ return B(`<span class="letter">${'ABC'[i]}</span><span class="grow ${letter?'hy':''}">${e(v)}</span>${cls?I(cls==='right'?'tick':'close'):''}`,'answer('+i+')','answer '+cls,'',locked?'disabled':'')
+ }).join('')}</div>`;
+ const explanation=locked?sc?`<p>${e(d.local.translation)}</p><small>${e(d.local.why)}</small>`:`<div class="between"><div>${hy(c.face+(letter?' '+c.small:''))} · ${e(letter?c[r.accent]:c[r.lang])}</div>${!letter?ib('wave','Telaffuz pratiği','detail('+cardN(c)+')'):''}</div>${!letter?'<small>Doğu · '+e(c.east)+' &nbsp; Batı · '+e(c.west)+'</small>':''}`:'';
+ const feedback=locked?`<div id="feedback" class="stack"><section aria-live="polite" class="outcome stack snug ${success?'yes':'no'}"><b>${I(success?'tick':'review')} ${success?'Doğru':'Tekrar edeceğiz'}</b>${explanation}</section>${B((r.index+1===r.questions.length?'Sonuca bak':'Sonraki')+I('arrow'),'advance()','filled big full')}</div>`:'';
+ return `<section class="compact stack"><div class="row">${B('',"leave()",'ic mhide','back','aria-label="Çık"')}<div class="grow">${ribbon(r.index+(locked?1:0),r.questions.length)}</div><span class="counter">${r.index+1} / ${r.questions.length}</span>${c?bookmark(c):''}</div>${face}<h2>${e(prompt)}</h2>${buttons+feedback}</section>`
+}
+function result(r){
+ const m=r.misses.length,n=r.questions.length,finished=r.mode==='lesson'&&!m&&s.completed.includes(r.n);
+ const label=m?'Bir tur daha':finished?'Dersi tamamladın':'Tur tamamlandı';
+ const missed=r.misses.map(q=>q.kind==='scene'?`<div class="callout stack snug">${hy(dayAt(r.n).scene.text)}<small>${e(dayAt(r.n).local.why)}</small></div>`:item(E.cards.get(q.id))).join('');
+ return `<section class="compact stack"><div class="front"><small>${roundTitle(r)}</small><h1>${label}</h1><b>${n-m} / ${n} doğru</b></div>
+ ${m?`<p>Yalnızca kaçırdığın ${m} soruyu yeniden çöz.</p>${B('Yanlışları tekrar et','retry()','filled big','review')}<div class="panel pad">${missed}</div>`:
+ `<div class="panel pad stack"><div class="between"><b>Bugün çalıştığın farklı kartlar</b><b>${E.daily(s)}</b></div>${ribbon(E.daily(s),10)}<small>Doğru yanıtladığın yeni kartlar yarın tekrar listesine gelecek.</small></div>${finished&&nextDay()?B('Sıradaki ders · '+e(nextDay().local.title),'goDay('+nextDay().id+')','filled big','arrow'):B('Yeni bir tur seç',"endToPractice()",'filled big','tiles')}`}
+ ${B('Geri dön','finish()','soft full','back')}</section>`
+}
+function endToPractice(){s.round=null;navigate('practice')}
+render();
+
+</script></body></html>
