@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 struct ReadingWorkshop: View {
     @EnvironmentObject private var journal: Journal
