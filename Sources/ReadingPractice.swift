@@ -41,7 +41,7 @@ struct ReadingPractice: View {
         .background(Dye.paper.ignoresSafeArea())
         .sheet(isPresented: $information) { ReadingNotes() }
         .sheet(isPresented: $workshopPresented, onDismiss: { journal.practiceDismissed() }) {
-            ProGate { ReadingWorkshop() }
+            ProGate(pitch: ProCatalog.workshop) { ReadingWorkshop() }
         }
     }
 
