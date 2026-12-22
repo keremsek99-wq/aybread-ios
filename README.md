@@ -2,7 +2,7 @@
 
 [![iOS tests](https://github.com/keremsek99-wq/aybread-ios/actions/workflows/ios-check.yml/badge.svg)](https://github.com/keremsek99-wq/aybread-ios/actions/workflows/ios-check.yml)
 
-SwiftUI · iPhone · iOS 17+ · 0.6.0 (6)
+SwiftUI · iPhone · iOS 17+ · 0.7.0 (7)
 
 AybRead teaches Armenian reading through 30 short lessons and 103 words and expressions. The [course](Sources/course.json) starts with an exit sign and progresses to short everyday texts.
 
@@ -18,7 +18,7 @@ Answer two checks in an unfinished lesson and tap the pause icon. **Journey** sh
 
 Each unfinished lesson keeps its own place. Journey shows the most recent one first and marks the others with a bookmark on the path. Finish a round with mistakes and leave. **Retry missed checks** returns only the unresolved checks, including the final sign, and preserves your first score. Completed lessons replay from the beginning.
 
-With no paused lessons, **Journey** suggests missed or due cards first, then the next lesson. All lessons, the dictionary, bookmarks, pronunciation practice and spaced review are free.
+With no paused lessons, **Journey** suggests missed or due cards first, then the next lesson.
 
 The interface is in English. Meanings are available in English, French, Russian and Turkish. The Eastern and Western sound guides approximate pronunciation using the same modern spelling. Playback depends on installed Armenian voices. Optional voice recordings are temporary.
 
@@ -26,7 +26,7 @@ The interface is in English. Meanings are available in English, French, Russian 
 
 Open **Practice → Reading workshop**. Choose **ՓԱԿ** or **ԲԱՑ** to complete the sample sign and see the explanation. The example is free. Tap **Continue free** to leave it.
 
-A one-time Pro purchase unlocks rounds of up to five passages, meaning hints and separate retries for missed texts. Workshop practice leaves lesson progress unchanged.
+**Free:** lessons 1 to 14, which teach all 40 letter forms, plus the dictionary, bookmarks, pronunciation practice and spaced review. **Pro, one-time USD 9.99:** lessons 15 to 30 and the reading workshop, with rounds of up to five passages, meaning hints and separate retries. Workshop practice leaves lesson progress unchanged.
 
 A pending approval stays visible when you close and reopen the offer during the session. If a request was declined, the recheck only looks for existing access. It does not initiate another purchase.
 
@@ -47,9 +47,11 @@ The [review logic](Sources/ProAccess.swift) requires four completions at least 3
 
 ## Checks
 
+`--preview-limit` opens the screen where the free edition ends.
+
 Run `python3 tools/check.py` to validate the project and StoreKit settings. Test the browser demo with `node --test tools/*.test.cjs` on Node.js 22+.
 
-On pushes and pull requests to `main`, the [iOS workflow](.github/workflows/ios-check.yml) runs both checks, verifies an unsigned iPhone Release archive and runs XCTest on a simulator. The `AybRead-launch` artifact keeps three screenshots for 14 days. `AybRead.png` shows first launch, `AybRead-return.png` shows a return visit and `AybRead-pro.png` shows the Pro example. To open that screen directly, pass `--preview-pro` to a Debug build in Simulator.
+On pushes and pull requests to `main`, the [iOS workflow](.github/workflows/ios-check.yml) runs both checks, verifies an unsigned iPhone Release archive and runs XCTest on a simulator. The `AybRead-launch` artifact keeps four screenshots for 14 days. `AybRead.png` shows first launch, `AybRead-return.png` shows a return visit and `AybRead-pro.png` shows the Pro example. To open that screen directly, pass `--preview-pro` to a Debug build in Simulator.
 
 ## Release checks and internal testing
 

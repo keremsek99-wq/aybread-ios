@@ -209,6 +209,7 @@ struct FormDetail: View {
 
 struct ReviewQueue: View {
     @EnvironmentObject var journal: Journal
+    @EnvironmentObject private var store: ProAccess
     let now: Date
 
     var body: some View {
@@ -261,7 +262,8 @@ struct ReviewQueue: View {
             }
             if let day = journal.book.nextDay {
                 let resume = journal.book.bookmark(for: day) != nil
-                Button(resume ? "Resume day \(day.id)" : "Start day \(day.id)") { journal.session = StudyRoute(day: day) }
+                Button(day.isLocked(store.rights.unlocked) ? "See lessons 15 to 30" :
+                        (resume ? "Resume day \(day.id)" : "Start day \(day.id)")) { journal.open(day, unlocked: store.rights.unlocked) }
                     .buttonStyle(PageButton())
             }
         }

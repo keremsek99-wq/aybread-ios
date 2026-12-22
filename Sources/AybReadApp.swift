@@ -143,6 +143,7 @@ struct ReaderTabs: View {
             if newValue == .active { moment = Date() }
         }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged)) { _ in moment = Date() }
+        .sheet(isPresented: $journal.offer) { ProPaywall() }
         .fullScreenCover(item: $journal.session, onDismiss: {
             moment = Date()
             journal.practiceDismissed()
@@ -341,6 +342,7 @@ private enum PathPart: Int, Identifiable, CaseIterable {
 
 struct LearningPath: View {
     @EnvironmentObject var journal: Journal
+    @EnvironmentObject private var store: ProAccess
     let now: Date
     @State private var info = false
     @State private var selectedPart: PathPart?
@@ -407,7 +409,7 @@ struct LearningPath: View {
                     .font(.subheadline.weight(.medium)).monospacedDigit()
             }
             Button {
-                journal.session = StudyRoute(day: day)
+                journal.open(day, unlocked: store.rights.unlocked)
             } label: {
                 Label(retry ? "Retry missed checks" : "Resume day \(day.id)", systemImage: "play.fill")
             }
@@ -446,9 +448,10 @@ struct LearningPath: View {
             }.buttonStyle(PageButton(fill: Dye.apricot, text: Dye.ink))
             if let day = journal.book.nextDay {
                 Button {
-                    journal.session = StudyRoute(day: day)
+                    journal.open(day, unlocked: store.rights.unlocked)
                 } label: {
-                    Text("Or start day \(day.id) · \(day.title)")
+                    Text(day.isLocked(store.rights.unlocked) ? "Next, with Pro: day \(day.id) · \(day.title)"
+                         : "Or start day \(day.id) · \(day.title)")
                         .font(.subheadline.weight(.medium)).multilineTextAlignment(.leading)
                         .frame(minHeight: 44)
                 }.buttonStyle(.plain)
@@ -547,10 +550,11 @@ struct LearningPath: View {
                 }
             }.accessibilityHidden(true)
             Button {
-                journal.session = StudyRoute(day: day)
+                journal.open(day, unlocked: store.rights.unlocked)
             } label: {
                 HStack {
-                    Text(day.id == 1 ? "Learn the three letters" : "Start day \(day.id)")
+                    Text(day.id == 1 ? "Learn the three letters" :
+                            (day.isLocked(store.rights.unlocked) ? "See lessons 15 to 30" : "Start day \(day.id)"))
                     Spacer()
                     Image(systemName: "arrow.right")
                 }.padding(.horizontal, 6)
@@ -566,11 +570,12 @@ struct LearningPath: View {
         let done = journal.book.completed.contains(day.id)
         let here = journal.book.nextDay?.id == day.id
         let paused = journal.book.bookmark(for: day) != nil
+        let locked = day.isLocked(store.rights.unlocked)
         let preview = day.forms.isEmpty
             ? day.words.prefix(2).map(\.face).joined(separator: "  ·  ")
             : day.forms.joined(separator: "  ")
         return Button {
-            journal.session = StudyRoute(day: day)
+            journal.open(day, unlocked: store.rights.unlocked)
         } label: {
             HStack(spacing: 12) {
                 Image(systemName: done ? "checkmark" : (paused ? "bookmark.fill" : day.symbol))
@@ -583,13 +588,14 @@ struct LearningPath: View {
                         .font(.subheadline).lineLimit(2).foregroundStyle(paused ? Dye.berry : Dye.ink.opacity(0.74))
                 }
                 Spacer()
-                Image(systemName: here ? "play.fill" : "chevron.right")
+                if locked { Kicker("Pro") }
+                Image(systemName: locked ? "lock.fill" : (here ? "play.fill" : "chevron.right"))
                     .font(.caption.bold()).foregroundStyle(here ? Dye.berry : Dye.ink.opacity(0.5))
             }
             .padding(13)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityHint(done ? "Replay completed lesson" : (paused ? "Resume lesson" : "Open lesson"))
+        .accessibilityHint(locked ? "Shows what Pro includes" : done ? "Replay completed lesson" : (paused ? "Resume lesson" : "Open lesson"))
     }
 }

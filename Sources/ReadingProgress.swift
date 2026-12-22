@@ -275,6 +275,7 @@ final class Journal: ObservableObject {
 
     @Published private(set) var needsFirstSign: Bool
     @Published var session: StudyRoute?
+    @Published var offer = false
     @Published var book: ReadingProgress {
         didSet {
             if let storage, let data = try? JSONEncoder().encode(book) {
@@ -297,7 +298,7 @@ final class Journal: ObservableObject {
 
     static func appSession() -> Journal {
         #if DEBUG && targetEnvironment(simulator)
-        if ProcessInfo.processInfo.arguments.contains("--preview-return") {
+        if ProcessInfo.processInfo.arguments.contains(where: { $0 == "--preview-return" || $0 == "--preview-limit" }) {
             return Journal(previewAt: Date())
         }
         #endif
@@ -309,10 +310,11 @@ final class Journal: ObservableObject {
         storage = nil
         needsFirstSign = false
         var preview = ReadingProgress()
-        for day in ReaderBook.days.prefix(2) {
+        let alphabet = ProcessInfo.processInfo.arguments.contains("--preview-limit")
+        for day in ReaderBook.days.prefix(alphabet ? ReaderBook.freeLessons : 2) {
             var round = StudyRound(StudyRoute(day: day))
             round.start(language: .english)
-            let checks = day.id == 1 ? round.originalCount : 4
+            let checks = alphabet || day.id == 1 ? round.originalCount : 4
             for _ in 0..<checks {
                 guard let key = round.prompt?.key else { break }
                 round.submit(key, book: &preview, now: now)
@@ -334,6 +336,11 @@ final class Journal: ObservableObject {
         let completed = pendingCompletions
         pendingCompletions.removeAll()
         ReviewMilestone.record(completions: completed)
+    }
+
+    /// Lessons past the alphabet belong to Pro. Every lesson button goes through here.
+    func open(_ day: ReadingDay, unlocked: Bool) {
+        if day.isLocked(unlocked) { offer = true } else { session = StudyRoute(day: day) }
     }
 
     func leaveFirstSign(startLesson: Bool) {
