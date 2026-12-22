@@ -7,6 +7,8 @@ struct StudyView: View {
     @State private var round: StudyRound
     @State private var attempt = ReadingAttempt()
     @State private var exitPrompt = false
+    @EnvironmentObject private var store: ProAccess
+    @State private var offer = false
 
     init(route: StudyRoute, book: ReadingProgress) {
         _round = State(initialValue: StudyRound(route, continuing: book))
@@ -110,10 +112,13 @@ struct StudyView: View {
             } else if let day = round.route.lesson, journal.book.completed.contains(day.id),
                       let next = journal.book.nextDay {
                 let resume = journal.book.bookmark(for: next) != nil
-                Button(resume ? "Resume day \(next.id)" : "Start day \(next.id)") {
+                let locked = next.isLocked(store.rights.unlocked)
+                Button(locked ? "See lessons 15 to 30" : (resume ? "Resume day \(next.id)" : "Start day \(next.id)")) {
+                    guard !locked else { offer = true; return }
                     round = StudyRound(StudyRoute(day: next), continuing: journal.book)
                     attempt = ReadingAttempt()
                 }.buttonStyle(PageButton())
+                    .sheet(isPresented: $offer) { ProPaywall() }
                 Button("Done") { dismiss() }.frame(minWidth: 64, minHeight: 44)
             } else {
                 Button("Done") { dismiss() }.buttonStyle(PageButton())

@@ -162,6 +162,8 @@ enum ReaderBook {
     }()
     static let alphabet: [ReadingCard] = course?.alphabet ?? []
     static let days: [ReadingDay] = course?.days ?? []
+    /// Lessons 1 to 14 introduce all 40 letter forms. They are free.
+    static let freeLessons = 14
     static let all = days.flatMap(\.cards)
     static let words = days.flatMap(\.words)
 
@@ -177,4 +179,8 @@ enum ReaderBook {
         }
         return options.shuffled()
     }
+}
+
+extension ReadingDay {
+    func isLocked(_ unlocked: Bool) -> Bool { !unlocked && id > ReaderBook.freeLessons }
 }

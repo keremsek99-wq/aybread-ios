@@ -231,4 +231,17 @@ final class AybReadTests: XCTestCase {
         restored.book.complete(first, sceneCorrect: true)
         XCTAssertEqual(Journal(storage: storage).book.nextDay?.id, 2)
     }
+
+    func testFreeLessonsTeachEveryLetterAndProStartsAfterThem() throws {
+        let free = ReaderBook.days.filter { !$0.isLocked(false) }
+        XCTAssertEqual(free.count, ReaderBook.freeLessons)
+        XCTAssertEqual(Set(free.flatMap(\.forms)).count, 40)
+        XCTAssertTrue(ReaderBook.days.allSatisfy { !$0.isLocked(true) })
+        let journal = Journal(storage: try XCTUnwrap(UserDefaults(suiteName: UUID().uuidString)))
+        journal.open(ReaderBook.days[14], unlocked: false)
+        XCTAssertNil(journal.session)
+        XCTAssertTrue(journal.offer)
+        journal.open(ReaderBook.days[13], unlocked: false)
+        XCTAssertNotNil(journal.session)
+    }
 }
