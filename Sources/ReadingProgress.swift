@@ -331,11 +331,13 @@ final class Journal: ObservableObject {
         pendingCompletions.append(.now)
     }
 
-    @MainActor func practiceDismissed() {
-        guard !pendingCompletions.isEmpty else { return }
+    @discardableResult
+    @MainActor func practiceDismissed() -> Bool {
+        guard !pendingCompletions.isEmpty else { return false }
         let completed = pendingCompletions
         pendingCompletions.removeAll()
         ReviewMilestone.record(completions: completed)
+        return true
     }
 
     /// Lessons past the alphabet belong to Pro. Every lesson button goes through here.

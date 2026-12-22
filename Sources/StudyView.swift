@@ -329,7 +329,7 @@ private struct LessonWorkshopLink: View {
             }
             .buttonStyle(.plain)
             .sheet(isPresented: $presented) {
-                ProGate { ReadingWorkshop(startingWith: sample) }
+                ProGate(pitch: ProCatalog.workshop) { ReadingWorkshop(startingWith: sample) }
             }
         }
     }

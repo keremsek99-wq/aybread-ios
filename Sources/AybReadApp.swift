@@ -120,6 +120,7 @@ struct ReaderTabs: View {
     @EnvironmentObject var journal: Journal
     @Environment(\.scenePhase) private var phase
     @State private var moment = Date()
+    @State private var offerReady = false
 
     var body: some View {
         Group {
@@ -146,10 +147,11 @@ struct ReaderTabs: View {
         .sheet(isPresented: $journal.offer) { ProPaywall() }
         .fullScreenCover(item: $journal.session, onDismiss: {
             moment = Date()
-            journal.practiceDismissed()
+            if journal.practiceDismissed() { offerReady = true }
         }) { route in
             StudyView(route: route, book: journal.book).environmentObject(journal)
         }
+        .proFirstOffer(ready: $offerReady, pitch: ProCatalog.firstLesson)
     }
 }
 
@@ -287,17 +289,9 @@ private struct FirstSignView: View {
                 }
                 VStack(alignment: .leading) { Text("Word meanings").font(.headline); GlossMenu() }
             }
-            Divider()
-            Text("Pronunciation guide").font(.headline)
-            GuideSwitch()
-            Text("Try both guides on the other sign.")
-                .font(.subheadline)
-            Text("\(sign.entrance.face) · \(sign.entrance.sound(journal.book.accent))")
-                .font(.title3.bold()).foregroundStyle(Dye.berry)
-            Text(sign.entrance.response(journal.book.language)).font(.subheadline)
         }
         .padding(16).background(Dye.cream, in: RoundedRectangle(cornerRadius: 18))
-        Text("You can change both choices later.").font(.footnote)
+        Text("You can change this later.").font(.footnote)
     }
 }
 
@@ -346,6 +340,8 @@ struct LearningPath: View {
     let now: Date
     @State private var info = false
     @State private var selectedPart: PathPart?
+    @State private var reminderDenied = false
+    @AppStorage(DailyReminder.key) private var reminder = -1
 
     private var activePart: PathPart {
         selectedPart ?? PathPart.part(for: journal.book.pausedDay?.id ?? journal.book.nextDay?.id ?? ReaderBook.days.count)
@@ -362,11 +358,11 @@ struct LearningPath: View {
                 case .mix: finished
                 }
                 dailyGoal
+                path
                 VStack(alignment: .leading, spacing: 7) {
                     Text("Pronunciation guide").font(.subheadline.weight(.medium))
                     GuideSwitch()
                 }
-                path
                 Button { info = true } label: {
                     Label("How the sound guides work", systemImage: "questionmark.circle")
                         .frame(minHeight: 44)
@@ -475,6 +471,35 @@ struct LearningPath: View {
         .background(Dye.ink, in: RoundedRectangle(cornerRadius: 26))
     }
 
+    private var reminderMenu: some View {
+        Menu {
+            ForEach(DailyReminder.choices, id: \.self) { minutes in
+                Button(DailyReminder.label(minutes)) { remind(at: minutes) }
+            }
+            if reminder >= 0 {
+                Button("No reminder") {
+                    reminder = -1
+                    DailyReminder.set(nil)
+                }
+            }
+        } label: {
+            Label(reminder >= 0 ? "Daily reminder · \(DailyReminder.label(reminder))" : "Set a daily reminder",
+                  systemImage: reminder >= 0 ? "bell.fill" : "bell")
+                .font(.footnote.bold()).frame(minHeight: 44)
+        }
+        .alert("Notifications are off", isPresented: $reminderDenied) { Button("OK") {} } message: {
+            Text("Allow notifications for AybRead in the Settings app, then set the reminder again.")
+        }
+    }
+
+    private func remind(at minutes: Int) {
+        Task { @MainActor in
+            guard await DailyReminder.allowed() else { reminderDenied = true; return }
+            reminder = minutes
+            DailyReminder.set(minutes)
+        }
+    }
+
     private var dailyGoal: some View {
         let count = journal.book.today(now)
         return VStack(alignment: .leading, spacing: 11) {
@@ -493,6 +518,7 @@ struct LearningPath: View {
             }.accessibilityHidden(true)
             Text("Each different card you try counts once a day.")
                 .font(.footnote).foregroundStyle(Dye.ink.opacity(0.74))
+            if !journal.book.completed.isEmpty { reminderMenu }
         }
         .foregroundStyle(Dye.leaf)
         .padding(16)

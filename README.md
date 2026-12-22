@@ -2,14 +2,14 @@
 
 [![iOS tests](https://github.com/keremsek99-wq/aybread-ios/actions/workflows/ios-check.yml/badge.svg)](https://github.com/keremsek99-wq/aybread-ios/actions/workflows/ios-check.yml)
 
-SwiftUI · iPhone · iOS 17+ · 0.7.0 (7)
+SwiftUI · iPhone · iOS 17+ · 0.8.0 (8)
 
 AybRead teaches Armenian reading through 30 short lessons and 103 words and expressions. The [course](Sources/course.json) starts with an exit sign and progresses to short everyday texts.
 
 ## Read your first sign
 
 1. At **Which way is the exit?**, tap the right-pointing **ԵԼՔ** sign. Choosing **ՄՈՒՏՔ** reveals a hint.
-2. Choose your **Word meanings** language and **Pronunciation guide**, then tap **Learn the three letters**.
+2. Choose your **Word meanings** language, then tap **Learn the three letters**.
 3. Tap **Start · 5 checks**. Match the three lowercase letters, identify the word and answer the direction question. Tap **See results** and retry any misses to complete the lesson.
 
 ## Pick up an unfinished lesson
@@ -25,6 +25,8 @@ The interface is in English. Meanings are available in English, French, Russian 
 ## Try Reading workshop
 
 Open **Practice → Reading workshop**. Choose **ՓԱԿ** or **ԲԱՑ** to complete the sample sign and see the explanation. The example is free. Tap **Continue free** to leave it.
+
+The Pro offer appears once, after the first finished practice. After the first lesson you can also set a daily reminder on **Journey**. It is a local notification.
 
 **Free:** lessons 1 to 14, which teach all 40 letter forms, plus the dictionary, bookmarks, pronunciation practice and spaced review. **Pro, one-time USD 9.99:** lessons 15 to 30 and the reading workshop, with rounds of up to five passages, meaning hints and separate retries. Workshop practice leaves lesson progress unchanged.
 

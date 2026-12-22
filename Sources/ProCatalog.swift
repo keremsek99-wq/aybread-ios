@@ -20,6 +20,11 @@ enum ProCatalog {
     static let spanishData = data
     static let privacyURL = "https://keremsek99-wq.github.io/privacy/aybread.html"
     static let ink = Dye.ink
+
+    static let workshop = ProPitch(headline: "Fill the gap in a real text.",
+                                   lead: "The reading workshop hides one word in each short text. Pro also adds lessons 15 to 30.")
+    static let firstLesson = ProPitch(headline: "Your first lesson is done.",
+                                      lead: "The whole alphabet stays free. Pro adds 16 lessons with signs, prices and daily texts.")
     static let accent = Dye.apricot
 }
 
